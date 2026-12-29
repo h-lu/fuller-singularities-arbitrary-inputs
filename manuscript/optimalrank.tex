@@ -1,0 +1,367 @@
+\section{The minimizing lift and the rank at a compatible zero}\label{sec:optimalrank}
+
+We now use that a minimizing control is on the sphere almost
+everywhere. At $h\ne0$ the maximization condition fixes this
+control. It does not immediately determine the ray of the covector.
+We identify that ray using the first variation and then test
+the second variation on shrinking intervals. These tests restrict
+the rank of $H$ even at an isolated or one-sided compatible zero.
+
+\begin{theorem}\label{thm:optimalrank}
+Let $k\ge2$. In each of the two spaces of Theorem~\ref{thm:minimum}
+we can further restrict the open dense set of
+Theorem~\ref{thm:min} to an open dense subset such that on every
+time minimizer the following assertions hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item On each subarc of positive length the maximizing lift is
+unique up to a constant positive factor on the covector.
+\item At every zero of $h$ with $a\in H\B^k$, either $H=0$ and
+$a=0$, or
+\begin{equation}\label{eq:optimalnecessary}
+       \rank H=2,\qquad a=Hw,\qquad w=\Hp a,\qquad |w|=1.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\subsection{One covector ray on every minimizing subarc}
+
+We express uniqueness as an image condition for the endpoint map. Fix $x_0=q(0)$ and
+use the reference flow $\phi_t$ from zero and the transported fields
+$g_i(t)=\phi_t^* f_i$ of Lemma~\ref{lem:goh}. For a vector of
+coefficients $b\in\R^k$ write $g_b=\sum b_i g_i$. Put
+\begin{equation}\label{eq:tangentmap}
+ \mathcal L d=\int_0^T g_{d(t)}(t,x_0)\,\dd t .
+\end{equation}
+We use bounded measurable variations. Although the reference control
+is only measurable, the flow is smooth in the initial state on a
+common neighborhood of $x_0$. The pulled-back fields and their
+first two spatial derivatives are locally Lipschitz in time there.
+These facts follow from the integral equations for the flow and
+its spatial derivatives, using finitely many charts along the
+compact reference path. We will prove the image condition even
+when the variations are confined to a time set with empty interior.
+
+\begin{lemma}\label{lem:unique}
+For $k\ge2$, on a further open dense subset of each set in
+Theorem~\ref{thm:min}, on every minimizing
+trajectory with maximizing lift $p$, and for any measurable subset
+$I\subset[0,T]$ of positive measure,
+\[
+ \{ \mathcal L d:\ d=0\ \text{a.e.\ off }I,\quad
+               u\cdot d=0\ \text{a.e.}\}
+    =\ker p(0).
+\]
+Without the orthogonality constraint the image is $T_{x_0}M$.
+\end{lemma}
+
+\begin{proof}
+We exclude persistent collinearity for two adjoints, first at
+nonzero state velocity and then at the remaining times. Duality
+will give the image formula.
+
+\paragraph{Step 1. Independent adjoints.}
+Consider an interval with $h\ne0$ and use the smooth
+feedback $u=h/|h|$. Let $\widetilde p$ be any second adjoint,
+linearly independent of $p$, and use tildes for its switching
+quantities. Set
+\[
+ \sigma=\frac{\widetilde h\cdot h}{|h|^2},\qquad
+ P_u=I_k-uu^\TT,\qquad
+ G=P_u\big(\widetilde a-\widetilde H u-\sigma(a-Hu)\big).
+\]
+At an accumulation of zeros of $\widetilde h-\sigma h$ in this
+interval all derivatives of that difference vanish, by Taylor's
+formula applied componentwise. By \eqref{eq:sw},
+\[
+ P_u(\widetilde h-\sigma h)'=
+ P_u\big(\widetilde a-\widetilde H u-\sigma(a-Hu)-\dot\sigma h\big)=G .
+\]
+It follows that all derivatives of $G$ vanish there as well.
+
+We can generically exclude such a point whenever $W=F_u(q)\ne0$.
+Indeed, in the lifted jets with two independent covectors, $G$
+has rank $k-1$ in the first derivatives of the fields.
+With the values fixed the covector $\widetilde p-\sigma p$ is
+nonzero. The bracket variation in \eqref{eq:variation} with this
+covector and $u$ in place of $w$ is onto $\R^k$, since $W\ne0$.
+Equivalently one can prescribe the variations of $\dd f_i$ on
+$W$ freely, compensating in $\dd f_0$ so the variation of
+$\dd F_u$ is zero. Projection by $P_u$ gives the stated rank. More explicitly, writing
+$\zeta=\widetilde p-\sigma p$, one obtains
+\[
+    \delta G=P_u\big(\zeta(\delta\dd f_i\, W)\big)_{i=1}^k
+       \quad\text{when }\delta\dd f_0=-\sum_{i=1}^k u_i\delta\dd f_i.
+\]
+
+We choose $k-1$ independent rows on minor charts. The equations from
+their first $N$ time derivatives have rank $(k-1)N$ in the jet
+arrays, by \eqref{eq:symbol} with $a=1$. The same proof works with
+two adjoint equations since both use only first derivatives of
+the fields. No control parameters are needed. The condition of
+vanishing of $G$ and its first $N$ derivatives is intrinsic, and
+semialgebraic in local jets on $h\ne0$, $W\ne0$.
+We choose $N$ with $(k-1)N>3n$. After projection away from
+both covectors the codimension is at least $(k-1)N-2n>n$.
+Taking the relative closure preserves this dimension estimate
+by semialgebraicity. Avoidance as in
+Section~\ref{sec:inc} gives the required open dense condition.
+Consequently collinearity of $\widetilde h$ and $h$, including
+$\widetilde h=0$, occurs only at isolated times on this open region.
+
+\paragraph{Step 2. Zero velocity.}
+On a minimizing trajectory $h\ne0$ except on a closed countable set
+by Theorem~\ref{thm:min}. Also $W$ cannot vanish on a set with
+an accumulation point inside an interval where $h\ne0$.
+Otherwise, by Taylor's formula, all derivatives of $\dot q=W$
+would vanish at such a point. Thus $q$ would agree to all orders
+there with a constant $q_0$. With $q$ frozen at $q_0$ the system
+\[
+   \dot p=-(\dd F_{u(p)}(q_0))^\TT p,\qquad
+   u(p)=h(q_0,p)/|h(q_0,p)|
+\]
+is analytic in $p$ near the point. Here $\dd F_{u(p)}$ is the
+state differential with the control fixed. Its solution with the given covector has the same
+Taylor coefficients as the actual adjoint, by successive
+differentiation. The corresponding frozen state velocity is analytic
+and flat, so it vanishes locally. The constant state and this
+adjoint therefore solve the original smooth feedback equation.
+Uniqueness gives a constant subarc, which could be deleted.
+In the frame case $W$ never vanishes in the first place.
+
+\paragraph{Step 3. The annihilator.}
+The image in the lemma lies in $\ker p(0)$ by maximization and
+$p(0)g_i(t,x_0)=h_i(t)$. An annihilator of the image propagates
+to an adjoint $\widetilde p$ with $P_u\widetilde h=0$ almost
+everywhere on $I$ by testing arbitrary bounded tangent directions.
+If it were independent of $p$, this would contradict the isolated
+collinearity result, since the omitted times form a countable set.
+Thus the annihilator is exactly the line of $p(0)$.
+Dropping the constraint adds, for instance, the direction from
+$d=\mathbf 1_I u$ with pairing $\int_I |h|>0$.
+\end{proof}
+
+\noindent\textbf{Proof of Theorem~\ref{thm:optimalrank}(a).}
+On the subarc, all associated controls agree almost everywhere
+by Theorem~\ref{thm:min}. Every maximizing lift annihilates the
+tangent image of Lemma~\ref{lem:unique}. Its initial covector
+therefore belongs to the same line as $p(0)$, taking the subarc
+to start at time zero. The adjoint equation is linear, so the
+factor is constant. Since $h\ne0$ almost everywhere and the two
+lifts maximize at the same control, this factor is positive.
+\hfill$\square$
+
+The unrestricted image in Lemma~\ref{lem:unique} refers to the
+linearized fixed-time endpoint map with all control variations.
+For comparison, \cite[Theorem~2.6]{CJT} states generic corank
+one for nontrivial singular trajectories of the unrestricted
+endpoint map with $k<n$. The
+corank-one assertion here is for sphere-tangent variations
+on a time minimizer.
+
+\subsection{A second variation for the given maximizing lift}
+
+From now on take a tuple in the open dense set of
+Lemma~\ref{lem:unique}. We work on an arbitrary minimizing subarc
+of positive length, parametrized by $[0,T]$. Let $d$ be a bounded measurable
+variation with $u\cdot d=0$ a.e.\ and $\mathcal Ld=0$.
+In coordinates near $x_0$ define
+\begin{equation}\label{eq:secondvariation}
+ Q(d)=\int_{s<t}\dd_x g_{d(t)}(t,x_0)g_{d(s)}(s,x_0)\,\dd s\,\dd t
+              -\tfrac12\int_0^T |d(t)|^2 g_{u(t)}(t,x_0)\,\dd t .
+\end{equation}
+The first integral is over $0\le s<t\le T$. The second accounts
+for the curvature of the control sphere. We claim that
+\begin{equation}\label{eq:secondineq}
+                  p(0)Q(d)\le0 .
+\end{equation}
+Indeed, by Lemma~\ref{lem:unique} we can choose bounded tangent
+variations $e_j$ whose images form a basis of $\ker p(0)$. Put $e_b=\sum_{j=1}^{n-1}b_j e_j$.
+For $\alpha>0$ and small $\epsilon>0$ consider
+\[
+ (1-\epsilon^2\alpha)
+ \frac{u+\epsilon d+\epsilon^2 e_b}{|u+\epsilon d+\epsilon^2 e_b|}.
+\]
+It is admissible for bounded parameters since $|u|=1$ a.e.
+In moving coordinates its endpoint is
+\[
+ x_0+\epsilon^2\big(Q(d)+\mathcal L e_b-\alpha\mathcal L u\big)
+       +O(\epsilon^3)
+\]
+uniformly on compact parameter sets. The normalized vector in the
+formula equals $u+\epsilon d+\epsilon^2(e_b-|d|^2u/2)+O(\epsilon^3)$
+before multiplication by $1-\epsilon^2\alpha$. Two iterations of
+the integral equation as in Lemma~\ref{lem:goh} give the expansion.
+
+Suppose $p(0)Q(d)>0$. Since
+$p(0)\mathcal L u=\int_0^T|h|>0$, the vectors $\mathcal L e_j$
+together with $-\mathcal L u$ form a basis. Hence the coefficient
+of $\epsilon^2$ is an affine isomorphism in $(b,\alpha)$. At its
+unique zero,
+$\alpha=p(0)Q(d)/\int_0^T |h|>0$. Use this coefficient as parameter
+on a small closed ball about zero keeping $\alpha>0$. For fixed
+sufficiently small $\epsilon$ the endpoint minus $x_0$, divided
+by $\epsilon^2$, is uniformly within a quarter of the ball radius
+of the identity. Restrict all these controls to $[0,T']$ with
+$T'<T$ sufficiently close to $T$. The same rescaled map is now
+within half the radius of the identity by the uniform velocity
+bound. The target $(\phi_{T'}^{-1}(q(T))-x_0)/\epsilon^2$ has
+norm less than a quarter of the radius. The endpoint maps depend
+continuously on the parameters, so Brouwer's theorem as in
+Lemma~\ref{lem:goh} gives an exact hit at $T'$. This proves
+\eqref{eq:secondineq}.
+
+\subsection{The limit of short minimizing arcs}
+
+For a fixed compatible zero we can take shorter and shorter
+intervals with that endpoint. To obtain uniform estimates later,
+we need to allow the entire minimizing trajectory to vary.
+
+\begin{lemma}\label{lem:pairs}
+For a tuple as in Lemma~\ref{lem:unique}, consider any
+sequence of minimizing arcs of
+lengths $L_m\downarrow0$, whose initial lifts converge to
+$\lambda_*$ with nonzero covector in a chart. Suppose that
+$|h|=o(L_m)$ at both ends, or that $|h|=o(L_m)$ at one end
+and $a_*\in H_*\B^k$. At the limit either
+$H_*=0$, $a_*=0$, or
+\begin{equation}\label{eq:pair}
+ \rank H_*=2,\qquad a_*=H_* w,\qquad w=H_*^\dagger a_*,\qquad |w|=1 .
+\end{equation}
+In the second case, the rescaled controls converge in $L^2(0,1)$
+to $w$.
+\end{lemma}
+
+\begin{proof}
+We first estimate $h$ and the mean control. We then test
+\eqref{eq:secondineq} on commutators of tangent variations. The
+last step in rank two will distinguish a single limiting direction
+from rapid alternation between opposite controls.
+
+\paragraph{Step 1. The frozen switching equation.}
+We use the reference flow from the beginning of each short interval.
+The state, covector and coefficients $a,H$ stay uniformly close to
+their initial values, with errors $O(L_m)$. Spatial derivatives
+of the transported fields through order one converge uniformly at
+the initial points to those of the original fields at $q_*$.
+Write $u_m(s)$ for the rescaled control at time $L_m s$, $0<s<1$.
+After passage to a subsequence, take weak-star limits in $L^\infty$
+\[
+ u_m\rightharpoonup^* U,\qquad
+ u_m u_m^\TT\rightharpoonup^* R,\qquad
+ P_m=I_k-u_m u_m^\TT\rightharpoonup^* P=I_k-R .
+\]
+Here weak-star sequential compactness on bounded sets follows
+from separability of $L^1$. Almost everywhere
+$R\ge UU^\TT$ and $\operatorname{tr}R=1$. For the inequality, test
+the squares of fixed linear functionals on measurable subsets,
+use weak lower semicontinuity in $L^2$, and take a countable dense
+family of functionals. In particular $P\ge0$ has rank at least $k-1$.
+
+Choose $v\in\B^k$ with $a_*=H_*v$. This is possible in the
+two-end case by integration with $v=\int_0^1 U(s)\,\dd s$.
+We have
+\begin{equation}\label{eq:shortswitch}
+ \sup_{[0,L_m]} |h|=o(L_m),\qquad H_* U(s)=a_*\quad\text{a.e.}
+\end{equation}
+Indeed if $|v|<1$, the gap $|h|-v\cdot h$ controls $|h|$ and its
+time derivative is $(u-v)\cdot(a-Hv)=o(1)$ uniformly a.e.
+If $|v|=1$, consider any uniform subsequential limit $Z(s)$ of
+$h(L_m s)/L_m$. These functions are equi-Lipschitz and bounded
+by the endpoint condition. The same gap derivative gives
+$|Z|-v\cdot Z=0$. Thus $Z$ is a nonnegative multiple of $v$.
+On the open set where that multiple is positive, $u_m\to v$
+locally uniformly up to null sets by maximization, so $Z'=0$
+there by \eqref{eq:sw}. Since $Z$ vanishes at one end, continuity
+gives $Z=0$ everywhere. This proves the bound in both cases.
+Integrate over any rescaled
+subinterval and divide by $L_m$ to obtain the second assertion.
+
+\paragraph{Step 2. Isotropy of the limiting tangent directions.}
+We claim
+\begin{equation}\label{eq:isotropy}
+                     P(s) H_* P(s)=0\quad\text{a.e.}
+\end{equation}
+Fix a Lebesgue point $s_0\in(0,1)$ of $P$, write $P_0=P(s_0)$,
+and choose $b,c\in\R^k$. In rescaled time take $n+1$ consecutive
+blocks starting at $s_0$, each consisting of four slots of length
+$\eta>0$ small enough that they lie in $(0,1)$. On each block
+use the same slot values $z=b,c,-b,-c$ in order. On block $j$
+set, in original time,
+\[
+ d(L_m s)=\frac{\omega_j}{L_m\eta}\,P_m(s)z(s),
+\]
+and take zero elsewhere. Choose $\sum_{j=1}^{n+1}\omega_j^2=1$
+with $\mathcal L d=0$. This is always possible by the number of
+unknowns, and $d$ is bounded for each choice of $m,\eta$.
+Use \eqref{eq:secondineq}. The last term of \eqref{eq:secondvariation}
+paired with the initial covector is bounded in absolute value by
+$C\sup |h|/(L_m\eta)$, tending to zero for fixed $\eta$.
+
+In the ordered double integral we can freeze the fields and their
+first derivatives at the limiting point and replace $P_m$ by $P$
+with error tending to zero as $m\to\infty$ for fixed $\eta$,
+uniformly in the unit vector of weights. Indeed the primitives
+of each bounded weak-star convergent slot function converge
+uniformly by equicontinuity and pointwise convergence. Integrate
+the outer factor against the primitive and use weak-star convergence
+again. There are only finitely many quadratic coefficients in the
+weights. Replacing $P$ in turn by $P_0$ costs $o(1)$ as $\eta\to0$,
+since its $L^1$ difference on the blocks is $o(\eta)$ and the double
+integral carries the factor $\eta^{-2}$.
+
+With the constant matrix $P_0$, each block has zero mean so distinct
+blocks give no cross term. The four ordered slots give the bracket
+of the two controlled fields with coefficients $P_0 b,P_0 c$, as
+in the first block of \eqref{eq:commute}. After pairing and summing,
+the result is
+\[
+ \sum_j\omega_j^2\, b^\TT P_0 H_*P_0 c=b^\TT P_0 H_*P_0 c .
+\]
+Thus this number is nonpositive. Interchanging $b,c$ proves
+\eqref{eq:isotropy}.
+
+\paragraph{Step 3. The possible ranks and the norm of the mean.}
+Since $\im P$ has codimension at most one, its isotropy implies
+$\rank H_*\le2$ by writing the skew form in a basis adapted to it.
+Rank zero gives $a_*=0$. Suppose the rank is two. Now $P$ has
+rank $k-1$ a.e., and $R$ is a rank-one orthogonal projection
+by its trace. Write $R=\nu\nu^\TT$ pointwise with $|\nu|=1$.
+The hyperplane $\nu^\perp$ is isotropic, so it contains $\ker H_*$
+by projection to the nondegenerate two-plane $\im H_*$. Hence
+$\nu\in\im H_*$. The inequality $R\ge UU^\TT$ puts $U$ on the same
+line, and \eqref{eq:shortswitch} gives $U=w=H_*^\dagger a_*$
+a.e. In particular $a_*\perp \nu$ and
+$u_m\cdot a_*\to0$ in $L^2$ by the limit of the squares.
+
+It remains to show that the mean has norm one. The map
+$\Psi(h)=hh^\TT/|h|$, extended by zero,
+is Lipschitz by homogeneity and smoothness on the sphere. Along
+each minimizing arc, away from the null set $h=0$,
+\[
+ \frac{\dd}{\dd t}\Psi(h)=
+ (a-Hu)u^\TT+u(a-Hu)^\TT-(u\cdot a)uu^\TT .
+\]
+The rescaled functions $\Psi(h(L_m s))/L_m$ converge uniformly
+to zero by \eqref{eq:shortswitch}. Their derivatives in $s$
+therefore tend to zero distributionally. The last term on the right tends to
+zero in $L^1$ since $u_m\cdot a_*\to0$ in $L^2$.
+The weak limit of $(a-Hu_m)u_m^\TT$ is
+$a_* w^\TT-H_*R=H_*(ww^\TT-R)$. Together with the transpose
+this gives
+\[
+ H_*(ww^\TT-R)+(ww^\TT-R)H_*^\TT=0\quad\text{a.e.}
+\]
+But $ww^\TT-R=(|w|^2-1)\nu\nu^\TT$, and $H_*\nu$ is nonzero and
+orthogonal to $\nu$. Applying this matrix identity to $\nu$ proves
+$|w|=1$. Convergence in $L^2$ follows from the means. Every
+subsequence admits the same conclusion, proving the lemma.
+\end{proof}
+
+
+\noindent\textbf{Proof of Theorem~\ref{thm:optimalrank}(b).}
+Fix a compatible zero. On either available side we take
+arbitrarily short subarcs with one endpoint at that zero. The
+initial lifts converge to the lift at the zero even if the fixed
+endpoint is the right endpoint. Lemma~\ref{lem:pairs} gives the
+alternatives in the theorem.
+\hfill$\square$

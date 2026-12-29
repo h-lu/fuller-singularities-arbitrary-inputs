@@ -1,0 +1,330 @@
+\section{Extension to tuples that can lose rank}\label{sec:dependent}
+
+Independence entered the frame proof in two ways. It gave
+surjectivity of the bracket map in Section~\ref{sec:inc} and
+ensured $F_v(q)\ne0$ in \eqref{eq:symbol}. To answer the first
+question of \cite[\S1.3]{BCS}, we must replace both arguments.
+We allow arbitrary tuples in this section, including $k\ge n$.
+
+\begin{theorem}\label{thm:dependent}
+For every $n\ge1$, $k\ge1$ and smooth $n$-manifold $M$ there is
+an open dense set in the full space of smooth $(k+1)$-tuples of
+vector fields with its product strong Whitney $C^\infty$ topology
+such that for each tuple in that set and every extremal triple
+\eqref{eq:model}--\eqref{eq:pmp}, the set $\Sigma_u$ of times
+where the given control has no smooth local representative satisfies
+\[
+ \Sigma_u^{(K+1)}=\varnothing,\qquad
+ K=\max\{0,2n-k-\delta_k\},\qquad
+ \delta_k=\begin{cases}2& k\ \text{odd},\\1& k\ \text{even}.\end{cases}
+\]
+For $k\ge2n$ in fact $h^{-1}(0)=\varnothing$ and $\Sigma_u=\varnothing$.
+The same conclusions hold for $\Sigma_q$.
+\end{theorem}
+
+For possibly nonunique controls the definition of $O_q$ is still
+unambiguous. We cover the union of the open smoothness sets by a
+countable collection of intervals with smooth local controls.
+A subordinate locally finite partition of unity gives a smooth
+control on that union. It takes values in the ball by convexity
+and produces the same velocity off the union of the countably
+many exceptional null sets, by affinity. We use any associated
+control on the complement. Thus $\Sigma_q\subset\Sigma_u$ for
+each associated $u$. It suffices to prove the theorem for
+$\Sigma_u$ of an extremal triple, to which
+Section~\ref{sec:return} applies directly.
+
+We now take $\cJ_i,\cA_i$ to include all jets, retaining $p\ne0$.
+Let $\cB_*$ be the relatively closed set in this larger $\cA_2$
+defined by the conditions of $\cB$, including $b=0$ for $d=1$,
+$\abs w=1$. The following two estimates suffice.
+\begin{enumerate}[label=(\alph*)]
+\item $\codim\cB_*\ge\min\{2n,k+\delta_k\}$.
+\item For $k\le2n-2$, if $S\subset\cA_i$ is locally semialgebraic,
+$i\ge2$, $\pi_2 S\subset\cB_*$ and $\codim S<2n$, the dimension
+drop \eqref{eq:drop} holds.
+\end{enumerate}
+For $k\ge2n$ the $k$ equations $h=0$ alone
+have codimension $k$ since $p\ne0$ and the field values are free.
+Projection and avoidance as in Section~\ref{sec:inc} give the last
+assertion of the theorem. Henceforth $k\le2n-1$. We first
+determine the available bracket variations. These give the
+initial codimension and will handle arcs with moving state in
+the proof of (b). Arcs with constant state require a separate
+count. This distinction matters because dependence alone need
+not preclude motion. For example, \cite[pp.~1--2]{IY} describe
+an open family of driftless triples in dimension three admitting
+moving singular trajectories in the dependence locus.
+
+\subsection{Value relations and bracket relations}
+To keep track of relations among the values at $q$, let
+$E=\R^{k+1}$, $E_c=\{0\}\times\R^k$ and define the evaluation maps
+\[
+ \mathsf F:E\to T_qM,\quad \mathsf F x=\sum_{a=0}^k x_a f_a(q),
+ \qquad C:\R^k\to T_q M,\quad Cz=\mathsf F(0,z).
+\]
+In this section $r=\rank\mathsf F$, $s=k+1-r$, $D=\ker\mathsf F$,
+and $c_0=n-r$. Write $\wh v=(1,v)$ for the vector obtained by
+including the drift. Let
+\[
+ \Gamma=\begin{pmatrix}0&a^\TT\\-a&H\end{pmatrix},\qquad
+  K_0=\ker\Gamma,\qquad
+ t=\dim(D\cap K_0),\qquad j=\dim\mathsf F K_0 .
+\]
+On $\cB_*$ we have $Hw=a$. Skew symmetry gives
+\begin{equation}\label{eq:aug}
+ K_0=\R\wh w\oplus(\{0\}\times\ker H),\qquad
+ j+t=d+1,\qquad
+ \Gamma\wh v=0\ \Longleftrightarrow\ Hv=a.
+\end{equation}
+Indeed $\Gamma\wh v=(a^\TT v,Hv-a)$ and $a^\TT v=0$ if
+$a=Hv$. On every smooth arc in $\cB_*$, $\wh v\in K_0$ since
+$h=0$ along the arc. In particular $F_v=\mathsf F\wh v\ne0$
+requires $j\ge1$.
+
+Keeping $\mathsf F,p$ fixed, the first-derivative map to $\Gamma$
+is onto the space of alternating forms on $E$ vanishing on $D\times D$.
+Indeed the bilinear form
+\[
+ (x,y)\longmapsto p\Big(\sum_a y_a\,\dd f_a\,\mathsf F x\Big)
+\]
+can be prescribed arbitrarily subject to vanishing when $x\in D$.
+Its antisymmetrization is $\Gamma$. In a splitting $E=E'\oplus D$
+the available forms therefore have arbitrary blocks
+\begin{equation}\label{eq:reld}
+ \Gamma=\begin{pmatrix}A&B\\-B^\TT&0\end{pmatrix},
+ \qquad A\in\mathfrak{so}(r),\quad B\in\R^{r\times s}.
+\end{equation}
+These coordinates can be chosen smoothly by minors on a fixed-rank
+piece, with smooth semialgebraic extensions of the formulas to
+open minor charts. For example, choose $r$ independent columns,
+express the others in them using $r$ fixed rows with invertible minor,
+and subtract these linear combinations in the domain to obtain a
+basis of $D$. This still gives a change of basis off the rank piece.
+
+\subsection{Smooth arcs with moving state}\label{sec:moving}
+We establish arbitrarily large codimension in high jets for the
+initial data of smooth arcs in a fixed piece of $\cB_*$ with $W\ne0$.
+The pieces refine the finitely many ranks, minors and alternatives
+used here. Lemma~\ref{lem:arc} applies without frame independence
+whenever the initial velocity of the arcs under consideration is
+nonzero. In its proof one restricts the augmented parameter space
+to the open condition $F_{U}(q)\ne0$ before using \eqref{eq:symbol}.
+
+Write $l_B=\rank B=s-t$ in \eqref{eq:reld} and $L=\ker B^\TT$ of
+dimension $r-l_B$. The projection of $K_0$ to $E'$ equals the
+kernel of the restriction of $A$ as an alternating form to $L$.
+Indeed $x\in L$ can be completed to a kernel vector $(x,y)$ just
+when $Ax\in\im B=L^\perp$ in these coordinates. Thus the restricted
+form has nullity $j$. The ranks in \eqref{eq:reld} impose
+\begin{equation}\label{eq:countmoving}
+ m_1=t(r-l_B)+j(j-1)/2
+\end{equation}
+independent first-jet equations. To see this, the rank-$l_B$ matrix
+condition on $B$ has $(s-l_B)(r-l_B)$ independent Schur complement
+entries. With $B$ fixed, the restriction of $A$ to $L$ is arbitrary.
+The skew Schur complement at its specified rank gives $j(j-1)/2$
+independent entries, as in \eqref{eq:block}. A basis of $L$ is
+again available on minor charts. All these equations have maximal
+rank with respect to first derivatives alone.
+
+There are $d$ free controls by \eqref{eq:blockcontrol}. From
+\eqref{eq:aug} one obtains
+\begin{equation}\label{eq:excess}
+ m_1-d=t(r-l_B-1)+(j-1)(j-2)/2 .
+\end{equation}
+For a moving state, $r-l_B\ge j\ge1$. If the right side is positive,
+Lemma~\ref{lem:arc} supplies the assertion. There are three ways
+for it to vanish.
+
+\paragraph{The cases $t=0$, $j=1$ or $2$.}
+Here $\mathsf F$ is injective on $K_0$, and $d$ is $0$ or $1$.
+For both cases the map
+\begin{equation}\label{eq:variation}
+ \delta\Gamma\ \longmapsto\ \delta a-\delta H\,w
+\end{equation}
+on the available forms is onto. Indeed its pairing with $z$ is
+$\delta\Gamma(\wh w,(0,z))$. Since $\wh w\notin D$, take a covector
+$\theta$ on $E$ vanishing on $D$ with $\theta(\wh w)=1$. Use
+$\delta\Gamma=\theta\wedge\eta$ with $\eta(\wh w)=0$ and arbitrary
+$\eta$ on $E_c$. For $d=1$, differentiation of
+$a=Hw+\alpha e$ at $\alpha=0$ gives
+\[
+ \delta\alpha=e^\TT(\delta a-\delta H\,w),\qquad
+ \tfrac12\delta\abs w^2=w^\TT\Hp(\delta a-\delta H\,w).
+\]
+The second formula holds also for $d=0$. Hence the norm test has
+a nonzero first-order differential at $\abs w=1$ and is independent
+of $\alpha$ if present. The second-order tests of
+Lemma~\ref{lem:initial} for $d=1$ need only $\partial_{A_1}\alpha\ne0$
+and independence of $F_w$ and $Ce$, both available here by
+\eqref{eq:variation} and injectivity on $K_0$. The same lists $G,U$
+in that lemma now prove the assertion.
+
+\paragraph{The case $j=1$, $t>0$, $r-l_B=1$.}
+Here $1\le r=s-t+1\le s$. If $r<n$, the rank-$r$ locus of
+$\mathsf F$ has $s(n-r)\ge s$ independent equations in the values
+alone on the usual minor charts. If $r=n$, then $\rank C=n-1$,
+since $p\ne0$ annihilates $C$ and adding $f_0$ raises the rank by
+at most one. In this case the rank-$(n-1)$ locus for $C$ alone
+has $k-n+1=s$ independent value equations. In either case we use
+$s$ independent equations. A moving arc has velocity
+$\dot q=\sum_{i=1}^r \beta_i(t) f_{a_i}(q)$, with smooth
+coefficients obtained by the chosen minor. After reordering we
+may take $\beta_1\ne0$ locally. Reparametrization by
+$\tau=\int_0^t\beta_1(\xi)\,\dd\xi$ gives
+\[
+  \frac{\dd q}{\dd\tau}= f_{a_1}(q)
+        +\sum_{i=2}^r(\beta_i/\beta_1) f_{a_i}(q).
+\]
+Only the base path is needed, so a reversal of orientation causes
+no difficulty. We allow $r-1$ arbitrary smooth coefficients.
+The derivatives through order $N$ of the
+value equations now give $Ns$ independent constraints using
+the field arrays through order $N$ and $N(r-1)$ auxiliary parameters.
+Indeed \eqref{eq:symbol} holds here at order zero because the
+equations depend only on values and the reparametrized velocity
+uses only values and the free coefficients. In the first derivative
+only $\dot A_0$ contains $A_1$, and induction is as before.
+Since $s\ge r>r-1$, the codimension grows without bound,
+even after forgetting the coefficients and allowing arbitrary $p$.
+
+\subsection{The initial codimension in all ranks}\label{sec:codimall}
+We can now estimate $\codim\cB_*$ using only the original second
+jets. At fixed $p\ne0$, the $k$ conditions $h=0$ mean that the
+control columns belong to $\ker p$. We need at least
+$\min(2n-k,\delta_k)$ further independent conditions.
+
+\paragraph{When $k<n$.}
+For $s=0$, Lemma~\ref{lem:initial} applies. For $s=1$, dependence
+costs at least one more value condition, since full rank is possible
+and dense subject to $h=0$. For odd $k$, compatibility in
+\eqref{eq:aug} requires $\Gamma$ to be singular in even size, an
+additional codimension of at least one in first derivatives because
+all alternating forms are available for $s=1$. For $s\ge2$, either
+$\rank C\le k-2$, or $\rank C=k-1$ and $f_0\in\im C$. In the first
+case the matrix of $C$ into $\ker p$ loses at least two ranks and
+the additional codimension is at least two. In the second case
+$f_0\in\im C$ alone costs $n-k+1\ge2$ conditions for fixed $C$.
+
+\paragraph{When $n\le k\le 2n-1$.}
+If $\rank C\le n-2$, the rank loss in the $(n-1)$-plane costs at
+least $k-n+2\ge2$. Suppose then $\rank C=n-1$. If $f_0\in\im C$,
+there is one further condition. When two are needed, $k$ is odd
+and $k\le2n-3$, so $r=n-1$ and $s=k-n+2\le r$. A nonsingular
+$\Gamma$ is possible in \eqref{eq:reld}. Take $B$ of full column
+rank and $A$ nondegenerate on $\ker B^\TT$, of even dimension
+$r-s$. Thus singularity of $\Gamma$ costs at least one more
+condition in first derivatives, by the nonzero determinant polynomial.
+
+Finally, if $f_0\notin\im C$ then $r=n$, $s=k+1-n\le r$,
+and $j\ge1$ because $\wh w\notin D$. For $k=2n-1$ the same
+determinant argument supplies the one additional condition needed.
+Otherwise $s\le r-1$. When $t>0$ we have $r-l_B=r-s+t\ge2$,
+so \eqref{eq:countmoving} gives at least two conditions. When
+$t=0$ and $j\ge3$ that formula gives at least three. For $t=0$
+and $j=1,2$, the independence argument using \eqref{eq:variation}
+gives one additional condition for $d=0$ and at least two for
+$d=1$, precisely as in Lemma~\ref{lem:initial}. This proves (a).
+
+\subsection{Smooth arcs with constant state}\label{sec:stationary}
+For the proof of (b) suppose $k\le2n-2$. We show that the lifted
+jets at the start of a smooth arc in
+$\cB_*$ with constant state already lie in a semialgebraic set of
+codimension at least $2n$ in $\cA_2$. The point here is that time
+differentiation of field values no longer detects higher jets.
+
+At a fixed state such an arc has, writing $v$ for its control at a time,
+\begin{equation}\label{eq:stationary}
+ f_0=-Cv,\quad \rank C=r,\quad R_0=\im C,\quad p|_{R_0}=0,\quad
+ A_v=\dd f_0+\sum_{i=1}^k v_i\dd f_i,\quad (p A_v)|_{R_0}=0.
+\end{equation}
+The last equation follows by differentiating the annihilation of
+$R_0$ at constant $q$, using $\dot p=-A_v^\TT p$. Necessarily $s\ge1$.
+If $r=0$ the vanishing of all columns already costs $n(k+1)\ge2n$.
+
+For $r>0$, adjoin the $k$ parameters $v$. The rank condition on $C$
+costs $(s-1)c_0$ in the values. The first equation in
+\eqref{eq:stationary} costs $n$ in $f_0$, the annihilation condition
+costs $r$ in $p$, and the last condition costs $r$ in the free
+matrix $A_v$, since $\dd f_0$ is free. After projecting away $v$ the
+codimension is at least
+\begin{equation}\label{eq:statbasic}
+ (s-1)c_0+n+2r-k=2n-1+(s-2)(c_0-1).
+\end{equation}
+Here $c_0\ge1$ because $p\ne0$ annihilates $R_0$. This suffices
+for $s\ge3$ and $c_0\ge2$. For $s=2$ or $c_0=1$ with $s\ge2$
+it gives $2n-1$, to be increased by one below.
+
+For $s=1$ the control on the constant-state arc is unique and
+constant since $C$ is injective. The curve $p(t)$ evolves by a
+constant matrix. The span $L_0$ of the iterates of $A_v^\TT$
+on the initial covector is contained in the annihilator $R_0^\circ$
+by repeated differentiation of $p(t)|_{R_0}=0$. Write
+$a_0=\dim L_0$, so $1\le a_0\le c_0$. In place of the last $r$
+conditions in \eqref{eq:stationary} impose invariance of $L_0$
+under $A_v^\TT$. This costs $a_0(n-a_0)$ independent entries for
+fixed $L_0$. The space of $a_0$-planes in $R_0^\circ$ through the
+line of $p$ has dimension $(a_0-1)(c_0-a_0)$ by the Grassmannian
+chart formula. Hence the codimension is at least
+\begin{align}
+ n+r-k+a_0(n-a_0)-(a_0-1)(c_0-a_0)
+ &=2n-1+(a_0-1)(r-1) \notag\\
+ &\ge 2n-1,\qquad s=1. \label{eq:statsingle}
+\end{align}
+
+\paragraph{One further condition.}
+In every case still requiring an extra condition,
+$\dim\ker C=s-1\le r$. This follows from $s\le2$ and $r>0$,
+or from $c_0=1$ and $k\le2n-2=2r$. Independently of $A_v$, the
+matrix $H$ can vary over all alternating forms on $\R^k$ vanishing
+on $\ker C\times\ker C$, by the argument for \eqref{eq:reld}
+applied to the control columns, adjusting $\dd f_0$ to preserve $A_v$.
+Among these forms there exist matrices of maximal skew rank with
+$\ker H\cap\ker C=\{0\}$. Indeed, in a splitting by $\ker C$
+choose the off-diagonal block of size $r\times(s-1)$ of full
+column rank, and a skew block of maximal possible rank on the
+kernel of its transpose. Consequently either failure, $d\ge2$
+or $\ker H\cap\ker C\ne\{0\}$, costs at least one additional
+condition by minors.
+
+If $d=0$, $v=w$ and $\abs v=1$. Requiring unit length costs one
+parameter in the adjoining of $v$ above. Those counts were uniform
+with $v$ fixed. It remains to treat $d=1$ with $Ce\ne0$.
+Let $v_* = w+\sigma\rho e$ be an endpoint with
+$L_{v_*}\alpha=0$ as required in $\cB_*$, allowing $\rho=0$.
+If $F_{v_*}=0$, then $C(v_*-v)=0$ and $H(v_*-v)=0$.
+As $Ce\ne0$, $v=v_*$ and we again have the unit-length constraint.
+If $F_{v_*}\ne0$, the endpoint equation is a new independent
+second-jet constraint. In fact $\partial_{A_1}\alpha\ne0$ in the
+unrestricted first-derivative space by varying $\dd f_0$ on $Ce$.
+Its contraction with $F_{v_*}$ is a nonzero differential on the
+entire second array, which was unused in \eqref{eq:statbasic} and
+\eqref{eq:statsingle}. When $\rho=0$ one uses $L_w\alpha=b$,
+so no derivative of a square root at zero is needed.
+All counts are on finite rank and Grassmannian charts with
+semialgebraic projections. This proves the claimed codimension
+for constant-state arcs.
+
+\subsection{Conclusion for arbitrary tuples}
+We now combine the two arc counts to prove (b).
+If (b) failed, the open patch and pivot argument of
+Proposition~\ref{prop:drop} would construct a smooth choice of control
+on a nonempty relatively open part of the cylinder of codimension
+$\codim S<2n$. We restrict to a single piece, fixing the ranks and
+minor charts used above. If the selected velocity is nonzero anywhere,
+it is nonzero on a nonempty open subpatch. The integral curves
+constructed there contradict Section~\ref{sec:moving} for sufficiently
+large $R$. Otherwise the selected state velocity vanishes throughout
+that patch. The constructed integral curves have constant state
+while they stay in the patch, so their initial data contradict
+Section~\ref{sec:stationary}. Thus (b) holds.
+
+For $k=2n-1$ the initial estimate (a) already gives codimension
+$2n$ at the first derived set. For $k\le2n-2$ we start with
+$\cB_*$ and apply \eqref{eq:next} as in
+\eqref{eq:induct}. Once codimension reaches $2n$ it cannot decrease,
+since each step lies over the previous set. Before that threshold it
+increases by at least one by (b). The initial count (a), projection by
+positive covector scaling, relative closure and the same avoidance
+argument prove Theorem~\ref{thm:dependent}.\hfill$\square$

@@ -1,0 +1,240 @@
+\section{From accumulation to higher codimension}\label{sec:jets}
+
+At a first accumulation we have equations on the fields through
+order two. At a further accumulation we could try to differentiate
+these equations. The difficulty is that their zero sets need not
+be smooth, and the control need only be measurable. We prove a
+dimension estimate that avoids both difficulties. It uses
+differentiation along auxiliary smooth arcs and averaging along
+the actual extremal.
+
+\subsection{Lifted jets and the velocity at one lower order}
+In the jet calculations $r$ indexes a derivative order. Let
+$\cJ_r$ denote the open part of the bundle of $r$-jets of tuples
+where the values of all $k+1$ fields are independent. Put
+\[
+ \cA_r=\cJ_r\times_M (T^*M\setminus 0).
+\]
+A point in coordinates is $x_r=(q,p,A_0,\ldots,A_r)$, with
+$A_i=\dd^i f(q)$ the array of symmetric derivatives of the coordinate
+components of the tuple. We use $\pi_j$ to truncate to order $j$,
+keeping $q,p$. The lifted $r$-jet along a trajectory will be written
+$x_r(t)=(j^r_{q(t)}f,\lambda(t))$. For $Y\in\cA_{r+1}$ and $v\in\R^k$
+let $V^r_v(Y)\in T_{\pi_rY}\cA_r$ have components
+\begin{equation}\label{eq:total}
+ \dot q=W=F_v(q),\qquad
+ \dot p=-(\dd F_v(q))^\TT p,\qquad
+ \dot A_i=A_{i+1}(W,\cdot),\quad 0\le i\le r .
+\end{equation}
+This is intrinsic, being the velocity of the jet evaluation and
+cotangent lift at frozen control. It is affine in $v$, and $W\ne0$
+for \emph{every} $v$ by frame independence. The actual lifted jets
+satisfy $\dot x_r=V^r_{u(t)}(x_{r+1})$ a.e.
+
+We recall the facts of real algebraic geometry used below
+\cite[Chapter~2]{BCR}. By Tarski--Seidenberg, semialgebraic sets
+are closed under projection. Thus first-order formulas over the
+reals using polynomial equalities and inequalities define
+semialgebraic sets. In particular closures are semialgebraic.
+Each finite family of semialgebraic sets admits a common finite
+partition into smooth semialgebraic submanifolds such that the
+frontier $\overline A\setminus A$ of each piece $A$ is a union of pieces of smaller dimension
+\cite[Theorems~1.1, 1.3 and the discussion on p.~7]{Coste}.
+Dimension adds in products, does not increase under projection
+and is unchanged by closure \cite[Remark~1.4, Proposition~1.5
+and Lemma~1.6]{Kuh}. In particular, off a set of smaller dimension
+a semialgebraic set is locally a smooth manifold of its maximal
+dimension. A semialgebraic subset of equal dimension in a smooth
+semialgebraic manifold has nonempty relative interior.
+
+We apply these facts in coordinate boxes. The universal expressions
+for jets in each chart involve the arrays as independent variables.
+No analytic structure on $M$ or analyticity of $f$ is required.
+
+\subsection{A test using smooth arcs}
+A smooth arc here consists of local smooth functions $q,p,v$ satisfying
+the state and adjoint equations of \eqref{eq:pmp} for a smooth local
+tuple $f$. We allow $v\in\R^k$ without any maximum condition in this
+test. The following lemma compares the number of equations on
+the fields to the number of freely variable control components.
+
+\begin{lemma}\label{lem:arc}
+Let $B\subset\cA_s$, $s\ge1$, be semialgebraic in a coordinate box.
+Assume that on $B$ there are $m$ equations
+$G(q,p,A_0,\ldots,A_a)=0$, $1\le a\le s$, defined by smooth
+semialgebraic functions on an open neighborhood of the relevant
+$a$-jets. Assume $\partial_{A_a}G$ has rank $m$ on $B$.
+Suppose there is a fixed smooth semialgebraic function $U$ on
+an open domain such that, on each smooth arc with $x_s(t)\in B$,
+one can write locally
+\begin{equation}\label{eq:free}
+ v=U(q,p,A_0,A_1,z)
+\end{equation}
+for some smooth function $z$ with values in $\R^l$, $l<m$.
+The case $l=0$ is allowed.
+For any $N\ge1$ and $R\ge\max(s,a+N)$, the initial $R$-jets with
+covector of these arcs lie in a semialgebraic subset of $\cA_R$
+of codimension at least $(m-l)N$.
+\end{lemma}
+
+\begin{proof}
+We adjoin $lN$ real parameters, written as $N$ vectors
+$z_0,\ldots,z_{N-1}\in\R^l$, for the derivatives of $z$ through
+order $N-1$. Using \eqref{eq:total} with $v=U$ and
+$\dot z_j=z_{j+1}$ for $j<N-1$, we compute
+$G_i=\dd^i G/\dd t^i$ for $1\le i\le N$. Each $G_i$ uses
+only derivatives of $f$ through $a+i$ and of $z$ through $i-1$.
+For a variation $T$ in the array of order $a+i$, one has
+\begin{equation}\label{eq:symbol}
+ \partial_{A_{a+i}}G_i[T]
+   =\partial_{A_a}G\big[T(\underbrace{W,\ldots,W}_{i},\cdot)\big],
+ \qquad W=F_{U}(q).
+\end{equation}
+Indeed for $i=1$ only $\dot A_a$ contains $A_{a+1}$, as $a\ge1$
+and $U$ itself uses at most first derivatives of $f$. In passing
+from $G_i$ to $G_{i+1}$ the only occurrence of $A_{a+i+1}$ is in
+$\dot A_{a+i}$. This proves \eqref{eq:symbol} by induction. In
+particular, derivatives of the feedback contribute only at lower
+orders. For $W\ne0$ the contraction
+in \eqref{eq:symbol} is onto the arrays of order $a$. Take a basis
+with first vector $W$ and assign all components with the first $i$
+slots fixed to $W$ by the specified symmetric array, extending by
+symmetry and setting the remaining components to zero.
+
+The Jacobian of $(G_1,\ldots,G_N)$ in $(A_{a+1},\ldots,A_{a+N})$
+is block lower triangular with surjective diagonal blocks.
+The equations $G_1=\cdots=G_N=0$ thus have rank $mN$ at the
+points under consideration. The implicit function theorem bounds their local dimension
+by $\dim\cA_R+lN-mN$. These equations and rank restrictions are
+semialgebraic, since derivatives of smooth semialgebraic functions
+are semialgebraic by the limit definition. The projection which
+forgets the $lN$ parameters contains the initial data of all the
+specified arcs, and its dimension is at most $\dim\cA_R-(m-l)N$.
+\end{proof}
+
+\subsection{The accumulation step}
+To relate smooth arcs to actual visits we need a notion of
+tangency on a possibly singular set. For $S\subset\cA_r$ and
+$x\in S$ use the paratingent cone
+$C_x S$. It consists of limits of secants with \emph{both} ends
+allowed to move. In coordinates these are
+\begin{equation}\label{eq:cone}
+ \lim_{i\to\infty}(x_i'-x_i)/\theta_i,\qquad
+ x_i,x_i'\in S,\quad x_i,x_i'\to x,\quad
+ 0\ne\theta_i\longrightarrow0.
+\end{equation}
+For a smooth coordinate change, the difference of its two values
+is the differential at $x$ applied to $x_i'-x_i$ up to
+$o(\abs{x_i'-x_i})$, by integration on a segment. This makes
+\eqref{eq:cone} intrinsic. In coordinates straightening a manifold
+one sees that at a point where $S$ is locally a smooth embedded
+submanifold the cone is its tangent space.
+For semialgebraic $S$ the condition is semialgebraic. For example a
+vector $w'$ is in \eqref{eq:cone} if for every $\epsilon>0$ some
+$y,y'\in S$ within $\epsilon$ of $x$ and $0<|\theta|<\epsilon$
+satisfy $\abs{y'-y-\theta w'}<\epsilon\abs\theta$. Set
+\begin{equation}\label{eq:next}
+ \mathcal P(S)=
+ \{Y\in\cA_{r+1}: x=\pi_rY\in S,\
+        V^r_v(Y)\in C_xS\ \text{for some }v\in\B^k\}.
+\end{equation}
+This operation is intrinsic and preserves local semialgebraicity.
+It also preserves relative closedness. For closed $S$ the graph of
+the cone is closed by a diagonal choice of secants, and the control
+ball is compact. Moving both ends will matter for the quantitative
+estimates in Appendix~\ref{sec:quantitative}. For exact visits
+one end can stay at the accumulation point.
+
+\begin{lemma}\label{lem:visit}
+Let the state and the nonzero adjoint satisfy the differential
+equations in \eqref{eq:pmp} with a measurable ball-valued control.
+If $x_r(t)\in S$ for every $t$ in a set of times $D$, then
+$x_{r+1}(t_*)\in\mathcal P(S)$ at every $t_*\in D$ nonisolated in $D$.
+\end{lemma}
+\begin{proof}
+Choose other $t_i\in D$ tending to $t_*$. Along a subsequence the
+averages of $u$ on the intervals between $t_*$ and $t_i$ converge
+to $v\in\B^k$. By continuity of $x_{r+1}$, boundedness of $u$ and
+affinity in \eqref{eq:total}, the quotients
+$(x_r(t_i)-x_r(t_*))/(t_i-t_*)$ converge to $V^r_v(x_{r+1}(t_*))$.
+This is one of the limits in \eqref{eq:cone}, with one end fixed.
+The argument uses no condition on the jet values between the
+chosen times.
+\end{proof}
+
+The next proposition allows us to iterate Lemma~\ref{lem:visit}
+without choosing an equation to differentiate at a singular point
+of $S$.
+
+\begin{prop}[Dimension drop]\label{prop:drop}
+Suppose $\cB\subset\cA_s$ is locally a finite union of semialgebraic
+pieces satisfying Lemma~\ref{lem:arc}, possibly with different
+$a,m,l,G,U$ for the pieces. For $r\ge s$ let $S\subset\cA_r$ be
+semialgebraic in a coordinate box with $\pi_s S\subset\cB$. Then
+\begin{equation}\label{eq:drop}
+ \codim_{\cA_{r+1}}\mathcal P(S)\ge \codim_{\cA_r}S+1
+\end{equation}
+with the usual empty-set convention.
+\end{prop}
+
+\begin{proof}
+We argue by contradiction. The first step is to obtain a smooth
+solution of the tangency equations on an open set. The second is
+to integrate that solution through arbitrary extensions of the jet.
+
+\paragraph{Step 1. A smooth choice of control.}
+Write $D=\codim S$ and suppose $S\ne\varnothing$.
+The cylinder $\pi_r^{-1}S$ has codimension $D$.
+Over the points where $S$ fails to be locally a smooth manifold of
+its top dimension there is already a drop of at least one. If
+\eqref{eq:drop} failed, $\mathcal P(S)$ would contain a nonempty
+relatively open subset $V$ of the cylinder over a smooth patch of
+$S$. We may shrink $V$ so that $\pi_s V$ lies in a single piece
+$B$ of $\cB$. Indeed the inverse images of the pieces form a finite
+semialgebraic cover there, and at least one has interior on the patch.
+
+For $Y\in V$ the condition $V^r_v(Y)\in T_{\pi_rY}S$ is a consistent
+affine linear system in $v$ with smooth coefficients, using local
+defining functions of the smooth patch. On a nonempty open subpatch
+its coefficient matrix has constant rank. To see this, take a point
+of maximal rank on $V$ and keep an invertible minor there, allowing
+also rank zero. Solving the pivot equations with the remaining
+components set to zero gives a smooth choice $v=v(Y)$ on the
+subpatch, which we again denote $V$. The pivot solution may leave
+the ball. This is allowed because the smooth arcs used in
+Lemma~\ref{lem:arc} have unrestricted controls. Existence of a ball
+solution in \eqref{eq:next} was used only for consistency.
+
+\paragraph{Step 2. Integral curves through higher jets.}
+Fix any $R\ge r+1$. Over $V$ in $\cA_R$, use \eqref{eq:total} for
+the derivatives through order $R-1$ with $v=v(\pi_{r+1}x_R)$,
+and put $\dot A_R=0$ in the chosen coordinates. This is a smooth
+vector field on the submanifold $\pi_{r+1}^{-1}V$. Indeed, the only
+tangency requirement is at order $r$, precisely the system just
+solved. We integrate this vector field locally through an arbitrary
+point with coordinates $(q_0,p_0,A_0^0,\ldots,A_R^0)$.
+
+To realize the integral curve by actual fields we take the polynomial
+tuple
+\[
+      f(q)=\sum_{i=0}^R \frac{1}{i!}\,A_i^0[q-q_0,\ldots,q-q_0].
+\]
+Its $R$th derivative equals $A_R(t)=A_R^0$. If
+$\dd^{i+1}f(q(t))=A_{i+1}(t)$ then
+$\frac{\dd}{\dd t}\dd^i f(q(t))=A_{i+1}(t)(\dot q(t),\cdot)=\dot A_i(t)$.
+The initial values agree, so descending induction gives
+$\dd^i f(q(t))=A_i(t)$ for every $i$. The equations for $q,p$
+are now exactly the state and adjoint equations for $f$.
+Independence persists on a neighborhood of $q_0$.
+
+Thus every point over $V$, with all the higher arrays arbitrary,
+starts a smooth arc whose projection to $\cA_s$ lies in $B$. The
+set of these initial data contains a manifold of codimension $D$
+in $\cA_R$. Choose $N$ with $(m-l)N>D$ for this piece and then
+$R\ge\max(r+1,a+N)$. This contradicts Lemma~\ref{lem:arc}.
+\end{proof}
+
+The smooth controls in this contradiction are constructed solely to
+test dimension. The original measurable control entered only through
+its interval averages. The proof uses no persistence of a Goh rank,
+choice of pivot, or sign along a sequence of singular times.

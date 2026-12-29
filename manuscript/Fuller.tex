@@ -1,0 +1,105 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+% The optional pdfTeX trailer ID would depend on the output directory.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=25mm,
+            headheight=14pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage{enumitem,booktabs,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{RGB}{18,66,111}
+\definecolor{teal}{RGB}{0,111,99}
+\usepackage[colorlinks,linkcolor=navy,citecolor=teal,urlcolor=teal,
+  bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=0,
+  pdftitle={Finite Fuller order for generic control-affine systems with a control ball of arbitrary dimension},
+  pdfauthor={Haibo Lu},
+  pdfsubject={Geometric control theory and time minimization},
+  pdfkeywords={Fuller phenomenon, chattering, Pontryagin maximum principle, Goh matrix, switching}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Haibo Lu}}
+\fancyhead[R]{\small Finite Fuller order for generic control-affine systems}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlist{leftmargin=*,itemsep=.24em,topsep=.38em}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\overline{\mathbb B}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Hp}{H^\dagger}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+
+\title{\bfseries Finite Fuller order for generic control-affine
+systems with a control ball of arbitrary dimension}
+\author{Haibo Lu\\[2pt]\normalsize Shanghai Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For smooth control-affine systems with controls in the closed
+unit ball of $\R^k$, we study repeated accumulations of times at
+which a Pontryagin extremal admits no smooth local control.
+We prove that, on a relatively open dense set
+of independent drift and control fields, every extremal has Fuller order
+at most $2n-k-2$ for odd $k$ and $2n-k-1$ for even $k$, where $n$ is
+the state dimension. This answers the odd-input question of Boarotto,
+Chitour and Sigalotti. The proof uses an endpoint condition on
+a segment of compatible controls. We also treat tuples that can
+lose rank. For $k\ge2$, every time minimizer of a generic tuple
+in either space has a unique maximizing covector ray and a switching
+zero set of bounded Fuller order. If also $k(k+1)/2+1\ge2n$,
+we bound the jump count and total variation uniformly for each
+such tuple, compact state region and bounded time horizon.
+\end{abstract}
+
+\input{introduction}
+\input{return}
+\input{jets}
+\input{incidence}
+\input{dependence}
+\input{structure}
+\input{optimalrank}
+\input{spacing}
+\input{cusp}
+\input{uniform}
+\input{variation}
+\input{sharpness}
+\input{verification}
+\input{comparison}
+\appendix
+\input{geometry}
+\input{quantitative}
+\input{minimizers}
+
+\section*{Use of artificial intelligence}
+OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and checking mathematical arguments, searching the literature, preparing and revising the manuscript, and preparing and running reproducible computational materials. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.
+
+\input{references}
+\end{document}

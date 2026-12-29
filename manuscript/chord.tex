@@ -1,0 +1,38 @@
+% Coordinates are rational. The tangents have slopes -3/4 and 3/4.
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[c]{.46\linewidth}
+\centering
+\begin{tikzpicture}[x=2.25cm,y=2.25cm,font=\small,>=Stealth]
+  \fill[navy!4] (0,0) circle[radius=1];
+  \draw[-{Stealth[length=2mm]},black!66] (-1.14,0)--(1.36,0) node[right] {$x$};
+  \draw[-{Stealth[length=2mm]},black!66] (0,-1.13)--(0,1.27) node[above] {$z$};
+  \draw[navy,line width=.8pt] (0,0) circle[radius=1];
+  \draw[densely dashed,black,line width=.55pt] (.08,1.19)--(1.28,.29);
+  \draw[densely dashed,black,line width=.55pt] (.08,-1.19)--(1.28,-.29);
+  \draw[teal,line width=1.7pt] (.6,-.8)--(.6,.8);
+  \fill (0,0) circle[radius=1.3pt] node[below left] {$0$};
+  \fill (.6,0) circle[radius=1.5pt] node[below right] {$w$};
+  \fill[teal] (.6,.8) circle[radius=2pt];
+  \fill[teal] (.6,-.8) circle[radius=2pt];
+  \node[above right] at (.63,.84) {$v_+$};
+  \node[below right] at (.63,-.84) {$v_-$};
+  \draw[line width=.8pt,fill=white] (.28,.96) circle[radius=2pt];
+  \draw[thin] (.23,.93)--(-.21,.72) node[left] {$u$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.52\linewidth}
+\small
+In the coordinates $x=(w/|w|)\cdot u$ and $z=e\cdot u$ the
+ball projects onto the unit disk. The thick segment joins
+$v_\pm=(3/5,\pm4/5)$. At the marked point
+$u=(7/25,24/25)$ we have $z>\rho=4/5$. The two dashed
+supporting lines give
+\[
+          \pm z-\rho\ \le\ \frac{|w|^2-w\cdot u}{\rho}
+\]
+for all points of the disk.
+\end{minipage}
+\caption{A compatible chord for $|w|=3/5$ and the supports of the ball at its ends.}
+\label{fig:chord}
+\end{figure}

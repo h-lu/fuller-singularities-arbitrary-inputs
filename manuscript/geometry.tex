@@ -1,0 +1,120 @@
+\section{Where the different orders can occur}\label{sec:geometry}
+
+The dimension estimates also constrain the locations of singularities
+simultaneously across trajectories. Write
+$\mathbb S^*M=(T^*M\setminus0)/\R_{>0}$ for the bundle of positive
+covector rays. It has dimension $2n-1$. The sign of the covector is
+retained.
+
+\begin{cor}\label{cor:geom}
+In either Theorem~\ref{thm:main} or Theorem~\ref{thm:dependent}, the
+open dense set can be chosen to have the following properties. For
+$k\le 2n-1$ and $K$ as in the respective theorem, there are nested
+closed sets $Z_0\supset\cdots\supset Z_K$ in $\mathbb S^*M$,
+depending only on the tuple. For $D=\cE_\lambda$ or $\cG_\lambda$
+under the respective hypotheses of Theorem~\ref{thm:exception},
+\begin{align*}
+ t\in D^{(j)}&\ \Longrightarrow\ (q(t),[p(t)])\in Z_j,\\
+ \dim_{\mathrm H} Z_0&\le 2n-1-k,\qquad
+ \dim_{\mathrm H} Z_j\le K-j\quad(1\le j\le K).
+\end{align*}
+Here $\dim_{\mathrm H}$ denotes Hausdorff dimension in smooth
+Riemannian charts. The set $Z_K$ is locally finite and meets the
+bundle over each compact subset of $M$ in a finite set.
+For any compact $C_*\subset M$ there is $\tau>0$, depending on
+$f,C_*$, such that any two distinct times in $D^{(K)}$ on a
+single such path with states at those times in $C_*$ are separated
+by at least $\tau$. Hence at most $1+T/\tau$ such times occur in
+$[0,T]$. The statements include $\Sigma_q$ and $\Sigma_u$ on
+extremals by inclusion, and $D_h$ for time minimizers if $k\ge2$.
+\end{cor}
+
+\begin{proof}
+Use $S_0=\{h=0\}$ at order zero and the corresponding $S_j$ of
+\eqref{eq:induct} for $j\ge1$, starting with $\cB_*$ for the full
+space. In the jet spaces with positive covector rays take the closure
+of the image of each $S_j$ under passage to rays. Call these closed
+sets $Y_j$. Locally one takes unit covectors. Positive homogeneity
+splits off a free radial factor before closure. Thus codimension
+is at least $k$ at index zero and at least $k+\delta_k+j-1$ at
+$1\le j\le K$, by the preceding estimates. Truncation sends $Y_{j+1}$
+into $Y_j$. Define $Z_j$ as the inverse image of $Y_j$ by
+\[
+ (q,[p])\longmapsto (j^{r_j}_q f,[p]),\qquad
+ r_0=0,\qquad r_j=j+1\quad(j\ge1).
+\]
+
+We verify open dense transversality for these maps. In coordinate
+boxes we stratify the semialgebraic closed sets by finite $C^a$
+stratifications with Whitney condition (a), taking $a>2n$.
+Indeed \cite[\S\S1.1--1.3]{Loi} gives a compatible Verdier
+stratification for each finite family in the semialgebraic
+structure. If $x$ lies in a stratum $A$ in the frontier of $B$,
+the distance of every unit vector of $T_x A$ to $T_y B$ is
+$O(|y-x|)$ as $y\to x$ in $B$. Thus each limit of $T_y B$
+contains $T_x A$, which is condition (a). Work in local ray
+charts as needed. Perturb
+the fields by the cutoff polynomials of Section~\ref{sec:inc},
+now of degree at least $\max_j r_j$. The evaluation including the
+parameters is a submersion, since parameters span all jet fibers
+and the source already varies $q,[p]$. The inverse image of each
+stratum is a $C^a$ manifold. Sard's theorem applied to its projection
+onto the parameter space shows that almost every parameter gives
+transversality to that stratum. Indeed, surjectivity of this
+projection's differential is equivalent to transversality of the
+fixed-parameter map, by the submersion just noted. The dimension
+of the source of the projection minus that of its target is at most
+$2n-1<a$.
+
+On a compact source block transversality to all strata of the
+closed set is open. Otherwise we could take maps $g_i$ converging
+in $C^1$ to a transverse map $g$, and points $x_i\to x$ where
+transversality fails. After extraction $g_i(x_i)$ belongs to one
+stratum $B$ and $T_{g_i(x_i)}B$ converges to a plane $P$. Take a
+convergent subsequence of unit covectors annihilating both
+$T_{g_i(x_i)}B$ and $\im\dd g_i(x_i)$. Closedness gives a stratum
+through $g(x)$ and by (a) its tangent space lies in $P$. The
+limiting covector therefore contradicts transversality of $g$ at
+$x$. A finite collection of compact ray
+charts covers the fibers over each compact coordinate block, with
+the blocks chosen to cover by their interiors. Use the locally
+finite perturbation argument of Section~\ref{sec:inc} to obtain
+the open dense condition on all blocks at once.
+
+Preimages of strata now have dimension at most $2n-1$ minus the
+corresponding codimension. This gives the claimed Hausdorff bounds
+by countable covers. At the top index the codimension is at least
+$2n-1$, also when $K=0$ and $k=2n-1$. The only strata that can be
+met have exactly that codimension. Near a hit, no different such
+stratum can accumulate there, by the frontier condition and the
+strict dimension drop on a frontier. The preimage is locally
+zero-dimensional and discrete. Closedness gives local finiteness,
+and the fibers over a compact base set form a compact bundle.
+
+For the separation assertion we ensure that at an \emph{actual}
+top-order time no frozen control in the ball gives zero velocity in
+$\mathbb S^*M$. This is automatic for frames. For unrestricted tuples
+and $k\le2n-2$ we have $K\ge1$, so the actual lifted second jet lies
+in $\cB_*$. A zero ray velocity at a control $v$ would mean
+$F_v=0$ and $-(\dd F_v)^\TT p=\gamma p$ for some scalar $\gamma$.
+Then the fixed state with covector $e^{\gamma t}p$ and constant
+control $v$ is a smooth arc in $\cB_*$ by homogeneity. The count
+of Section~\ref{sec:stationary} excludes these data generically.
+More explicitly, the locus of such data is semialgebraic, conic in
+$p$, and has codimension at least $2n$. Project, take closure and
+apply avoidance as before. For $k=2n-1$ one excludes
+$h=0$, $p(f_0)=0$ instead, which gives $2n$ independent value
+equations and is necessary for zero state velocity at $h=0$.
+
+If the asserted separation failed there would be pairs of times
+with differences tending to zero. Over $C_*$ only finitely many
+initial and terminal rays are possible, so choose a subsequence
+with each endpoint fixed in the ray bundle. The projected lifted
+velocities are smooth in position and affine in control. They are
+uniformly bounded on a small closed chart neighborhood of the
+initial point for controls in the ball. The short paths therefore
+remain in this chart and converge uniformly to the initial point,
+so the two endpoints coincide. A convergent subsequence of interval
+averages now gives a frozen control with zero ray velocity at that
+point, a contradiction.
+\end{proof}

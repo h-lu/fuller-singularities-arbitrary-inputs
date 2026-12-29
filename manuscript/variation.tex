@@ -1,0 +1,286 @@
+\section{Uniform total variation in the finiteness range}
+\label{sec:variation}
+
+To control the turning between successive jumps we estimate
+$r^2|\dot u|$ on intervals where $r$ is small. The sublevel
+bound of Theorem~\ref{thm:uniform} controls the lengths of these
+intervals. Lemma~\ref{lem:long} will limit how often $r$ can
+rise and fall at widely separated heights.
+
+\begin{theorem}\label{thm:variation}
+For $k\ge2$ and $\binom{k+1}{2}+1\ge2n$, on the same open dense
+sets as Theorem~\ref{thm:uniform}, for every compact state region
+there is a constant $C$ such that every time minimizer staying
+there has a representative with
+\begin{equation}\label{eq:varfull}
+                   \operatorname{Var}_{[0,T]}u\le C(1+T).
+\end{equation}
+For every $1\le p_*<\infty$,
+\[
+ \int_0^{T-\ell}\abs{u(t+\ell)-u(t)}^{p_*}\,\dd t
+       \le 2^{p_*-1} C(1+T)\ell,\qquad 0<\ell<T .
+\]
+Consequently $u\in W^{s,p_*}([0,T])$ for $0<s<1/p_*$.
+\end{theorem}
+
+Work on short closed time intervals in one chart, with covector
+length bounded above and below after a fixed normalization on
+each chart interval. Use the same scaling throughout when taking
+subintervals. Recall $X$ of Section~\ref{sec:spacing}. Define
+\[
+            F=r|X|=r^2|\dot u|\quad(r>0),\qquad F=0\quad(r=0).
+\]
+For a closed interval $I$ of positive length use the notation
+\[
+            L=|I|,\qquad M=\max_I r,\qquad V=M/L .
+\]
+Here $M>0$ by Theorem~\ref{thm:min}. We use the estimates
+\begin{equation}\label{eq:fv}
+       L\le C M^{2/3},\qquad L\le C V^2,\qquad
+       \operatorname{osc}_I F\le C LM .
+\end{equation}
+The first two are equivalent and follow from \eqref{eq:nzeros}
+applied on the subarc, since $|p|$ is bounded below. For large $M$
+use $L\le1$. The last follows from \eqref{eq:angcancel} by
+continuity across the finitely many zeros.
+
+\subsection{A bound on the angular velocity}
+
+When $V$ is small we improve the elementary bound $F\le Cr$.
+We need a local version of this improvement at a smaller peak
+inside $I$.
+
+\begin{lemma}\label{lem:fbound}
+Uniformly on these intervals,
+\begin{equation}\label{eq:fup}
+               \sup_I F\le C M V^2 .
+\end{equation}
+At any positive interior local maximum of $r$ of value $m$,
+one also has $F\le C m V^2$ at that point.
+\end{lemma}
+
+\begin{proof}
+The assertion for $V$ bounded away from zero holds by $F\le Cr$.
+Take a sequence with $V\to0$ and normalize as above. On a
+subsequence the lifts at an arbitrarily chosen anchor in $I$
+converge to a limit $\lambda_*$, and $L\to0$ by \eqref{eq:fv}.
+Since $M=o(L)$, the limit satisfies \eqref{eq:cuspdata} by
+Lemma~\ref{lem:pairs} and avoidance of $\mathcal T_+$.
+Use the moving splitting \eqref{eq:anchor} at that anchor and write
+\[
+ D=1-u_x,\quad d^2=\frac1L\int_I D,\quad
+ b=|1-\tau|+|a_{0,z}|,\quad P^2=d^2+b+V^2 .
+\]
+Here $P$ denotes the positive square root. We have $d\to0$ and
+$\|S\|\le C(L+V)\le C'V$ by \eqref{eq:smallblock} on the whole
+interval.
+
+Compare $X$ with the angular field of \eqref{eq:frozenang} for
+the leading plane alone, with $a=\sigma e$ and zero small block.
+The difference in norm is at most
+$C(b+L+\|S\|\sqrt D)$ since $|u_z|^2\le2D$. Absorbing a small
+multiple of $D$ gives
+\begin{equation}\label{eq:fD}
+ F\le Cr(D+b+V^2),\qquad
+ rD\le C\big(F+r(b+V^2)\big)
+\end{equation}
+a.e. Average the first bound and use the oscillation estimate
+in \eqref{eq:fv}. Then the second bound gives
+\begin{equation}\label{eq:prelim}
+ \sup_I F\le CMP^2,\qquad
+ r-h_x\le CMP^2,\qquad
+ |h_y|+|h_z|\le C\sqrt{Mr}\,P
+\end{equation}
+everywhere by continuity. Integrating $\dot h_y,\dot h_z$ and
+using $\|S\|\le CV$ gives
+\[
+   |1-\tau-d^2|\le C(VP+L),\qquad
+   |a_{0,z}|\le C(VP+Vd+L).
+\]
+Indeed the endpoint displacements divided by $L$ are $O(VP)$.
+Consequently $P^2\le C(d^2+VP+V^2)$ and $P\le C'(d+V)$.
+
+If $d/V$ were unbounded, take a subsequence with $V=o(d)$.
+Now $r\le M=o(Ld)$, $|h_y|\le CMP=o(Ld^2)$,
+$1-\tau=d^2+o(d^2)$, $|a_{0,z}|=o(d^2)$,
+$\|S\|=o(d)$ and $L=o(d^2)$. Thus \eqref{eq:scalehyp}
+holds, with $\dot h_y=\sigma(D-d^2)+o(d^2)$.
+This last equation gives convergence of $D\,\dd s/d^2$
+in rescaled time to Lebesgue measure. Lemma~\ref{lem:angularscale}
+excludes this. We have proved, in this splitting,
+\begin{equation}\label{eq:controlf}
+    P=O(V),\qquad b=O(V^2),\qquad
+    r-h_x\le CM V^2,\qquad |h_y|+|h_z|\le C\sqrt{Mr}\,V ,
+\end{equation}
+as well as \eqref{eq:fup}.
+
+At a positive local maximum of value $m$, the trajectory is
+smooth nearby. Using $(r^2)'=2h\cdot a$ we get
+\[
+             0\ge (r^2)''/2=(a-Hu)\cdot a+h\cdot\dot a .
+\]
+With \eqref{eq:anchor} and $b=O(V^2)$ the first term is
+$\sigma^2 D+O(V^2)$. Indeed the leading plane contributes
+$\sigma^2\tau(\tau-u_x)$ at the anchor coefficients, and the
+complement contributes at most $C|a_{0,z}|$. Changes of the
+coefficients cost $O(L)$. The last term is $O(m)=O(V^2)$ since
+$m\le LV$ and $L\le CV^2$. Thus $D\le CV^2$ there, and
+\eqref{eq:fD} gives the asserted $F\le C m V^2$.
+All bounds are uniform. Otherwise the same subsequence argument
+applied to intervals with diverging ratios would contradict the
+bounds just proved.
+\end{proof}
+
+\subsection{Excursions at different heights}
+
+Call $I$ an excursion of factor $Q\ge4$ if both endpoint values
+of $r$ are at most $M/Q$. On any sufficiently short such interval
+\begin{equation}\label{eq:flow}
+                     \sup_I F\ge c M V^2
+\end{equation}
+with $c>0$ independent of $Q$. Indeed, in the component of
+$r>M/2$ through a maximum, there are points with
+$r'\ge V/2$ and with $r'\le -V/2$ by the mean value theorem.
+Throughout this component $r'=a\cdot u$, and
+$|\dot u|\le4\sup_I F/M^2$. Consequently
+$V\le CL+C L\sup_I F/M^2$. Here $L/V\le C\sqrt L$ by
+\eqref{eq:fv}, proving \eqref{eq:flow}.
+
+\begin{lemma}\label{lem:threelevels}
+There exist $Q\ge4$ and $L_*>0$ such that on a time interval
+of length at most $L_*$ there are no three nested excursions
+$I_1\subset I_2\subset I_3$ of factor $Q$ with
+$M_1\le M_2/Q$, $M_2\le M_3/Q$, using subscripts for their
+respective maxima.
+\end{lemma}
+\begin{proof}
+Otherwise take shrinking intervals and such triples with
+$Q\to\infty$. For $i=2,3$ the preceding smaller maximum is an
+interior local maximum inside $I_i$. Lemma~\ref{lem:fbound} bounds
+$F$ there by $C M_{i-1} V_i^2$. On the other hand \eqref{eq:flow}
+gives a point in $I_i$ with $F\ge c M_i V_i^2$.
+The oscillation in \eqref{eq:fv} therefore implies
+\[
+ V_i^2\le C L_i,\qquad
+ c L_i^{3/2}\le M_i\le C L_i^{3/2},\qquad i=2,3 .
+\]
+In particular $L_2=o(L_3)$.
+
+Use the same anchor in $I_2$ for both splittings in
+\eqref{eq:controlf}. Put $l=L_2$.
+At the anchor, by the estimates on $I_2$,
+\[
+ \|S\|\le C\sqrt l,\quad |a_0-H_0 w|\le Cl,\quad
+ r\le C l^{3/2},\quad r-h_x\le C l^{5/2},\quad
+ |h_y|+|h_z|\le C l^2 .
+\]
+Use the interval from this point to the farther endpoint of $I_3$
+and orient it forward. Its length $L$ is comparable to $L_3$,
+with $l=o(L)$. The estimates on $I_2$ give an initial
+$r=o(L^{3/2})$, $r-h_x=o(L^{5/2})$ and transverse components
+$o(L^2)$. At the far endpoint $r\le M_3/Q$, so
+\eqref{eq:controlf} on $I_3$ gives
+$|h_y|+|h_z|\le C M_3 V_3/\sqrt Q=o(L^2)$.
+After extraction the lifts at the anchor converge with nonzero
+covector, and the orthonormal pairs also converge, reversing
+the sign of $e$ when we reverse time. Thus \eqref{eq:longdata}
+holds. Lemma~\ref{lem:long} contradicts avoidance of
+$\mathcal T_+$.
+\end{proof}
+
+
+\subsection{A finite partition and a summable estimate}
+
+We first bound the number of disjoint excursions. By cutting
+the interval at a bounded number of points we can then estimate
+the variation on each piece by summing over the dyadic ranges of $r$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:variation}]
+Fix the factor $Q$ of Lemma~\ref{lem:threelevels} and restrict to
+intervals sufficiently short for that lemma and \eqref{eq:flow}.
+The closed hull of any nonempty finite collection
+of such excursions is again one, since the endpoint values can
+only decrease relative to the new maximum. If a subexcursion
+of height $m$ and length $l$ lies in a hull of height $M$ and
+length $L$, then \eqref{eq:flow} and \eqref{eq:fup} give
+\[
+                    c\,m^3/l^2\le C\,M^3/L^2 .
+\]
+Thus a subexcursion of height at least $M/Q$ has length at least
+$c_1 Q^{-3/2}L$. Choose an integer $N>Q^{3/2}/c_1$.
+If there were $N^2$ disjoint excursions, group them in time
+order into $N$ groups of $N$. Of the disjoint group hulls one
+has height less than $1/Q$ times that of the full hull.
+Within this group some member has height less than $1/Q$
+times that of its group hull. This contradicts
+Lemma~\ref{lem:threelevels}.
+
+There is consequently a set of at most $N^2$ points meeting
+every closed excursion on the short interval. For any finite
+collection, choose the earliest right endpoint, discard intervals
+containing it, and repeat. The chosen intervals are pairwise
+disjoint. For all excursions at once, use the finite intersection
+property on the compact product of $N^2$ copies of the short
+interval. Meeting a fixed closed interval is a closed condition
+on the list of points.
+
+Cut at these points. On the closure of each remaining piece,
+for $a\le t\le b$ in it we have
+\begin{equation}\label{eq:quasi}
+                   r(t)\le Q\max(r(a),r(b)).
+\end{equation}
+A strict violation would give a closed excursion strictly inside
+the piece, moving the ends inward slightly if necessary. Choose
+a point of minimum value $m$ in the piece and work on each side
+of it. For a dyadic value $q=2^j$ with $j\in\mathbb Z$, consider
+the times on this side with $q\le r<2q$. If there are any, let
+$I$ run from the minimum to the farthest point on that side with
+$r\le2q$. It contains all the times under consideration.
+Omit zero-length intervals in this integral estimate. Write
+$L=|I|$. We have $M\le 2Qq$ by \eqref{eq:quasi}, and
+$L\le C q^{2/3}$ by \eqref{eq:fv}. Also $F$ at the minimum is
+at most $Cm$. Therefore
+\[
+ \sup_I F\le C\min(q^3/L^2,\ m+Lq)
+\]
+by \eqref{eq:fup} and the oscillation bound in \eqref{eq:fv}.
+The variation integral on the selected times is at most
+\[
+ \frac{L}{q^2}\sup_I F
+ \le C\min\left(\frac qL,\frac{mL}{q^2}+\frac{L^2}q\right)
+ \le C'\left(\sqrt{m/q}+q^{1/3}\right).
+\]
+For the last inequality use the geometric mean for the first
+two alternatives and $L^2/q\le C q^{1/3}$. This sums uniformly
+over the dyadic values, since $q>m/2$ and $q$ is bounded above
+by the compact-region bound on $r$. When $m=0$ the first term
+vanishes identically.
+
+The integral of $|\dot u|$ over $r>0$ is thus uniformly bounded
+on every short interval. There are uniformly finitely many
+jumps there by Theorem~\ref{thm:uniform}, and each contributes
+at most two to the variation. Choosing the right limit at interior
+jumps and the interior limits at the ends gives \eqref{eq:varfull}
+after summing the short intervals. Finally
+$\int_0^{T-\ell}|u(t+\ell)-u(t)|\,\dd t\le\ell\operatorname{Var}u$
+by integration against the variation measure. Since $|u|\le1$,
+we obtain the stated bound for every $p_*\ge1$. Integration
+against $\ell^{-1-sp_*}\,\dd\ell$ gives a finite fractional
+Sobolev seminorm for $sp_*<1$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:minimum}]
+\textbf{(a)} Intersect the finitely many open dense sets used in
+Theorems~\ref{thm:min}, \ref{thm:optimalrank} and~\ref{thm:sharpmin}
+in the respective spaces. These give uniqueness and saturation
+of the control, uniqueness of the covector ray on each subarc,
+and \eqref{eq:sharporder} for each lift.
+
+\textbf{(b)} If $D_k+1\ge2n$, Theorem~\ref{thm:sharpmin}(b)
+and Proposition~\ref{prop:simple} identify every interior zero
+as a jump and give smooth extensions up to the endpoints.
+Off the zeros the maximizing feedback is smooth, so there
+are no further jumps. Adding \eqref{eq:nzeros} and
+\eqref{eq:varfull} gives the stated uniform bound.
+\end{proof}
+

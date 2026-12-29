@@ -1,0 +1,298 @@
+\section{Sharp sublevel estimates in the frame space}
+\label{sec:sharpness}
+
+For frames, the two explicit exponents in
+Theorems~\ref{thm:spacing} and~\ref{thm:uniform} are sharp as
+generic bounds. The following examples also limit the possible
+exponents in the remaining range. They use strict time minimizers
+and allow open perturbations of all fields.
+
+\begin{theorem}\label{thm:sharpness}
+Let $2\le k<n$ and use the frame space on $\R^n$. Put
+\[
+ \alpha=\begin{cases}
+       1   & B_k\ge2n,\\
+       2/3 & B_k<2n\le D_k+1,\\
+       1/2 & D_k+1<2n .
+ \end{cases}
+\]
+There is a nonempty relatively open set of frames with the
+following property. For each frame in it there are $c,C>0$,
+a compact state region and, for all sufficiently small
+$\epsilon>0$, a time minimizer of duration $c\epsilon^\alpha$
+in that region with a maximizing lift satisfying throughout
+\begin{equation}\label{eq:lowerex}
+       C^{-1}\epsilon\le |h|/|p|\le C\epsilon .
+\end{equation}
+In the first range every frame has this property. In each range
+the estimate
+\[
+ \left|\{t:|h(t)|\le\epsilon|p(t)|\}\right|
+          \le C'(1+T)\epsilon^\gamma,\qquad 0<\epsilon\le1 ,
+\]
+uniform over minimizing arcs in each compact region, fails on
+this open set for every $\gamma>\alpha$.
+\end{theorem}
+
+Thus no higher exponent can hold on a dense subset of frames.
+When $D_k+1<2n$ the example gives only a restriction on possible
+exponents. In that range Appendix~\ref{sec:minquant} proves a
+power estimate, leaving a gap to the exponent $1/2$.
+
+\subsection{A short minimizing arc at a prescribed covector}
+
+At a point $q_*$ choose $p_*$ with $h_*=0$ and $p_*(f_0)>0$,
+possible by independence. Write $\lambda_*=(q_*,p_*)$.
+For $\alpha=1$ choose any unit $w$. For $\alpha=2/3$
+assume \eqref{eq:cuspdata} and use its $w$. For $\alpha=1/2$
+assume in addition $B\in\R w$ as in \eqref{eq:sharptest}.
+We first establish \eqref{eq:lowerex} under these respective
+point conditions.
+
+We take $q(0)=q_*$ and $p(0)=p_*+O(\epsilon)$ with
+$h(0)=\epsilon w$, possible by independence of the controlled
+columns. We solve the smooth maximizing equations off $h=0$. We claim that up to $T=c\epsilon^\alpha$
+with $c>0$ sufficiently small we have
+\begin{equation}\label{eq:duration}
+ \tfrac12\epsilon\le r\le 2\epsilon,\qquad
+ \Delta=\sup_{[0,T]}|u-w|\le
+ \begin{cases}
+ 2 &\alpha=1,\\
+ C(T+T^2/\epsilon)&\alpha=2/3,\\
+ CT&\alpha=1/2 .
+ \end{cases}
+\end{equation}
+All constants apart from $c$ can be taken independent of sufficiently
+small $c,\epsilon$. The first case follows from the uniform Lipschitz
+bound on $h$. In the other two cases
+\[
+ |\dot r|\le C(\epsilon+t+|u-w|),\qquad
+ |X|\le C(\epsilon+t+|u-w|^2)
+\]
+by $a_*\perp w$ and \eqref{eq:frozenang}.
+For $\alpha=1/2$ we have the stronger bound
+\begin{equation}\label{eq:betterX}
+ |X(t)|\le C\left(\epsilon+t^2+|u(t)-w|^2+
+                               \int_0^t |u-w|\right).
+\end{equation}
+Indeed at $\lambda_*,u=w$ the derivative in $\lambda$ of the
+angular field along $\cX_w$ is $B-(B\cdot w)w=0$.
+The lift increment from $\lambda_*$ is
+$t\cX_w(\lambda_*)+O(\epsilon+t^2+\int_0^t|u-w|)$.
+Use Taylor expansion in the lift, bounding the mixed term by
+$C(t^2+|u-w|^2)$.
+
+Set $b=T+T^2/\epsilon$ in the second case, $b=T$
+in the third. While $r$ stays in the indicated range and
+$|u-w|\le K b$, integrate $|\dot u|=|X|/r$. For $\alpha=2/3$
+the result is bounded by $C b+C K^2 T b^2/\epsilon$.
+For $\alpha=1/2$ it is bounded by
+$C T+C(1+K+K^2)T^3/\epsilon$ by \eqref{eq:betterX}.
+Choose $K$ large, then $c$ small. The bounds are strictly below
+$K b$, since $Tb/\epsilon$ is small in each case.
+Also $|r-\epsilon|\le C T(\epsilon+T+K b)<\epsilon/2$.
+A first-exit argument proves \eqref{eq:duration}, as bounded
+state and covector speeds keep the solution in a compact chart.
+This yields \eqref{eq:lowerex} for that arc.
+
+\paragraph{Comparison with all competitors.}
+In a common chart let $C_*$ be the matrix of the controlled
+columns at $q_*$. Suppose a competitor $v$ hits $q(T)$ at time
+$0\le T'\le T$. All competitors stay in the chart up to this
+time by the local speed bound for small $T$. Put
+\[
+ z=v-u,\qquad m=\int_0^{T'} z,\qquad
+ d=\int_0^{T'} |z|,\qquad b'=T-T'.
+\]
+Use moving coordinates for the chosen reference from $q_*$.
+The competitor displacement at $T'$ is
+$C_* m+O(Td)$ by the integral equation. The required displacement
+is
+\begin{equation}\label{eq:competitor}
+ \phi_{T'}^{-1}(q(T))-q_*
+   =b'f_0(q_*)+C_*\int_{T'}^T u+O(Tb').
+\end{equation}
+This follows by integrating the reference velocity after $T'$
+and using $\dd\phi_{T'}^{-1}=I+O(T)$ in the chart.
+Independence of the frame gives
+$b'+|m-\int_{T'}^T u|\le C T(d+b')$. Absorbing the last term,
+\begin{equation}\label{eq:competitormean}
+                         |m|+b'\le CT d .
+\end{equation}
+The displacement \eqref{eq:competitor} paired with $p(0)$ is
+at least $c_0 b'$ for some $c_0>0$ by $p_*(f_0)>0$ and
+$h(0)=\epsilon w$.
+
+On the other hand expansion of the actual displacement paired
+with $p(0)$ gives
+\begin{equation}\label{eq:competitorcost}
+ \int_0^{T'} h\cdot z+
+ \tfrac12\int_{s<t} z(s)^\TT H(0) z(t)\,\dd s\,\dd t+
+                       O(T d^2+|m|^2).
+\end{equation}
+Indeed the remainder after two iterations is $O(d^3)$ by bounded
+spatial derivatives, and $d\le2T$. Freeze only the quadratic term
+at time zero, costing $O(Td^2)$. Its symmetric part depends
+quadratically on $m$ as in \eqref{eq:area}. These estimates use
+no derivatives of either control. Since $u$ is unit and $|v|\le1$,
+the first term is at most $-(\epsilon/4)\int_0^{T'}|z|^2$.
+
+For $\alpha=1$ the remaining terms cost at most
+$C d^2\le C T\int_0^{T'} |z|^2$. For the other cases $H_*$
+vanishes as a form on $w^\perp$, and $H(0)-H_*=O(\epsilon)$.
+The longitudinal component has the additional bound
+\[
+ \int_0^{T'} |w\cdot z|
+ \le-\int_0^{T'} u\cdot z+\Delta d
+ \le |m|+2\Delta d\le C(T+\Delta)d.
+\]
+This uses $u\cdot z\le0$ pointwise. Thus the terms after the
+first in \eqref{eq:competitorcost} are bounded by
+\[
+              C(T+\Delta+\epsilon)T\int_0^{T'} |z|^2 .
+\]
+For $\alpha=2/3$ this coefficient is
+$O(T^2+T^3/\epsilon+\epsilon T)$, and for $\alpha=1/2$ it is
+$O(T^2+\epsilon T)$. Thus in all three cases, by decreasing $c$
+if necessary, we can bound the terms after the first by
+$(\epsilon/8)\int_0^{T'}|z|^2$. We get
+\[
+ 0\le c_0 b'\le -(\epsilon/8)\int_0^{T'}|z|^2 .
+\]
+Consequently $T'=T$ and $z=0$ a.e., proving strict optimality.
+
+
+\subsection{Persistence of the point conditions}
+
+We verify existence on open families. In local coordinates on
+$\R^n$ write the first $k+1$ coordinate vectors as
+$E_0,E_1,\ldots,E_k$ and the $l=n-k-1$ extra ones as $Z_a$.
+Use the origin, the values $f_i(0)=E_i$ and $p_*=\dd x_0$.
+Take the first derivatives so that $H_*e_1=e_2$,
+$H_* e_2=-e_1$ with all other columns zero, and $a_*=e_2$,
+writing $e_i$ for the control basis. These assignments are possible
+by the first-derivative surjectivity of Section~\ref{sec:inc},
+using only the $\dd x_0$ components of the derivatives. Thus
+$w=e_1$. In the following assignments use the constant coordinate
+basis $W=E_0+E_1,E_1,\ldots,E_k,Z_1,\ldots,Z_l$ and the corresponding
+fields $g_W=f_0+f_1$, $g_{E_j}=f_j$ for $j\ge1$. We write
+$\Gamma(A,B)=p([g_A,g_B])$ for pairs of these first $k+1$
+directions.
+
+Fix $p(E_0)=1$ and solve $h=0$ for $p(E_i)$, $1\le i\le k$.
+This leaves $n+l=2n-k-1$ coordinates, namely $q$ and $p(Z_a)$.
+We need the equations for the remaining point conditions to have
+independent differentials in these coordinates for a single
+fixed tuple. This will ensure persistence when the tuple varies.
+The first-jet condition remaining in \eqref{eq:cuspdata} is smooth
+at the model point, of codimension
+$m=\binom{k-1}{2}+1$. Its normal rows there can be taken to be
+the variations of
+\begin{equation}\label{eq:pairedrows}
+ \begin{gathered}
+ \Gamma(A,B)\quad \text{for all unordered pairs from }
+                 \{W,E_3,\ldots,E_k\},\\
+                         \Gamma(W,E_2).
+ \end{gathered}
+\end{equation}
+Choose either orientation for each unordered pair. Indeed the
+rank equations differentiate to $\delta H_{ij}=0$ for $i,j\ge3$.
+The range equations give the components $j\ge3$ of
+$\delta a-\delta H e_1$, and the norm equation gives component
+$2$, as follows from \eqref{eq:block} or differentiation on the
+rank and range locus. These components are precisely the remaining
+rows of \eqref{eq:pairedrows}.
+
+\paragraph{First jets when $B_k<2n$.}
+Here $m\le n+l$. We explain how to get independent rows on the
+remaining coordinates. Assign distinct coordinate directions to
+the pairs as follows. Assign $E_2$ to $(W,E_2)$. If $k\ge4$,
+arrange the $k-1$ vertices of the first list of
+\eqref{eq:pairedrows} in a cycle. Assign each cycle edge to
+its starting vertex. If $k=3$ assign its only edge to $W$,
+and if $k=2$ there are no such edges. In the cycle case assign
+any remaining edges to distinct members of
+\[
+                E_1,\qquad Z_a,\qquad p(Z_a)
+\]
+where the last symbols mean variations of the covector coordinates.
+There are enough by $m\le n+l$.
+
+For a pair $(A,B)$ assigned to endpoint $A$, prescribe
+$\dd x_0(\dd^2 g_B[A,A])$. This contributes only to the indicated
+row and column among the tested pairs, up to orientation.
+For an assignment to an outside state direction $Z$ (including
+$E_1$), use $\dd x_0(\dd^2 g_B[Z,A])$. The other entry due to
+symmetry has $Z$ in the bracket pair, hence is outside the list.
+For the covector column $p(Z_a)$ prescribe the $Z_a$ component
+of the bracket by the corresponding first derivatives. This
+does not alter the prescribed form at $p_*$. It realizes an
+arbitrary column on the tested pairs, since $p(E_i)$ have
+zero derivative in this column at the model values. Choose these
+columns first. Subsequent scalar second derivatives do not change
+them. In the state columns the already prescribed lower jets
+contribute fixed entries. Taking the assigned second derivatives
+with a common sufficiently large coefficient gives full row rank
+by the nonzero leading term of the designated minor.
+
+\paragraph{Second jets when $D_k+1<2n$.}
+Now $m+k-1\le n+l$. Use a different assignment for the first rows.
+Each $(W,E_i)$, $2\le i\le k$, uses $E_i$, by the second derivative
+of $g_W$ along $E_i,E_i$. The remaining
+$\binom{k-2}{2}$ pairs use distinct extra state or covector
+directions. For $k\ge3$ we have
+$2l\ge D_k-2k=k(k-3)/2\ge\binom{k-2}{2}$, and for $k=2$ there
+are no such pairs.
+
+We must impose the $k-1$ equations of $B\in\R w$ as well. At
+the model point, in component $i\ge2$ the second-derivative part
+of $B$ is
+\[
+        \dd x_0\big(\dd^2 f_i[W,W]-\dd^2 g_W[W,E_i]\big).
+\]
+Prescribe the first term to make each such $B_i$ vanish.
+These terms use none of the assigned directions for the first
+rows, since their effect on those rows is in the $W$ column.
+Conversely the scalar second derivatives assigned above avoid
+these terms and the mixed ones displayed here. Thus the first
+rows retain full rank.
+
+On the first incidence impose $B_i-(w_i/w_1)B_1=0$ for $i\ge2$.
+In the state columns of their differentials one can prescribe
+arbitrary entries by the third derivatives
+$\dd x_0(\dd^3 f_i[Z,W,W])$ as $Z$ ranges over all state basis
+directions. Each component and column has its own entry, because
+$i\ge2$ and $g_W=f_0+f_1$. The covector columns can first be
+prescribed independently by the extra $Z_a$ components of
+$\dd^2 f_i[W,W]$. They enter by varying $p(Z_a)$, and at $p_*$
+these extra components affect neither the values of $B$ nor the
+first rows. Terms from differentiating $w$ use only the already
+fixed lower data in each of these prescriptions. Equivalently
+one may extend $w$ smoothly off the first incidence by the
+fixed rank chart before restricting the differentials to its
+tangent space. This proves full rank for the combined equations.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:sharpness}]
+All the assigned jets are realized by polynomials near zero.
+Multiply their differences from the constant frame by a smooth
+cutoff in a sufficiently small ball, equal to one near zero.
+The differences vanish at zero, so the global fields remain
+independent by taking the support small. The nonzero minor
+persists and the equations have a nearby solution for every
+sufficiently close tuple in the strong Whitney topology. Closeness
+through order three on a compact neighborhood of the origin suffices
+for $C^1$ closeness of the equations. Indeed
+fix the unused coordinates, apply the inverse function theorem
+on the remaining ones, and use persistence of a regular zero
+under small $C^1$ changes there. This last assertion also follows
+by composing with the local inverse and applying Brouwer on a
+small closed ball. The covector still pairs positively with the
+drift. Thus in each range the required points, and hence the
+minimizing arcs proved above, exist on a nonempty open family.
+In the first range no jet prescriptions beyond $h=0$ are needed.
+For any exponent greater than $\alpha$, applying the proposed
+estimate at level $C\epsilon$ would bound $c\epsilon^\alpha$
+by a higher power times a fixed constant for all sufficiently
+small $\epsilon$. This is impossible.
+\end{proof}
+

@@ -1,0 +1,419 @@
+\section{Quantitative regularity of minimizing controls}\label{sec:minquant}
+
+Theorem~\ref{thm:quantitative}(a) controls the clustering of
+nonisolated times. The last example of Section~\ref{sec:examples}
+illustrates the problem with isolated contacts on general
+extremals. For minimizers we can estimate all small switching
+values, including isolated zeros, even in the dimensions where
+Theorem~\ref{thm:uniform} does not apply. The extra ingredient
+is a lower bound on the distance to strictly interior controls
+measured by the uniform norm of a primitive.
+
+\begin{theorem}\label{thm:smallh}
+Suppose $k\ge2$. With the generic tuples and compact-set convention
+of Theorem~\ref{thm:quantitative}, there exists
+$0<\gamma=\gamma(n,k)<1$ such that for every time minimizer and
+every extremal lift of it,
+\begin{equation}\label{eq:smallh}
+ \left|\{t:\abs{h(t)}\le\epsilon\abs{p(t)}\}\right|
+       \le C(1+T)\epsilon^\gamma,\qquad 0<\epsilon\le1 .
+\end{equation}
+The same estimate holds for $|N_\epsilon(D_h)|$. In particular
+the upper box dimension of $D_h$ is at most $1-\gamma$.
+For $1\le p_*<\infty$ the minimizing control satisfies
+\begin{equation}\label{eq:translation}
+ \int_0^{T-\ell}\abs{u(t+\ell)-u(t)}^{p_*}\,\dd t
+ \le C_{p_*}(1+T)\ell^\gamma,\qquad 0<\ell<\min(1,T).
+\end{equation}
+Consequently $u\in W^{\sigma,p_*}([0,T])$ for $0<\sigma<\gamma/p_*$.
+The constants are independent of the minimizing trajectory, its
+duration and the lift.
+\end{theorem}
+
+\subsection{A quantitative shortening test}
+
+We quantify the endpoint construction of Lemma~\ref{lem:goh}
+along a Lipschitz reference control, keeping track of the margin
+to the sphere and the length of the interval.
+
+\begin{lemma}\label{lem:shorten}
+For the given compact region there are $c>0$, $L_0>0$ and a positive
+integer $N=N(n,k)$ with the following property. On a minimizing
+subarc of length $L\le L_0$, parametrized from zero, let $u_0$
+be any control satisfying
+\[
+ 0<\xi\le1,\qquad \abs{u_0}\le1-\xi,\qquad
+ \operatorname{Lip}(u_0)\le\xi^{-1}.
+\]
+Then
+\begin{equation}\label{eq:primitive}
+ \sup_{0\le t\le L}\left|\int_0^t(u-u_0)\,\dd s\right|\ge c(\xi L)^N .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use finitely many enlarged compact coordinate neighborhoods. Take
+$L_0\le1$ so small that all the short paths under consideration from
+each starting point, including variations and the path driven by
+$u_0$, stay in one such chart. This follows from uniform speed
+bounds. Apply Theorem~\ref{thm:quantitative} on the enlargement.
+
+Use the moving coordinates of Lemma~\ref{lem:goh}, now around
+the reference path for $u_0$. We can choose the $n$ columns of
+\eqref{eq:span} for that path at times in $[L/4,3L/4]$ separated
+by at least $L/(10n)$ and with successive distances from the
+spans of the preceding columns at least $c_1 L^{1/\beta}$.
+Indeed, we exclude neighborhoods of radius $L/(10n)$ around
+the times already chosen. The time set remaining has measure at least $L/4$.
+Take a unit covector annihilating the previous span. On some
+remaining time the sum $\abs h+\norm H_{\rm F}$ for its adjoint
+is at least $c_2 L^{1/\beta}$, by \eqref{eq:sublevel} with
+sufficiently small constant and a uniform lower bound on the adjoint
+norm. One of the columns has at least a fixed fraction of that
+pairing in absolute value. This proves the assertion by induction.
+All columns are bounded, so by the determinant formula the inverse
+basis matrix has norm at most $C L^{-n/\beta}$.
+
+Use the pulses from Lemma~\ref{lem:goh} with amplitude $\xi/2$.
+For an integer $m\ge\max(2,n/\beta)$ the resulting parameter map
+in moving coordinates, defined on $\abs z\le c_3 L^2$, has the form
+\[
+ x_0+Pz+e(z),\qquad
+ \norm{P^{-1}}\le C(\xi L)^{-m},\qquad
+ \abs{e(z)}\le C\xi^{-1}\abs z^{3/2}.
+\]
+Here $c_3$ is small enough for disjoint windows before the final
+time. To verify uniformity, the short reference flows and their
+inverses have bounded spatial derivatives through order three,
+by differentiating the integral equation in initial data. The
+pulled-back fields $g_i$ have bounded spatial derivatives through
+order two. Their time derivatives are the pullbacks of
+$[F_{u_0(t)},f_i]$, with bounded first spatial derivatives and
+Lipschitz constant in time at most $C\xi^{-1}$. Thus the linear
+Taylor approximation in time used in \eqref{eq:commute} has remainder
+at most $C\xi^{-1}\abs{t-t_0}^2$. All other estimates there use
+only uniformly bounded derivatives. The same expansion therefore
+holds for this Lipschitz reference with the stated errors.
+For finitely many windows the compositions preserve the bound
+by the spatial Lipschitz estimates on their leading coefficients.
+
+We choose the parameter radius $a=c_4(\xi L)^{2m+4}$. For small
+$c_4$ we have
+\[
+ \norm{P^{-1}}\max_{\abs z\le a}\abs{e(z)}
+ \le C(\xi L)^{-m}\xi^{-1}a^{3/2}\le a/2.
+\]
+The fixed point argument gives a ball of radius
+$c_5(\xi L)^{3m+4}$ around $x_0$ in the image. After the pulses
+this image stays fixed in moving coordinates. The same argument
+as at the end of Lemma~\ref{lem:goh} therefore reaches every
+endpoint whose inverse image at time $L$ lies in the interior of
+this ball, at a strictly earlier time.
+
+Finally, if the left side of \eqref{eq:primitive} is $d_0$, the
+actual endpoint differs from the reference endpoint by at most
+$C d_0$. In the integral equation the term
+$\int_0^t\sum_i (u_i-u_{0,i}) f_i(q(s))\,\dd s$ is bounded by
+$C d_0$ by integration by parts, using the velocity bound. For
+the remaining difference use the spatial Lipschitz bound and
+Gronwall. The inverse flow is uniformly Lipschitz as well. Thus
+$d_0<c(\xi L)^{3m+4}$ with $c$ sufficiently small would permit
+shortening. This proves the lemma.
+\end{proof}
+
+\subsection{Three small values of the switching vector}
+
+For $k\ge2n$ the normalized vector $h/\abs p$ is already bounded
+away from zero on the compact region by avoidance. Thus suppose
+$2\le k\le2n-1$. Work on the short chart intervals of
+Appendix~\ref{sec:quantitative}, rescaling $p$ once on each interval
+so it is bounded above and away from zero. We use the first
+incidence $S_1$ on that chart. Three sufficiently small values of
+$|h|$, separated on a suitable time scale, imply that the middle
+jet is near $S_1$. The extra time to the right in the next lemma
+is needed for the shortening test. All constants are uniform on
+the chosen charts.
+
+\begin{lemma}\label{lem:three}
+Let $N$ be as in Lemma~\ref{lem:shorten}, let $P_*>8N+12$ be an
+integer, and put $\omega=1/(2N)$. There exist $C>0$ and
+$\eta>0$ such that the following holds for small $\tau>0$.
+Let $t$ be a time on a minimizing trajectory with at least
+$\tau^\omega$ time remaining in the chart interval. Suppose there
+are lengths $D_-,D_+\in[\tau^2,\tau]$ with all three times
+$t-D_-,t,t+D_+$ in that interval and
+\begin{equation}\label{eq:triple}
+ \abs{h(t-D_-)},\ \abs{h(t)},\ \abs{h(t+D_+)}\ \le\ d_0=\tau^{P_*}.
+\end{equation}
+Then $\operatorname{dist}(x_2(t),S_1)\le C\tau^\eta$.
+One can choose $\eta$ depending only on $n,k,P_*$.
+\end{lemma}
+
+\begin{proof}
+Translate $t$ to zero. In the estimates on either side we will
+orient the interval from $0$ to $D=D_+$ or $D_-$ as in
+Section~\ref{sec:return}. In this convention $b,c$ retain their
+initial values and $y(0)$ changes sign on reversal. We will use
+Lemma~\ref{lem:shorten} only in the original forward orientation.
+
+\paragraph{Quantitative separation from the incidence.}
+At the central jet put
+\[
+ R_0=\abs h+\min_{v\in\B^k}\abs{a-Hv},\qquad
+ \rho_+=\sqrt{\max(0,1-\abs w^2)} .
+\]
+On each side, integration of $\dot h$ yields
+$\abs{a(0)-H(0)\bar u}\le C(D+d_0/D)\le C\tau$, with the average
+on that side. In particular $R_0\le C\tau$.
+Let $M_H$ be the maximum absolute determinant of the principal
+blocks of size $2\lfloor k/2\rfloor$ of $H$. Define a margin
+$\delta=0$ if $M_H=0$. Otherwise use
+\[
+ \delta=\begin{cases}
+ \min(1,M_H,\max(0,1-\abs w)) & k\ \text{even},\\
+ \min(1,M_H,\big|\,\abs b-\rho_+\abs c\,\big|) & k\ \text{odd}.
+ \end{cases}
+\]
+This is a continuous semialgebraic function, including at lower
+ranks because of the factor limiting it by $M_H$. The zero set of
+$R_0+\delta$ is exactly $S_1$. This uses compatibility in the closed
+ball and the singleton equation. By the estimate of
+Appendix~\ref{sec:quantitative} on compact boxes,
+\begin{equation}\label{eq:margin}
+ \min\{1,\operatorname{dist}(x_2(0),S_1)\}
+ \le C(R_0+\delta)^{\theta}
+\end{equation}
+for some $\theta>0$ depending only on $n,k$. The distance to an
+empty set is interpreted as infinity.
+
+It suffices to prove that \eqref{eq:triple} is impossible if
+$\delta>0$ and $\tau\le c_0\delta^{m_0}$ for suitable $c_0>0$ and
+$m_0>0$. We give the estimates with all dependence on $\delta$
+polynomial. In the rest of the proof $C_\delta$ denotes a positive
+bound $C\delta^{-m}$, which can increase from line to line, with
+$m$ depending only on the dimensions and $P_*$. Write $O_\delta(X)$
+for a quantity bounded in norm by $C_\delta X$. In particular any
+finite list of requirements $C_\delta\tau^a\le c\delta^b$, $a>0$,
+can be met by increasing $m_0$ and decreasing $c_0$.
+
+Choose a block with determinant of absolute value at least $\delta$.
+Throughout the needed intervals, extending forward to $\tau^\omega$,
+it stays at least $\delta/2$ in absolute value by bounded jet speeds.
+The formulas \eqref{eq:block} and \eqref{eq:bc} show that the
+coefficients $w,\Hp$ and, in odd size, $e,b,c,g$ and their time
+Lipschitz constants are bounded by $C_\delta$. Indeed the inverse
+block has a determinant denominator, the length used in normalizing
+the kernel column is at least one, and the inverse on its orthogonal
+complement can be computed by projecting a block solution as in
+\eqref{eq:blockcontrol} for the projected right-hand side. Only
+finitely many derivatives are needed on bounded jets. In particular
+all errors in \eqref{eq:system} are $O_\delta(r)$. In odd size
+$\abs{\alpha(0)}\le C\tau$ and $\abs{y(0)}\le C_\delta\tau$.
+
+\paragraph{Invertible case.}
+Here $1-\abs w\ge\delta/2$ throughout $[0,\tau^\omega]$.
+The support gap $P=r-w\cdot h$ satisfies $P\ge\delta r/2$ and
+$\abs{\dot P}\le C_\delta P$. Since $C_\delta\tau^\omega$ can be
+made at most one, Gronwall gives $r\le C_\delta d_0$ there.
+The primitive of $u-w=-\Hp\dot h$ is bounded by $C_\delta d_0$
+by integration by parts. Use the reference control $w(\lambda(t))$
+in Lemma~\ref{lem:shorten}, choosing $\xi\ge C_\delta^{-1}$ using
+the norm margin and Lipschitz bound. The primitive must have norm
+at least $C_\delta^{-1}\tau^{1/2}$, a contradiction.
+
+\paragraph{One kernel direction, exterior inequality.}
+Use subscripts zero for central values. Assume
+\[
+ |b_0|-\rho_+(0)|c(0)|\ge\delta .
+\]
+Put $\sigma=\operatorname{sign} b_0$.
+We show on each oriented side that
+\begin{equation}\label{eq:side}
+ \sigma y(0)\le -\delta D/4 .
+\end{equation}
+This is impossible for the two opposite orientations.
+
+First consider $\rho_+(0)\le\zeta$, where $\zeta>0$ will be chosen
+as a small fixed power of $\delta$ times a constant. Integration at
+the two ends of this side gives
+$\bar u=w_0+\bar z e_0+O_\delta(\tau)$ with
+$\bar z=e_0\cdot\bar u$, by projection of $a(0)-H(0)\bar u$.
+Consequently
+\[
+ D^{-1}\int_0^D\abs{u-w_0}^2\le
+ 1-\abs{w_0}^2+C_\delta\tau\le\zeta^2+C_\delta\tau .
+\]
+This also covers a minimum-norm solution just outside the ball.
+By Cauchy--Schwarz and the switching equation,
+\[
+ \int_0^D\abs\nu\le C_\delta D(\zeta+\sqrt\tau),\qquad
+ \max_{[0,D]}r\le d_0+C_\delta D(\zeta+\sqrt\tau).
+\]
+For the second bound use
+$\abs{a(0)-H(0)w_0}=\abs{\alpha(0)}\le C\tau$.
+Integrating \eqref{eq:system} twice and using $\abs{s(0)},\abs{s(D)}
+\le d_0$ yields
+\[
+ \left|y(0)+b_0D/2\right|
+ \le C_\delta D(\zeta+\sqrt\tau)+2d_0/D .
+\]
+These constants are independent of $\zeta$. Choose
+$\zeta=c_1\delta^{m_1}$ so $C_\delta\zeta\le\delta/8$, then take
+$\tau$ sufficiently small as specified above. This proves
+\eqref{eq:side} in this case.
+
+If $\rho_+(0)>\zeta$, then $1-\abs w$ is bounded below by
+$C_\delta^{-1}$ on the short interval, using this choice of $\zeta$.
+For $0\le t\le D$ we have $\abs y\le C_\delta\tau$, and the
+estimate for $P$ from \eqref{eq:system} gives
+$r(t)\le C_\delta(d_0+\tau t)$ by Gronwall. Averaging
+\eqref{eq:elim} from zero to $t>0$ and integrating by parts gives
+\[
+ \bar u_t=w_0+\bar\nu_t e_0+O_\delta(\tau+d_0/t),\qquad
+ \abs{\bar\nu_t}\le\rho_+(0)+C_\delta\sqrt{\tau+d_0/t}.
+\]
+For the latter inequality use the norm bound on the average.
+If the error bound is large the inequality follows already from
+$\abs{\bar\nu_t}\le1$. Thus
+\[
+ \sigma(y(t)-y(0))
+ \ge \delta t-C_\delta(\sqrt\tau\,t+\sqrt{d_0 t})
+\]
+by integrating $\dot y$. Integrate $\dot s=y+O_\delta(r)$
+over this side. The result is
+\[
+ \sigma y(0)\le-\delta D/2+
+ C_\delta(\sqrt\tau\,D+\sqrt{d_0 D}+d_0/D).
+\]
+As $D\ge\tau^2$ and $P_*>12$, this again gives \eqref{eq:side}.
+
+\paragraph{One kernel direction, interior inequality.}
+It remains that $\rho_+(0)\abs{c(0)}-\abs{b(0)}\ge\delta$.
+On $[0,\tau^\omega]$, $\rho$ and $\abs c$ are bounded below by
+$C_\delta^{-1}$ and $\rho\abs c-\abs b\ge\delta/2$. Indeed these
+bounds first hold at zero and persist by the coefficient estimates,
+using the square root modulus or differentiating away from zero.
+Set $\ell=-b/c$ and $v_0=w+\ell e$. Then $1-\abs{v_0}\ge
+C_\delta^{-1}$ since $1-\abs{v_0}^2=\rho^2-\ell^2$ and
+$\rho-\abs\ell\ge\delta/(2\abs c)$. This reference control along
+the actual lift is Lipschitz with constant $C_\delta$.
+Use $Q,E$ of \eqref{eq:energy}. We have
+\begin{equation}\label{eq:energyquant}
+ C_\delta^{-1}r\le Q\le2r,\quad
+ \abs{\dot E}\le C_\delta(r+y^2),\quad
+ u-v_0=\frac e c\dot y-\Hp\dot h+O_\delta(r).
+\end{equation}
+In particular on any initial interval the norm of the primitive of
+$u-v_0$ is bounded by $C_\delta\max(r+\abs y)$, by integration
+by parts. If $c<0$, then $E\ge C_\delta^{-1}(r+y^2)$ and
+$E(0)\le C_\delta\tau^2$. On $[0,\tau^\omega]$ Gronwall gives
+$r+y^2\le C_\delta\tau^2$. This would give a primitive of norm
+at most $C_\delta\tau$, contradicting the lower bound
+$C_\delta^{-1}\tau^{1/2}$ from Lemma~\ref{lem:shorten}.
+
+For $c>0$ use just the forward side of length $D=D_+$. Put
+$M=\max_{[0,D]}\abs y$, so $M\le C_\delta\tau$. If
+$M\ge d_0^{1/4}$ then $d_0\le \tau^{P_*/2}M^2$. As
+$r\le C_\delta(\abs E+y^2)$, \eqref{eq:energyquant} and
+Gronwall give
+\[
+ E(t)=-\frac{y(0)^2}{2c(0)}+O_\delta(\tau M^2),\qquad
+ r(t)\le C_\delta M^2.
+\]
+Here $Q(0)\le2d_0$, and $Q(D)\le2d_0$ as well. Since
+$c(t)/c(0)=1+O_\delta(\tau)$, we have
+\[
+ y(t)^2\ge y(0)^2-C_\delta\tau M^2,\qquad
+ \left|y(D)^2-y(0)^2\right|\le C_\delta\tau M^2 .
+\]
+If $\abs{y(0)}\ge M/2$, then $\abs y\ge M/3$ with constant sign,
+so $\dot s$ has that sign and magnitude at least $M/4$ a.e.
+This contradicts $|s(D)-s(0)|\le2d_0$ since
+$DM\ge\tau^2 d_0^{1/4}$.
+
+Otherwise a maximum of $\abs y$ occurs at a time $t_1\in(0,D)$,
+where $2r(t_1)\ge Q(t_1)\ge C_\delta^{-1}M^2$. Repeat the support
+estimate \eqref{eq:normal} with $\sigma=\operatorname{sign}y(t_1)$,
+starting at the last zero of $y$ before $t_1$, or at zero time
+if there is none. At a zero of $y$, $Q=E\le C_\delta\tau M^2$.
+At zero time $r\le d_0$. Thus the starting support gap is at most
+$C_\delta\tau M^2$ in either case. The row
+$\abs y\,w^\TT\Hp/\rho$ has norm at most $C_\delta\tau$ and
+Lipschitz constant $C_\delta$. Integration by parts as in
+Section~\ref{sec:return} gives
+\[
+ (P-\sigma\rho s)(t_1)\le C_\delta\tau M^2,\qquad
+ \big|u(t_1)-(w+\sigma\rho e)(t_1)\big|\le C_\delta\sqrt\tau .
+\]
+Here $r(t_1)>0$, so the lift is smooth there. It follows that
+$\sigma\dot y(t_1)\ge\delta/2-C_\delta(\sqrt\tau+M^2)>0$,
+a contradiction.
+
+We are left with $M<d_0^{1/4}$. The same Gronwall estimate without
+absorbing $d_0$ gives $\max r\le C_\delta(d_0+M^2)$.
+The primitive in \eqref{eq:energyquant} now has norm at most
+$C_\delta d_0^{1/4}$ on this shorter interval. The lower bound
+from Lemma~\ref{lem:shorten} is at least
+$C_\delta^{-1}D^N\ge C_\delta^{-1}\tau^{2N}$. This is impossible
+since $P_*/4>2N$.
+
+Each comparison used to obtain a contradiction has the form
+$\tau^a\le c\delta^b$ with $a>0$ and exponents depending only
+on $n,k,P_*$. We may take $m_0$ larger than all finitely many
+ratios $b/a$ and $c_0$ sufficiently small. Under
+\eqref{eq:triple} we must therefore have
+$\delta\le C\tau^{1/m_0}$. By \eqref{eq:margin} and $R_0\le C\tau$
+the desired bound follows with
+$\eta=\theta\min(1,1/m_0)$.
+\end{proof}
+
+
+\subsection{Sublevels and translations}
+
+The set of times without a separated sample on each side
+can be bounded in measure by subdivision. For the rest we
+use the estimate of Appendix~\ref{sec:quantitative}.
+\begin{proof}[Proof of Theorem~\ref{thm:smallh}]
+If $k\ge2n$, the uniform positive lower bound on $|h|/|p|$
+gives \eqref{eq:smallh} directly. Otherwise fix $P_*=8N+13$.
+On each chart interval $\abs p$ is bounded above
+after the chosen constant normalization. Set
+$\tau=(C_0\epsilon)^{1/P_*}$ with $C_0$ at least this upper bound
+and at least one. Write $A$ for the time set in
+\eqref{eq:smallh} on this interval. For small $\epsilon$, discard a
+final strip of length at most $\tau^\omega$. Partition the remainder
+into pieces of length at most $\tau$, using at most $1+1/\tau$
+pieces. In each piece with hits, omit the parts of $A$ within
+$2\tau^2$ of the infimum or supremum of the hits in that piece.
+This costs at most $4\tau^2(1+1/\tau)$ in measure. Every remaining
+hit has a hit on each side in the same piece at distance at least
+$\tau^2$. Thus these times belong by Lemma~\ref{lem:three} to
+$A(S_1,C\tau^\eta)$ in the notation of
+Appendix~\ref{sec:quantitative}. The estimate there for visits to
+$S_1$ gives
+\[
+ |A|\le \tau^\omega+8\tau+C'\tau^{\eta\beta_1}
+\]
+for a dimension-dependent $\beta_1>0$. When $K=0$ the last term
+vanishes for small $\tau$ by avoidance. Sum over the chart
+intervals and enlarge the constant for the remaining radii.
+This proves \eqref{eq:smallh} with some $0<\gamma<1$.
+
+The normalized switching vector $h/\abs p$ is uniformly Lipschitz
+on the whole time interval by the state and adjoint equations and
+the compact-set bounds. This proves the neighborhood and box
+dimension assertions. Write $z(t)=\abs{h(t)}/\abs{p(t)}$.
+Off the null set of zeros the control is the normalized direction,
+so for almost all $t$ with both times in the interval
+\[
+ \abs{u(t+\ell)-u(t)}\le C\min(1,\ell/z(t)).
+\]
+This follows by adding and subtracting the vector at the second
+time divided by the first length. Use \eqref{eq:smallh} on
+$\{z\le\ell\}$ and on $2^j\ell<z\le2^{j+1}\ell$, $j\ge0$,
+extending the sublevel bound trivially to radii above one. The sum
+is bounded by a constant times
+$(1+T)\ell^\gamma(1+\sum_{j\ge0}2^{-j(p_*-\gamma)})$.
+This proves \eqref{eq:translation}. Integration against
+$\ell^{-1-\sigma p_*}\,\dd\ell$ near zero gives the stated
+fractional Sobolev regularity by the double-integral definition.
+\end{proof}

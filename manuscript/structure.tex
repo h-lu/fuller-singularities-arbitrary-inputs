@@ -1,0 +1,202 @@
+\section{From singular times to all switching zeros on a minimizer}\label{sec:structure}
+
+Theorem~\ref{thm:main} leaves open the possibility of intervals
+where $h=0$ and the control is smooth. We first isolate the two
+possible smooth interior feedbacks from \eqref{eq:three}. A
+shortening argument then excludes both on minimizers for $k\ge2$.
+Throughout this section we use the same open dense sets as in
+Theorems~\ref{thm:main} and~\ref{thm:dependent}, with their respective
+bounds $K$.
+
+\subsection{Smooth feedbacks and a spanning property}
+
+Recall from Section~\ref{sec:regularpieces} the set $\cE_\lambda$
+of times outside the three open regimes and the simultaneous
+zero set $\cG_\lambda=\{t:h(t)=0,\ H(t)=0\}$. For the latter set
+we need no maximizing condition.
+
+\begin{theorem}\label{thm:exception}
+For every extremal, $\cE_\lambda^{(K+1)}=\varnothing$. Thus outside
+one closed countable set of this bounded order the lift is smooth,
+and each connected component of its complement has one of the
+three feedbacks in \eqref{eq:three}. For $k\ge2$, every state and
+adjoint path as in Section~\ref{sec:regularpieces}, with arbitrary
+admissible control, satisfies $\cG_\lambda^{(K+1)}=\varnothing$.
+If $k\ge2n$ both sets are empty.
+\end{theorem}
+
+\begin{proof}
+For $D=\cE_\lambda$ or $\cG_\lambda$, the second jets at
+$D^{(1)}$ lie in $\cB$ or $\cB_*$ by Lemma~\ref{lem:larger}.
+In the second case $d=k\ge2$. Lemma~\ref{lem:visit}
+uses only the state and adjoint equations with bounded controls.
+Consequently the induction \eqref{eq:induct} with $D$ in place of
+$\Sigma$ and the same avoidance apply. The alternative $k\ge2n$
+follows from absence of zeros. The three open sets are disjoint, so
+a connected component lies in just one of them.
+\end{proof}
+
+One interpretation concerns the rank of the controlled directions
+and their brackets transported by an \emph{arbitrary} admissible
+trajectory. Write $\Phi(t,0)$ for the linearized state flow, the
+solution operator of $\dot\xi=(\dd F_{u(t)})\xi$ from time zero to
+time $t$. For $k\ge2$, take any set $I$ of times of positive measure,
+or indeed any uncountable set. Then the vectors
+\begin{equation}\label{eq:span}
+ \Phi(t,0)^{-1}f_i(q(t)),\qquad
+ \Phi(t,0)^{-1}[f_i,f_j](q(t)),
+ \quad 1\le i,j\le k,\quad t\in I,
+\end{equation}
+span $T_{q(0)}M$. Otherwise, for a nonzero annihilator $p_0$ of
+their span, the adjoint $p(t)=\Phi(t,0)^{-\TT}p_0$ would satisfy
+$h(t)=0$ and $H(t)=0$ for all $t\in I$. This would contradict the
+countability of $\cG_\lambda$ in Theorem~\ref{thm:exception}.
+For comparison,
+\cite[Corollary 2.7]{CJT} concerns exclusion of nontrivial Goh
+singular trajectories for $2\le k<n$.
+
+\subsection{Shortening an interval with interior control}
+
+We will use the spanning property on an interval where the
+control is strictly inside the ball. It gives the following
+first conclusion about all zeros, without selecting a preferred
+extremal lift.
+
+\begin{theorem}\label{thm:min}
+Let $k\ge2$. On every time minimizer and for \emph{every} extremal lift
+of it, the entire switching zero set $D_h=h^{-1}(0)$ satisfies
+\[
+ D_h=\cE_\lambda,\qquad D_h^{(K+1)}=\varnothing .
+\]
+It is empty for $k\ge2n$. The control associated with the minimizing
+trajectory is unique up to null sets, has norm one almost everywhere
+and has the smooth representative $h/\abs h$ off $D_h$.
+\end{theorem}
+
+The distinction between existence and universality of a multiplier
+is important here. Under the hypotheses of \cite[Theorem~2.14]{AB},
+on an interior optimal arc there exists an extremal lift
+annihilating the controlled brackets. This does not assert
+$H=0$ for an arbitrarily prescribed lift.
+
+For example, on $\R^4$ with coordinates $(s,x,y,z)$ take the frame
+$f_0=\partial_s$, $f_1=\partial_x$, $f_2=\partial_y+x\partial_z$.
+The zero control gives $q(t)=(t,0,0,0)$, which minimizes time
+since $\dot s=1$ for every control. Both $\dd s$ and
+$\dd s+\dd z$ solve the adjoint equation along this arc, since
+$\dd F_0=0$. Both have $h=0$ and maximized Hamiltonian one.
+Yet $[f_1,f_2]=\partial_z$, so the two values of $H_{12}$
+are zero and one, respectively. Here $\dd s$ annihilates
+every vector in \eqref{eq:span}, so this frame fails the
+generic spanning property.
+
+If even one lift followed an interior feedback on an interval,
+the spanning property \eqref{eq:span} on a subinterval of
+positive length would allow us to shorten the trajectory itself.
+We establish uniqueness of the maximizing ray separately under
+the generic hypotheses of Lemma~\ref{lem:unique}.
+
+\begin{lemma}\label{lem:goh}
+Suppose an admissible trajectory has smooth control of norm strictly
+less than one on an open time interval. On a compact subinterval
+$[a,b]$ of positive length in it, suppose the vectors
+\eqref{eq:span}, based at $a$ and evaluated at times in $(a,b)$,
+span the tangent space at $q(a)$. Then the trajectory can be shortened
+between $q(a)$ and $q(b)$.
+\end{lemma}
+
+\begin{proof}
+We first construct variations with prescribed first-order
+displacements in moving coordinates. We then show that their
+endpoints contain a neighborhood of the reference endpoint even
+after a small reduction in the final time.
+
+\paragraph{Step 1. Variations in moving coordinates.}
+Let $\phi_t$ be the local flow from $a$ to $t$ of the given
+time-dependent field $F_{u(t)}$. We use a coordinate neighborhood of
+$x_0=q(a)$ small enough that the maps $\phi_t$ are defined there for
+$a\le t\le b$. In moving coordinates $q_{\rm new}(t)=\phi_t(x(t))$
+the perturbation $u+\eta$ gives
+\[
+ \dot x(t)=\sum_i \eta_i(t)g_i(t,x(t)),\qquad
+ g_i(t,\cdot)=\phi_t^*f_i,\qquad x(a)=x_0 .
+\]
+These fields are smooth. Their values and spatial brackets at $x_0$
+are the transported vectors of \eqref{eq:span} since pullback by a
+diffeomorphism preserves the bracket. We choose a basis of $n$ such
+vectors at times in $(a,b)$. Since linear independence is open,
+we can perturb the times slightly to make them distinct while
+keeping a basis. We reserve disjoint time windows around them
+with closures in $(a,b)$, ordered chronologically.
+Fix $\epsilon>0$ so small that every perturbation with
+$\abs\eta\le\epsilon$ on $[a,b]$ is admissible.
+
+In a window with selected time $t_0$ we use a small signed scalar
+parameter $z$. For a value $g_i(t_0,x_0)$ take a pulse of length
+$\abs z$ starting at $t_0$ with amplitude
+$\epsilon\operatorname{sign}(z)$ in direction $i$. Its map at $x$ is
+$x+\epsilon z g_i(t_0,x)+O(z^2)$. For a bracket
+$[g_i,g_j](t_0,x_0)$ take eight consecutive pulses starting at
+$t_0$, each of length $l=\sqrt{\abs z}$ and magnitude $\epsilon$.
+For $z>0$ the signed directions, in order, are
+\[
+ +i,\ +j,\ -i,\ -j,\quad -i,\ -j,\ +i,\ +j .
+\]
+For $z<0$ interchange $i,j$. For $z=0$ do nothing. Outside the
+pulses $\eta=0$. The map of this window is
+\begin{equation}\label{eq:commute}
+ x+2\epsilon^2 z[g_i,g_j](t_0,x)+O(\abs z^{3/2}).
+\end{equation}
+To see this, write $B(t,x)=\sum_i\eta_i(t)g_i(t,x)$ on the window.
+Two iterations of the integral equation give the displacement
+\[
+ \int B(t,x)\,\dd t+
+ \iint_{s<t}\dd_x B(t,x) B(s,x)\,\dd s\,\dd t+O(l^3).
+\]
+The error bound is uniform near $x_0$, by bounded spatial
+derivatives up to order two and a displacement of size $O(l)$.
+The zeroth and first time moments of each coefficient $\eta_i$
+about $t_0$ vanish. The second block negates the first and both
+have zero integral. Hence the first integral is $O(l^3)$ by Taylor
+expansion in time. In the double integral we may freeze the fields
+at $t_0$ at a cost $O(l^3)$. The cross term between blocks vanishes.
+Within the first block with $z>0$, the diagonal half-squares and
+the ordered cross terms sum to
+$\epsilon^2 l^2(\dd g_j\,g_i-\dd g_i\,g_j)$. Negating both
+directions gives the same term in the second block. This proves
+\eqref{eq:commute}.
+
+\paragraph{Step 2. A neighborhood of endpoints.}
+The composite endpoint in moving coordinates after all windows
+is a continuous function of the vector $z$ of the $n$ parameters,
+by continuous dependence in the integral equation, including at
+zero pulse lengths. From the expansions it is
+$x_0+Pz+e(z)$, where $P$ is invertible and
+$e(z)=O(\abs z^{3/2})$ uniformly. Indeed the first-order columns
+are the chosen basis scaled by $\epsilon$ or $2\epsilon^2$, and
+changing a window's initial point by $O(\abs z)$ in those
+coefficients only affects terms of order two. The image contains
+a neighborhood of $x_0$. For a sufficiently small parameter ball,
+$z\mapsto P^{-1}(x_*-x_0-e(z))$ maps this closed ball into itself
+when $x_*$ is close to $x_0$. A fixed point exists by Brouwer's
+theorem, and the endpoint at that parameter is $x_*$.
+
+After the last window the moving coordinate is constant. For
+$b'<b$ sufficiently near $b$, the point
+$x_*=\phi_{b'}^{-1}(q(b))$ is defined and close to $x_0$. The same
+windows therefore reach $q(b)$ at $b'$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:min}]
+Every subarc of a time minimizer is minimizing, by concatenation and
+autonomy. Fix any extremal lift of the minimizer. Neither (ii)
+nor (iii) in Section~\ref{sec:regularpieces} can hold on a nonempty
+relatively open interval, since
+\eqref{eq:span} and Lemma~\ref{lem:goh} would shorten a compact
+subarc. Thus $D_h=\cE_\lambda$. Apply
+Theorem~\ref{thm:exception}. Off this closed countable set the
+maximizer is unique and has norm one. Any other associated control
+has the same velocity almost everywhere, hence the same pairing with
+$p$ and therefore the same maximizing value. It must coincide almost
+everywhere with the original control.
+\end{proof}

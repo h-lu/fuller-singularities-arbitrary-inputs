@@ -1,0 +1,174 @@
+\section{Prescribed singular sets and smooth singular arcs}\label{sec:examples}
+
+We return to Theorem~\ref{thm:return}. The minimum-norm compatible
+control can be strictly interior on a whole perfect set of singular
+times, and only one endpoint derivative need vanish. In fact we
+can prescribe the first derived set, including both endpoints.
+This shows why the genericity argument is essential even at
+maximal odd rank.
+
+\begin{prop}\label{prop:realize}
+Let $k=2m+1\ge3$ and fix $\omega\in\R^{2m}$ with $\abs\omega<1$.
+Given a closed nowhere dense $P_0\subset[0,1]$ containing $0,1$,
+there exist an everywhere independent smooth tuple on $\R^{k+2}$
+and a time-minimizing extremal with $\Sigma^{(1)}=P_0$ and
+maximized Hamiltonian equal to one. Along this
+lift $H$ has rank $k-1$ everywhere. At every $t\in P_0$ the
+minimum-norm compatible control is $(\omega,0)$, and for the unit
+kernel direction $e$ of the last control one has
+\[
+ c>0,\qquad b+\rho c=0,\qquad b-\rho c\ne0,\qquad
+ \rho=(1-\abs\omega^2)^{1/2}.
+\]
+\end{prop}
+
+\begin{proof}
+Split each gap $(a,b)$ of $P_0$ at its midpoint and subdivide each
+half dyadically toward the adjacent endpoint. Thus the intervals on
+the left have endpoints $a+2^{-j-1}(b-a)$ and $a+2^{-j}(b-a)$,
+$j\ge1$, and those on the right are their reflections. Call their
+interiors $I=(d,d+L)$. The closed intervals avoid $P_0$ and are
+locally finite off $P_0$. The sum of their lengths is at most one.
+
+Let $\tau(s)=(s-1/3)^2(s-2/3)^2$, let $\tau_0$ equal $\tau$
+on $[1/3,2/3]$ and zero elsewhere, and choose
+$\chi\in C_c^\infty(0,1)$ between zero and one, equal to one on a
+neighborhood of $[1/3,2/3]$. For $\epsilon_L=\epsilon\exp(-1/L)$
+with a sufficiently small fixed $\epsilon>0$, define on $\R$
+\begin{equation}\label{eq:gprofile}
+ g(x)=\sum_I L^2\epsilon_L\tau_0((x-d)/L),\qquad
+ \psi'(x)=1-\sum_I\epsilon_L(\chi\tau'')((x-d)/L),
+ \qquad \psi(0)=0 .
+\end{equation}
+All summands have disjoint active interiors. The decay of
+$\epsilon_L$ gives smoothness of $\psi$, with $\psi'=1$ on $P_0$.
+Indeed $\sum_I\epsilon_L L^{-j}<\infty$ for each fixed $j\ge0$ by
+comparison with $\sum_I L$. Similarly $g\ge0$ is $C^{1,1}$, since
+$\tau_0$ and its first derivative match at both endpoints and the
+Lipschitz constants of the first derivatives of the summands are
+summable. Both $g$ and $g'$ vanish on $P_0$.
+
+Put $y(t)=\psi(t)+g'(t)$ and $v=\dot y$ a.e. On the open middle
+third of each $I$ we have $g>0$ and $v=1$. Elsewhere $v=\psi'$
+a.e. and $0\le v\le1$ there because $\tau''\ge0$ outside the
+middle third on $[0,1]$ and $\epsilon$ is small. Each of the two
+ends of the middle third is a jump since $\tau''=2/9$ there.
+These are all failures of local smoothness outside $P_0$. Their
+set $D_0$ has accumulation set exactly $P_0$. Indeed, every
+neighborhood of a point in $P_0$ meets gaps, and points in the
+intervals approaching it must belong to intervals of lengths
+tending to zero since only finitely many lengths exceed any positive
+threshold. Local finiteness elsewhere gives the other inclusion.
+
+Use coordinates $(x,y,\xi,z)$ with $\xi\in\R^{2m}$ and an invertible
+skew $2m\times2m$ matrix $\Omega$. Set
+\[
+ Y=y+\omega\cdot\xi/\rho^2,\qquad
+ V(x,Y)=-Y^2/2+\psi(x)Y ,
+\]
+\[
+ f_i=\partial_{\xi_i}+\tfrac12\sum_{j=1}^{2m}
+      \Omega_{ji}\xi_j\,\partial_z\quad(1\le i\le2m),
+ \qquad f_k=\rho^{-1}\partial_y,\qquad
+ f_0=\partial_x-\sum_{i=1}^{2m}\omega_i f_i+V(x,Y)\partial_z .
+\]
+These fields are independent by their $x,\xi,y$ components. Use
+$u=(\omega,\rho v)$, $x=t$, the above $y$, $\xi=0$ and
+$\dot z=V(t,y)$ with $z(0)=0$. This solves the state equation in
+the ball. Since $\dot x=1$ for every control, every competitor between
+these endpoints takes exactly one unit of time.
+
+Take the covector
+\[
+ p_z=1,\qquad p_y=g(t),\qquad p_\xi=\omega g(t)/\rho^2,\qquad
+ p_x=1-V(t,y(t))-g(t).
+\]
+The terms along $f_i$ for $i\le 2m$ cancel in $F_u$.
+Since $g'=y-\psi$ and $g'(v-1)=0$ a.e., the equations
+$\dot p_y=y-\psi$, $\dot p_\xi=(y-\psi)\omega/\rho^2$ and
+$\dot p_x=-\psi' y$ give the adjoint equation. We have
+\[
+ h=\frac{g}{\rho^2}(\omega,\rho),\qquad
+ H=\diag(\Omega,0).
+\]
+Thus $u$ maximizes and the maximized Hamiltonian equals one.
+The singular set is $D_0\cup P_0$ by the jumps and local smoothness
+off that closed set, and $\Sigma^{(1)}=P_0$.
+
+Finally $e$ is the last unit vector and
+$\alpha=p_z(Y-\psi)/\rho$. At $t\in P_0$ we have $Y=\psi$ and
+$a=H(\omega,0)$, either by the brackets or directly by the fields
+above. At those points $F_w$ has zero $y,\xi$ components,
+$F_w x=1$, and $f_kY=1/\rho$. Hence $b=-1/\rho$ and
+$c=1/\rho^2$, proving all the assertions.
+\end{proof}
+
+Taking $P_0$ to be the ternary Cantor set shows that no universal
+finite order follows from maximal rank and the endpoint condition
+alone. The example satisfies both local requirements on a set that
+survives every finite derivative. It is outside the open dense set
+of Theorem~\ref{thm:main}. Extra unused state coordinates may be
+adjoined without changing the example.
+
+Our next examples address a different distinction. Even on
+an open set of frames the switching vector of an extremal
+can vanish identically while its control is smooth. Such an
+interval is invisible to the singular set but contributes its full
+length to every switching sublevel set.
+
+\begin{prop}\label{prop:arcs}
+Let $n\ge k+1$, $k\ge2$. In the frame space on $\R^n$ there is a
+nonempty open set on which some extremal has $h=0$ on a nontrivial
+interval with a smooth strictly interior control. In particular,
+neither the bound for $D_h$ in Theorem~\ref{thm:minimum}(a)
+nor a positive-power sublevel estimate as in
+Theorem~\ref{thm:sharpness} can hold generically for all extremals.
+\end{prop}
+\begin{proof}
+It suffices to use the first $k+1$ coordinates. For even $k$ use
+$(x,\xi)$ with $\xi\in\R^k$, and take
+\[
+ f_0=\partial_x,\qquad
+ f_i=\partial_{\xi_i}+\tfrac12\sum_j\Omega_{ji}\xi_j\partial_x
+ \quad(1\le i\le k),
+\]
+where $\Omega$ is invertible and skew. At the origin and $p=\dd x$
+one has $h=0$, $H=\Omega$, $w=0$. The fields are independent everywhere
+by their coordinate components. Under a small perturbation of
+the tuple, keep the origin and prescribe $p_x=1$ and zero components
+in unused coordinates, solving $p(f_i)=0$ for the $\xi$ components
+of $p$. The relevant matrix remains invertible. Now $H$ is invertible
+and $\abs w<1$. The smooth feedback $w$ preserves $h=0$, so on a
+short interval the resulting lift is an extremal.
+
+For odd $k$ use $(x,\xi,y)$ with $\xi\in\R^{k-1}$ and the same
+formula for $f_i$ with $i\le k-1$ and the corresponding smaller
+$\Omega$. Take $f_k=\partial_y$ and
+$f_0=(1+y^2/2)\partial_x$. The fields again form an everywhere
+independent tuple. On the line with all coordinates except $y$ zero take
+$p=\dd x$. Then $h=0$, $H=\diag(\Omega,0)$, $w=0$,
+$\alpha=-y$, $b=0$ and $c=-1$, with $e$ the last unit vector.
+For nearby fields solve $h=0$ along a small compact segment of
+that line by the same prescription for $p_x$ and unused components.
+The remaining components vary smoothly in $y$. With the kernel
+orientation continued from the original one, $\alpha$ still has
+opposite signs at the two ends. At a root, the strict conditions
+of (iii) in Section~\ref{sec:regularpieces} persist, by closeness
+through two derivatives. The feedback $w-(b/c)e$ preserves $\alpha=0$
+since $L_{w-(b/c)e}\alpha=0$. Then $\dot h=\alpha e=0$.
+This gives the asserted interval. The required perturbation
+conditions are open on a compact set in both constructions.
+\end{proof}
+
+In the unperturbed odd example even isolated contacts can be
+arbitrarily numerous over a fixed horizon. On $\xi=0$ take $p_x=1$, $p_\xi=0$, all extra covector
+components zero and $p_y=z$. Use only the last control, with value
+$\operatorname{sign} z$ off its zeros. Then
+$\dot z=-y$, $\dot y=\operatorname{sign} z$ and
+$\dot x=1+y^2/2$. Starting at $x=0$, $z=0$, $y=-v$ for $v>0$ gives
+$z(t)=vt-t^2/2$ up to $t=2v$. Alternating the sign of this
+parabolic arc every $2v$ continues the extremal. The controls jump
+at the interior zeros. As $v\downarrow0$ the number of isolated
+jumps on a fixed interval is unbounded while the paths stay in a
+common compact region. We make no persistence claim for these
+oscillations under perturbation.

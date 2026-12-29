@@ -1,0 +1,233 @@
+\section{Proof of the order bound for frames}\label{sec:inc}
+
+We apply Proposition~\ref{prop:drop} to the constraints found in
+Section~\ref{sec:return}. The first task is to check the strict
+inequality $m>l$ of Lemma~\ref{lem:arc} at every rank. We then
+project away the covector and prove open dense avoidance.
+
+In the space $\cA_2$ of lifted second jets let $\cB$ consist of the
+points with $h=0$, $a\in H\B^k$ and the following conditions,
+according to $d=\dim\ker H$.
+\begin{enumerate}[label=(\roman*)]
+\item If $d=0$, require $\abs w=1$.
+\item If $d=1$, require $(b+\rho c)(b-\rho c)=0$,
+including $b=0$ if $\abs w=1$.
+\item If $d\ge2$, impose no further condition.
+\end{enumerate}
+By \eqref{eq:compatible} and Theorem~\ref{thm:return}, together
+with the invertible case of Section~\ref{sec:return}, we have
+$x_2(t)\in\cB$ for every $t\in\Sigma^{(1)}$.
+Positive scaling of $p$ preserves $\cB$. Indeed $w$ is unchanged,
+and $a,H,\alpha,b,c$ scale by the same factor when we keep the
+orientation of the kernel. The set $\cB$ is relatively closed.
+Compatibility
+with the ball is closed by compactness, and (i) and (ii) apply at
+maximal skew rank, an open condition where the additional equations
+are continuous. On the rank charts below these conditions are
+semialgebraic. In the
+case $d=1$ the two possible local choices of $e$ just interchange the
+endpoint tests. The function $\alpha$ changes sign, $b$ changes sign
+and $c$ stays fixed.
+
+\subsection{Independence of the initial equations}
+The $k$ equations $h=0$ are independent in the values of the fields
+because $p\ne0$. With the values and $p$ held fixed, the map from
+the first derivatives to
+\[
+ (a,H)\in\R^k\times\mathfrak{so}(k)
+\]
+is onto. Indeed, the numbers $p(\dd f_j\,f_i)$ for $0\le i,j\le k$
+can be prescribed independently since the $f_i$ are independent.
+Taking their skew differences gives the assertion. We can therefore
+check first-derivative ranks in the variables $a,H$.
+
+After a permutation of control indices we write
+\begin{equation}\label{eq:block}
+ \begin{gathered}
+ H=\begin{pmatrix} A&B\\-B^\TT&C\end{pmatrix},\qquad
+ a=\binom{a_1}{a_2},\qquad N_H=\binom{-A^{-1}B}{I_d},\\
+ S_H=C+B^\TT A^{-1}B,\qquad \kappa=N_H^\TT a ,
+ \end{gathered}
+\end{equation}
+where $A$ is an invertible principal block of size $k-d$. Such a
+block exists for a skew matrix of rank $k-d$. For example the
+coordinate vectors contain a basis modulo its kernel, and the form
+on that quotient is nondegenerate. For rank zero take $N_H=I_k$,
+$S_H=H$, $\kappa=a$ with the empty-block convention. On the open
+chart with $A$ invertible the chosen rank is equivalent to $S_H=0$.
+Then the columns of $N_H$ span the kernel, so $\kappa=0$ is
+equivalent to $a\in\im H$. Ball compatibility additionally requires
+$|w|\le1$. The entries strictly above the diagonal of $S_H$
+and the $d$ entries of $\kappa$ give $d(d+1)/2$ independent
+first-derivative equations by varying $C$ and $a_2$. On their common
+zero set all solutions of $Hv=a$ have the form
+\begin{equation}\label{eq:blockcontrol}
+ v=\binom{A^{-1}a_1}{0}+N_H z,\qquad z\in\R^d .
+\end{equation}
+Indeed $H N_H=\binom{0}{S_H}$ in block-column notation and
+$\kappa=a_2+B^\TT A^{-1}a_1$. If $d=1$, $S_H$ vanishes
+identically and $e$ can be taken to be the single column of $N_H$
+divided by its length. This describes $e$ and all the first and
+second derivatives used in Section~\ref{sec:return} by smooth
+semialgebraic expressions on open charts. We now determine how
+many of these equations can be used at each successive order.
+
+\begin{lemma}\label{lem:initial}
+The set $\cB$ satisfies the hypotheses of
+Proposition~\ref{prop:drop} and
+\begin{equation}\label{eq:codim1}
+ \codim_{\cA_2}\cB\ \ge\ k+\delta_k,\qquad
+ \delta_k=\begin{cases}2& k\ \text{odd},\\1& k\ \text{even}.\end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+On every auxiliary smooth arc in $\cB$, differentiating $h=0$
+gives $Hv=a$ at every time. The table lists the equations $G=0$
+to be differentiated in Lemma~\ref{lem:arc}, their jet order,
+the number $m$ of independent equations at that order and the
+number $l$ of remaining free scalar functions. The auxiliary
+control $v$ may take values in all of $\R^k$.
+
+\begin{center}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Stratum & $G$ & Order & $m$ & $l$\\
+\midrule
+$d\ge2$ & $((S_H)_{ij})_{i<j},\ \kappa$ & 1 & $d(d+1)/2$ & $d$\\
+$d=0$ & $|w|^2-1$ & 1 & 1 & 0\\
+$d=1,\ |w|=1$ & $\alpha,\ |w|^2-1$ & 1 & 2 & 1\\
+$d=1,\ |w|<1,\ c\ne0$ & $b+\sigma\rho c$ & 2 & 1 & 0\\
+$d=1,\ |w|<1,\ c=0$ & $b,c$ & 2 & 2 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the fourth row we use separate pieces for the signs
+$\sigma=\pm1$. We justify the five rows in order.
+
+\paragraph{Kernel of dimension at least two.}
+The equations in \eqref{eq:block} have top order
+one and $m=d(d+1)/2>d=l$. Formula \eqref{eq:blockcontrol} provides
+the required $U$ with smooth $z$ given by the last $d$ components of
+$v$. These equations contribute at least three beyond $h=0$.
+
+\paragraph{Invertible matrix.}
+Here $v=w$ so $l=0$. Use $G=\abs{H^{-1}a}^2-1$. Its differential in
+$a$ is nonzero at its zeros, by varying $a$ in the direction $Hw$.
+This gives one first-order equation.
+
+\paragraph{One-dimensional kernel, $\abs w=1$.}
+Use $G=(\alpha,\abs w^2-1)$ and $v=w+ze$, where $z=e\cdot v$.
+At fixed $H$ the variations of $a$ in the directions $e$ and $Hw$
+show rank two for $G$. Thus $m=2>1=l$ and there are two first-order
+equations beyond $h=0$ without needing to count $b=0$.
+This piece is empty when $k=1$.
+
+\paragraph{One-dimensional kernel, $\abs w<1$, $c\ne0$.}
+Here $\alpha=0$ gives one independent first-order equation since
+$\partial_a\alpha=e^\TT$. We work on the piece with
+$G=b+\sigma\rho c=L_{w+\sigma\rho e}\alpha=0$ for a fixed
+$\sigma\in\{-1,1\}$. On a smooth arc in this piece, $v=w+ze$
+and $0=\dot\alpha=b+cz$. Subtracting $G=0$ yields
+$c(z-\sigma\rho)=0$, hence $z=\sigma\rho$. Thus $v=w+\sigma\rho e$
+is a first-jet feedback with $l=0$, even though $b,c$ individually
+use second jets. With $W=F_{w+\sigma\rho e}$,
+\[
+ \partial_{A_2}G[T]=\partial_{A_1}\alpha[T(W,\cdot)]
+\]
+is nonzero as a linear functional, by $W\ne0$ and the contraction
+argument in \eqref{eq:symbol}. Hence this single second-order
+equation is independent of the first-order equation.
+
+\paragraph{One-dimensional kernel, $\abs w<1$, $c=0$.}
+Now $b=0$ as well. Use $G=(b,c)$ with $v=w+ze$, $l=1$. A linear
+combination with coefficients $\xi,\zeta$ of the two differentials
+in $A_2$ is
+\[
+ T\longmapsto
+ \partial_{A_1}\alpha
+ \left[T\left(\xi F_w+\zeta\sum_{i=1}^k e_i f_i,\cdot\right)\right].
+\]
+For $(\xi,\zeta)\ne(0,0)$ the vector in the first slot is nonzero
+by independence of the frame. The functional is therefore nonzero.
+This proves rank $m=2>l$ at order two, in addition to $\alpha=0$
+at order one.
+
+All pieces have $m>l$ and the required feedback descriptions. Only
+even $k$ permits $d=0$. The independent equations established on
+each of the finitely many pieces prove \eqref{eq:codim1}.
+\end{proof}
+
+\subsection{Iteration and avoidance in the jet bundle}
+We can now increase the codimension once for each derivative of
+the closed time set. Starting with $S_1=\cB$, set
+$S_{j+1}=\mathcal P(S_j)$ for $j\ge1$.
+These are subsets of $\cA_{j+1}$ at index $j$. By
+Lemmas~\ref{lem:visit}, \ref{lem:initial} and
+Proposition~\ref{prop:drop} we have at every index
+\begin{equation}\label{eq:induct}
+ t\in\Sigma^{(j)}\quad\Longrightarrow\quad x_{j+1}(t)\in S_j,
+ \qquad \codim S_j\ge k+\delta_k+j-1 .
+\end{equation}
+The operation $\mathcal P$ keeps the truncation in its input set,
+so each set still lies over $\cB$. The formulas are natural under
+coordinate changes by \eqref{eq:total} and \eqref{eq:cone}. In a
+chart the sets have the same fiber description at every base point.
+In particular the codimension estimate is also a fiber estimate.
+Positive scaling of $p$ preserves each $S_j$, since the lifted
+velocities transform by the differential of that scaling.
+
+Set $J_*=2n-k-\delta_k+1$ and $R=J_*+1$. By \eqref{eq:induct},
+$\codim S_{J_*}\ge2n$. Let $Z\subset\cJ_R$ be its projection
+obtained by forgetting $p$. In each chart we can restrict to the
+Euclidean unit sphere in the covector coordinates, since the
+radial factor is free. Hence
+\[
+ \dim Z\le\dim S_{J_*}-1
+      \le\dim\cJ_R+n-2n-1=\dim\cJ_R-(n+1).
+\]
+The sets $S_j$ are relatively closed by \eqref{eq:next}, starting
+with $\cB$. After unit normalization the projected factor is a
+compact sphere. Thus $Z$ is relatively closed and locally
+semialgebraic, even though its individual rank pieces need not
+be closed.
+
+We give the local perturbation argument for avoidance, in a form
+that will also apply when there is no rank restriction on the fields
+(compare \cite[Lemma~16]{BCS}). The set of tuples in $\cF_k(M)$ whose
+$R$-jet sections miss $Z$ is relatively open in the strong Whitney
+topology since the avoidance condition is open in the jet bundle.
+It is dense, as the following local perturbation argument shows.
+
+Fix a compact subset of a coordinate box. We add to all components of
+the fields arbitrary polynomials of degree at most $R$ in those
+coordinates, multiplied by a smooth cutoff supported in the box
+and equal to one on a neighborhood of the compact set. On that
+neighborhood, evaluation of the perturbed $R$-jet as a function of the
+point and polynomial parameters is a submersion. The parameters
+already span every vertical jet at each point. For small parameters
+we stay among frames. The preimage of each smooth stratum of $Z$
+has dimension at most the parameter dimension minus one because
+the point contributes $n$ dimensions and the codimension is at
+least $n+1$. Its projection to parameters is null, by the elementary
+measure bound for smooth maps from lower-dimensional manifolds.
+Thus arbitrarily small perturbations give avoidance on the compact
+set.
+
+We choose a countable cover by such compact sets with locally finite,
+relatively compact supporting boxes. We perturb successively to achieve
+avoidance on each new compact set, keeping it on the previous finitely
+many by openness there. The perturbations can remain in any prescribed
+Whitney neighborhood of the original tuple. Indeed, in a basic
+neighborhood with locally finite compact controls on derivatives,
+each compact support meets only finitely many such controls. At step
+$i\ge1$ use less than $2^{-i-1}$ of each of the corresponding positive
+tolerances, shrinking the neighborhood initially to stay among
+frames. The sum is locally finite. Near each compact set the section
+eventually stops changing, so all avoidance conditions hold in the
+limit.
+
+For every tuple in this open dense set we have
+$j^R_q f\notin Z$ for all $q\in M$. By \eqref{eq:induct},
+$\Sigma^{(J_*)}=\varnothing$ for every extremal at once. As
+$J_*-1=2n-k-\delta_k$, this proves
+Theorem~\ref{thm:main}.\hfill$\square$

@@ -1,0 +1,44 @@
+% Two intervals on a common oriented time axis. Horizontal positions
+% are schematic. Only the marked endpoints and the new origin need be hits.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+    origin/.style={rectangle,fill=teal,rotate=45,inner sep=0pt,minimum size=5.5pt}]
+  \coordinate (leftend) at (0,1);
+  \coordinate (anchor) at (1.2,1);
+  \coordinate (hit) at (3.3,1);
+  \coordinate (rightend) at (4.3,1);
+  \coordinate (start) at (3.3,0);
+  \coordinate (farend) at (12.6,0);
+  \draw[black!70,densely dashed,line width=.6pt] (hit)--(start);
+  \draw[navy,line width=1.2pt] (leftend)--(rightend);
+  \draw[teal,line width=1.2pt] (start)--(farend);
+  \foreach \pt in {leftend,rightend,farend}
+    \fill (\pt) circle[radius=2.1pt];
+  \draw[fill=white,line width=.85pt] (anchor) circle[radius=2.6pt];
+  \node[origin] at (hit) {};
+  \node[origin] at (start) {};
+  \node[above=3pt] at (anchor) {first anchor};
+  \node[above right=2pt] at (hit) {hit with $D\le Cl^2/\mu$};
+  \node[below=3pt] at (1.65,1) {length $l$};
+  \node[below=3pt] at (start) {$0$};
+  \node[above=1pt] at (7.95,0) {length $L$};
+  \node[below left=1pt] at (farend) {reserved hit at $L$};
+  \draw[-{Stealth[length=2mm]},line width=.65pt]
+     (10.3,1.1)--(12.6,1.1) node[midway,above] {oriented time};
+\end{tikzpicture}
+
+\begin{minipage}{.94\linewidth}
+\small
+The dots mark the two short-interval endpoints and the far hit.
+The diamonds mark a single hit, taken as time $0$.
+After orienting time toward the far hit, the first anchor can
+lie on either side of $0$ or at $0$.
+Its distance from $0$ is at most $l$, and $l/L\le3/N\to0$
+since $l\le L_0/N$ and $L\ge L_0/3$.
+In Lemma~\ref{lem:threelevels} the anchor itself serves as $0$
+and the far end is an endpoint of the outer excursion.
+\end{minipage}
+\caption{The two intervals in case~\textup{(ii)}, shown schematically.}
+\label{fig:scales}
+\end{figure}

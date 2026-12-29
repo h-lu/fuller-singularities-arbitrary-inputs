@@ -1,0 +1,211 @@
+\section{Quantitative bounds on clustering}\label{sec:quantitative}
+
+Finite Cantor--Bendixson order by itself gives no power bound on
+the lengths of small neighborhoods. For example, $0$ together with
+$1/\log(j+1)$, $j\ge2$, has just one accumulation point. Its
+$\epsilon$-neighborhood contains the interval from zero up to a
+constant times $1/\log(1/\epsilon)$ for small $\epsilon$, by the gap
+estimate at $j\ge1/\epsilon$. We prove a power bound for the
+\emph{positive-order} times of all extremals simultaneously.
+
+We use the fixed metric to measure $\abs p$ and the Frobenius norm
+$\norm H_{\rm F}$ on matrices. Let $|I|$ denote Lebesgue measure in
+time, and $N_\epsilon(D)=\{t\in[0,T]:\operatorname{dist}(t,D)<\epsilon\}$.
+
+\begin{theorem}\label{thm:quantitative}
+There is a number $0<\beta=\beta(n,k)<1$ with the following properties.
+Use the open dense sets in Theorems~\ref{thm:main} and~\ref{thm:dependent}.
+For each such tuple and compact subset of $M$ there is a constant $C$
+valid for every path staying in that compact subset, every $T>0$
+and $0<\epsilon\le1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For all extremals,
+\[
+ |N_\epsilon(\cE_\lambda^{(1)})|\le C(1+T)\epsilon^\beta .
+\]
+In particular the same holds for $\Sigma_q^{(1)}$ and
+$\Sigma_u^{(1)}$. Their upper box dimensions are at most $1-\beta$.
+\item For $k\ge2$ and any admissible trajectory with any nonzero
+adjoint, even without maximization,
+\begin{equation}\label{eq:sublevel}
+ \left|\{t:\abs{h(t)}+\norm{H(t)}_{\rm F}\le\epsilon\abs{p(t)}\}\right|
+ \le C(1+T)\epsilon^\beta .
+\end{equation}
+This also gives the neighborhood estimate for $\cG_\lambda$ itself.
+\end{enumerate}
+\end{theorem}
+
+\subsection{A semialgebraic estimate}
+An approximate secant condition will give a power estimate
+for distance to $\mathcal P(S)$. To control the dependence of
+the exponent, suppose a nonnegative bounded function $m(\tau)$,
+$0<\tau\le1$, is semialgebraic and tends to zero at zero. Then
+$m(\tau)\le C\tau^\theta$ for some $\theta>0$. For a family given
+by a fixed semialgebraic formula with real parameters, the exponent
+may be chosen independently of those parameters, allowing the
+constant and threshold to vary.
+
+Indeed, by real quantifier elimination we have a Boolean combination
+of tests on a finite list of polynomials for the graph in
+$(\tau,z)$ and parameters. Specialize the parameters and remove
+identically zero polynomials, evaluating the corresponding tests.
+At any graph point one remaining polynomial must vanish, since
+otherwise all signs are locally constant and the graph has interior.
+Divide each such polynomial by its highest common power of $\tau$.
+The resulting $P$ has $P(0,z)$ nonzero as a polynomial. For small
+$z\ge0$, $\abs{P(0,z)}\ge c z^d$, where $d$ is the order of its
+zero at zero, allowing $d=0$. If $P(\tau,z)=0$, this is at most
+$C\tau$ by a derivative bound. For $d=0$ this is impossible near
+the origin. Otherwise use $d$ bounded by the maximum original
+degree in $z$ and take the reciprocal of that degree, or $1$ if
+the degree is zero. The list is finite. This proves the assertion.
+
+Work in a coordinate chart using the universal jet formulas, with
+the base coordinate allowed to range over $\R^n$. Let $S\subset\cA_r$
+be closed relative to the allowed jets, and semialgebraic. Fix a
+compact semialgebraic box in the open space $\cA_{r+1}$.
+Consider points $Y$ of this box admitting $x,x'\in S$, $v\in\B^k$
+and a number $\xi$ such that
+\begin{equation}\label{eq:fuzzy}
+ 0<\abs\xi\le\tau,\qquad
+ \abs{x-\pi_rY}\le\tau,\qquad
+ \left|\frac{x'-x}{\xi}-V^r_v(Y)\right|\le\tau .
+\end{equation}
+Then for small $\tau$
+\begin{equation}\label{eq:power}
+ \operatorname{dist}(Y,\mathcal P(S))\le C\tau^\theta .
+\end{equation}
+If the target set is empty there are no such $Y$ for small $\tau$.
+In fact every limit point as $\tau\downarrow0$ belongs to
+$\mathcal P(S)$ by compactness of the control ball, closedness of
+$S$ and the moving secants in \eqref{eq:cone}. The supremum of the
+distance truncated at one on \eqref{eq:fuzzy}, defined to be zero
+for an empty domain, therefore tends to zero. For an empty target
+take truncated distance to be one. The supremum is semialgebraic
+by the order definitions of distance and supremum, so the preceding
+estimate applies. The box endpoints may be treated as parameters.
+
+\subsection{Counting visits near successive incidences}
+On a time interval of length at most one in one chart, keep the
+lifted jets used below inside fixed compact subsets of their open
+jet spaces, and with fixed Lipschitz bounds. Finitely many compact
+boxes as above suffice. Put
+\[
+ A(S,\epsilon)=
+ \{t:\operatorname{dist}(x_r(t),S)\le\epsilon\}.
+\]
+Throughout this estimate $A(S,\epsilon)$ is restricted to the
+time interval under consideration. Partition the interval into
+pieces of length $\epsilon^{1/4}$ with possibly a shorter last piece.
+Those on which the time set $A(S,\epsilon)$ has diameter at most
+$3\epsilon^{1/2}$ contribute total measure at most $6\epsilon^{1/4}$.
+
+In any other piece every $t\in A(S,\epsilon)$ has a partner
+$t'\in A(S,\epsilon)$ in the same piece with
+$\epsilon^{1/2}\le\abs{t'-t}\le\epsilon^{1/4}$. Let $v$ be the
+average control between them and $Y=x_{r+1}(t)$. Then
+\[
+ \left|\frac{x_r(t')-x_r(t)}{t'-t}-V^r_v(Y)\right|
+ \le C\abs{t'-t}
+\]
+by \eqref{eq:total}, affinity and the Lipschitz bound on $x_{r+1}$.
+Choose points $x,x'$ of $S$ within $2\epsilon$ of the respective
+jets. Substitution adds at most $4\epsilon^{1/2}$ to this error.
+Thus \eqref{eq:fuzzy} holds with $\tau=C_1\epsilon^{1/4}$ and
+$\xi=t'-t$. By \eqref{eq:power},
+\begin{equation}\label{eq:measurestep}
+ |A(S,\epsilon)|\le 6\epsilon^{1/4}+
+ |A(\mathcal P(S),C_2\epsilon^{\theta/4})|
+\end{equation}
+for small $\epsilon$. Neither the set of visits nor its complement
+has to contain an interval.
+
+For $k\le2n-1$ take $S_1,\ldots,S_{K+1}$ as in
+\eqref{eq:induct}, with the full-space choice as appropriate.
+They are closed and the last set is avoided. For a fixed tuple
+as in the theorem the lifted jets over a compact base set with
+covectors bounded above and away from zero form a compact set
+disjoint from $S_{K+1}$. Thus the final term at this level is
+zero for all sufficiently small radii. Iterating
+\eqref{eq:measurestep} backwards gives a power bound for
+$|A(S_1,\epsilon)|$. We can always decrease the exponent
+to lie strictly between zero and one. At a step whose next bound
+has exponent $\gamma$, one can use
+$\min(1/4,\theta\gamma/4)$ at the current step.
+
+\subsection{Application to the two time sets}
+
+The first application uses $S_1$ directly. For the second we
+include an extra incidence at first order.
+
+\begin{proof}[Proof of Theorem~\ref{thm:quantitative}]
+We first take $k\le2n-1$ and work on one chart interval.
+
+\textbf{(a)} By Lemma~\ref{lem:larger}, $x_2(t)\in S_1$ on
+$\cE_\lambda^{(1)}$. By Lipschitz continuity its
+$\epsilon$-neighborhood lies in $A(S_1,C\epsilon)$, except
+possibly for a strip of length $\epsilon$ at either end if the
+nearby time lies outside the chart interval. The power bound
+therefore applies. The other two sets are included by \eqref{eq:incl}.
+
+\textbf{(b)} We use one more step starting with $S=\{h=0,H=0\}$
+at order one. We have $\mathcal P(S)\subset S_1$. Indeed the
+secants of two points with $h=0$ in \eqref{eq:cone} give a
+velocity annihilating $\dd h$, by the same segment estimate as
+for coordinate changes. Hence $a-Hv=0$, which gives $a=0$, and
+the nullity is $k\ge2$. We can therefore apply
+\eqref{eq:measurestep} and bound its last term by the estimate
+for $S_1$. The sublevel condition in \eqref{eq:sublevel} implies
+distance at most $C\epsilon^{\theta'}$ from $S$ on the compact
+boxes. This follows by the same supremum argument as in
+\eqref{eq:power}, using the continuous semialgebraic function
+$\abs h+\norm H_{\rm F}$ and the upper bound on $\abs p$.
+This proves the local bound. The neighborhood assertion for
+$\cG_\lambda$ follows by Lipschitz continuity.
+
+We take the smaller of the exponents for these two arguments
+when both apply. All formulas involve only $n,k$ and finitely
+many steps. For $k\ge2n$ the vector $h$ never vanishes on the
+allowed lifts of the chosen tuple, so compactness after normalizing
+$p$ suffices directly.
+
+Finally, subdivision into at most $C(1+T)$ chart intervals is
+uniform for paths in a fixed compact base set. Use finitely many
+relatively compact charts with smaller interiors covering the set.
+State speeds are uniformly bounded, so a positive uniform time
+length works. On each interval rescale $p$ by a constant positive
+factor to have initial norm one. The linear adjoint equation
+gives uniform upper and positive lower bounds in the chart.
+Smoothness of the fixed tuple gives the required compactness and
+Lipschitz bounds through the last jet order, using one further field
+derivative. The time sets in the statement are unchanged by
+rescaling. Summing the estimates, including the end strips, and
+enlarging the constant for the remaining radii proves both bounds.
+The upper box dimension estimate follows by packing disjoint
+time intervals of radius $\epsilon$ centered in the set.
+\end{proof}
+
+For arbitrary controls the second estimate quantifies
+the spanning property \eqref{eq:span} on small time sets.
+\begin{cor}\label{cor:gramian}
+For $k\ge2$, fix also a bound on $T$. Let $B(t)$ be the matrix
+in an orthonormal basis at the initial point with the $k$ field
+columns and the $k^2$ ordered bracket columns of \eqref{eq:span}. Uniformly over the trajectories as in
+Theorem~\ref{thm:quantitative} and measurable sets $I\subset[0,T]$,
+\[
+ \int_I B(t)B(t)^\TT\,\dd t\ \succeq\
+ c\abs I^{\,1+2/\beta}\operatorname{Id}
+\]
+with $c>0$ and the order of symmetric matrices.
+\end{cor}
+\begin{proof}
+Start with any unit covector and propagate it by the adjoint. Its
+norm is bounded below uniformly for bounded horizons by the linear
+equation on the compact set. If $\abs I>0$, choose
+$\epsilon=(\abs I/(2C(1+T)))^{1/\beta}$ with $C\ge1$ in
+\eqref{eq:sublevel}. On at least half of $I$ in measure, the sum
+$\abs h+\norm H_{\rm F}$ is at least a fixed positive multiple of
+$\epsilon$. The quadratic form of the integrand on that initial
+covector is $\abs h^2+\norm H_{\rm F}^2$. Integration proves the
+claim.
+\end{proof}

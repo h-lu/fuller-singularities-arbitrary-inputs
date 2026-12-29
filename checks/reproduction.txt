@@ -1,0 +1,51 @@
+=== scripts/check_counts.py ===
+1 <= n <= 32, 1 <= k <= 2n+2. Integer count checks passed.
+basic-stationary                  15376
+decomposable-avoidance            32240
+h-alone                              96
+initial-codimension             1503552
+injective-tie                     10912
+invariant-subspace                 5456
+optimal-thresholds                34658
+persistence-first                   201
+persistence-second                  176
+rank-two-vs-block                 60543
+short-relation                     1426
+skew-stratum                    1503552
+stationary-extra                   1457
+strict-excess                   1339880
+value-tie                         21824
+=== scripts/check_local_ranks.py ===
+First-derivative images 52, moving variations 44, stationary identities 44 passed.
+36 symmetric-tensor contraction matrices have full row rank, including the order-zero case.
+Order 1, 3 differentiations with a first-jet feedback and free parameter. All 48 leading coefficients passed.
+Order 2, 3 differentiations with a first-jet feedback and free parameter. All 60 leading coefficients passed.
+=== scripts/check_identities.py ===
+SymPy 1.14.0
+Figure 1. The chord, sample and both drawn supporting lines passed exact rational tests.
+Energy residual, including the variable-coefficient terms, vanishes exactly.
+Projection, correction and both signed support identities passed for 40 rational samples.
+First variations at the unit-length stratum passed in a moving-kernel family.
+The profile has the asserted second derivative and jumps.
+Eight-pulse moments, ordered integrals and both bracket signs passed.
+Extremal construction at k=3: state, adjoint, Lie brackets, endpoint signs and Hamiltonian passed.
+Extremal construction at k=5: state, adjoint, Lie brackets, endpoint signs and Hamiltonian passed.
+Extremal construction at k=7: state, adjoint, Lie brackets, endpoint signs and Hamiltonian passed.
+=== scripts/check_minimizers.py ===
+Projected four-slot loops in the exact first-variation kernel passed for state dimensions 2 through 8.
+Normalized variation coefficients and alternating-integral factor two passed.
+Frozen angular, rank-two, tensor and mixed-component identities passed in 28 rational samples.
+Scaled system, equilibrium, characteristic polynomial and mechanical energy identities passed.
+Positive weighted switching test at cutoff 1/4096, exact value 66588696593/169114337280 - 792133747*sqrt(2)/21139292160 > 1/4.
+=== scripts/check_persistence.py ===
+Polynomial examples for order 1, (k, n, rank after h=0) [(2, 3, 1), (3, 4, 2), (4, 5, 4), (5, 7, 7), (6, 9, 11), (7, 12, 16), (8, 16, 22), (9, 20, 29)].
+Polynomial examples for order 2, (k, n, rank after h=0) [(2, 3, 2), (3, 4, 4), (4, 6, 7), (5, 9, 11), (6, 12, 16), (7, 15, 22), (8, 19, 29), (9, 24, 37)].
+=== scripts/check_final_identities.py ===
+Lemma 7.2 example, two slots. Tangent rank 3, unrestricted rank 4, radial pairing 3.
+Page 23 independent adjoints. Collinear switching vectors, nonzero difference covector, projected rank 2.
+Lemma 7.3. Rank-two tensor applied to a unit vector gives (c^2-1) H nu.
+Lemma 9.2. Mixed derivative, both mass identities and scaled projection entries agree.
+Two normalized limiting blocks give +2 sigma (alpha^2 + beta^2) after division by d.
+Lemma 10.3. Transverse exponent 2. The negative B_y branch gives density -B_y s / sigma_*.
+Algebra and finite examples only. The kernel, estimates and limits require the analytical arguments.
+PDF reproduced byte-identically; finite checks passed (not a formal proof certificate).

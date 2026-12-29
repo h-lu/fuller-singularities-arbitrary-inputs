@@ -1,0 +1,215 @@
+\section{Angular motion and separated switches}\label{sec:spacing}
+
+The limit in Lemma~\ref{lem:pairs} distinguishes two kinds of
+small switching values. For minimizers, we quantify the restriction
+on $H$ by testing the second variation on a measurable set. For
+any extremal, we then derive an estimate on the angular velocity
+of $h$. It yields smooth one-sided germs when $a\notin H\B^k$ and
+will also apply in the rank-two case of \eqref{eq:optimalnecessary}.
+
+\subsection{Testing on a time set of small switching values}
+
+Here $k\ge2$ and the tuple belongs to the open dense set of
+Theorem~\ref{thm:optimalrank}. We work on sufficiently short
+intervals over a compact subset of a chart with the lift normalized
+at one time to have unit covector. Compactness gives the uniform
+bounds on the state, adjoint and transported fields used in
+Section~\ref{sec:optimalrank}. For a skew matrix $H$ write
+$\sigma_3(H)$ for its third largest singular value, counting
+multiplicities and using zero for $k=2$. Thus it is the norm on
+the orthogonal complement of a leading invariant two-plane
+when $H\ne0$.
+
+\begin{lemma}\label{lem:smallblock}
+On a minimizing interval of length $l$ suppose $|h|\le e_0$ on
+a measurable time set of measure $\mu>0$. Then at every time
+of the interval
+\begin{equation}\label{eq:smallblock}
+                 \sigma_3(H)\le C(l+e_0/\mu).
+\end{equation}
+If both endpoints are zeros, let $v$ be the mean of $u$,
+$\eta=(1-|v|^2)^{1/2}$. In that case
+\begin{equation}\label{eq:shortstats}
+ \sigma_3(H)\le C\sqrt l,\qquad \eta\,\sigma_3(H)\le Cl.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the second variation on this subarc with time starting at
+zero. For a bounded tangent $d$ in the kernel of $\mathcal L$ with
+$\|d\|_1$ bounded by a fixed constant, \eqref{eq:secondineq} implies
+\begin{equation}\label{eq:area}
+ \int_{s<t} d(s)^\TT H_0 d(t)\,\dd s\,\dd t
+     \le Cl+\int |h(t)|\, |d(t)|^2\,\dd t ,
+\end{equation}
+where $H_0$ is any skew matrix with $\|H_0-H(0)\|\le C_0 l$.
+The constant may depend on $C_0$. In particular we can take
+$H_0$ at any time of the interval.
+Indeed we freeze the first term of \eqref{eq:secondvariation} at time
+zero at cost $O(l)$. Put
+$B(b,c)=p(0)(\dd_x g_c)g_b$ there. Its alternating difference
+$B(b,c)-B(c,b)$ is $b^\TT H(0)c$. Twice the contribution of its
+symmetric part to the ordered integral is $B(m,m)$, $m=\int d$.
+This is $O(l)$ since $g_m(0,x_0)=\mathcal Ld+O(l)=O(l)$ and $m$
+is bounded. Multiply by two and change $H(0)$ to $H_0$ at the same
+cost to obtain \eqref{eq:area}.
+
+On a subset of measure $\mu'\ge\mu/k$ of the given set some
+fixed coordinate unit vector $v_0$ has $|u\cdot v_0|\ge1/\sqrt k$.
+Let $Z=(H_0v_0)^\perp$. If $\sigma_3(H_0)>0$, choose unit vectors
+$b,c\in Z$ with $b^\TT H_0 c\ge\sigma_3(H_0)$. Indeed, in a
+three-dimensional span of top right singular vectors choose a
+unit $b$ with $b,H_0b\in Z$, imposing at most two linear conditions.
+Then take $c=-H_0b/|H_0b|$.
+
+Divide the subset into $4(n+1)$ successive measurable slots of
+equal measure $a_0=\mu'/(4(n+1))$ by cutting at quantiles of its
+time measure. In each block $j$ use $z=b,c,-b,-c$ as before, but
+with
+\[
+ d(t)=\frac{\omega_j}{a_0}
+      \left(z-\frac{u(t)\cdot z}{u(t)\cdot v_0}v_0\right).
+\]
+Take zero elsewhere. Choose the unit vector of weights in the
+kernel of the first variation. The $L^1$ norm is bounded and
+$\int |d|^2\le C/\mu$. Since $z\in Z$, every correction along
+$v_0$ drops out of the alternating pairing, at all pairs of times.
+The ordered integral is exactly $2b^\TT H_0c$ by summing the six ordered pairs of slots in each block and $\sum_j\omega_j^2=1$. This proves
+\eqref{eq:smallblock}.
+
+For two endpoint zeros let $r_*=\sup |h|$. Averaging gives
+$|a-Hv|\le Cl$ throughout. Also
+$\int |u-v|^2=l\eta^2$. Direct integration of $\dot h$ and
+integration of the identity
+$(|h|-v\cdot h)'=(u-v)\cdot(a-Hv)$ give, respectively,
+\[
+ r_*/l\le C(l+\eta),\qquad (1-|v|)r_*\le C l^2\eta .
+\]
+Consequently $r_*/l\le C\sqrt l$ and $\eta r_*/l\le Cl$,
+by splitting at $\eta=\sqrt l$. Apply \eqref{eq:smallblock} on
+the whole interval with $e_0=r_*$ to get \eqref{eq:shortstats}.
+
+\end{proof}
+
+\subsection{The angular equation}
+
+We record a regular singular ODE fact to justify smoothness up to
+a zero. It will also be useful for a different local behavior in
+Section~\ref{sec:cusp}.
+
+\begin{lemma}\label{lem:stable}
+Suppose $G(x,y)$ is smooth near $(0,y_*)$, $G(0,y_*)=0$, and all
+eigenvalues of $A=\partial_y G(0,y_*)$ have negative real parts.
+Then
+\[
+             x\,\frac{\dd y}{\dd x}=G(x,y),\qquad y(0)=y_*
+\]
+has a unique continuous local solution for $x\ge0$ solving the
+equation for $x>0$. It is smooth up to zero.
+\end{lemma}
+
+\begin{proof}
+Write $Y=y-y_*$ and $F(x,Y)=G(x,y_*+Y)-AY$. For
+$0<s\le1$, $\|s^{-A}\|\le C s^\delta$ for some $\delta>0$,
+by Jordan form. Variation of constants, sending the lower endpoint
+to zero for a continuous solution, gives
+\[
+ Y(x)=\int_0^1 s^{-A} F(sx,Y(sx))\,\frac{\dd s}{s}.
+\]
+Conversely any continuous fixed point solves the equation for
+$x>0$ by changing variables to $sx$ and differentiating in the
+upper limit and the matrix factor. Since $\partial_Y F(0,0)=0$,
+take a small closed ball for $Y$ and small time interval so that
+$\sup\|\partial_Y F\|\int_0^1\|s^{-A}\|\,\dd s/s<1/2$ and the
+map sends the ball of continuous functions with $Y(0)=0$ into
+itself, using $F(x,0)=O(x)$. This proves existence and uniqueness.
+
+Iterate from zero. Smoothness of each iterate follows by
+differentiation under the integral. Suppose the iterates converge
+in $C^{j-1}$ for $j\ge1$. In the formula for their $j$th derivatives
+the part using the previous $j$th derivative is the integral
+operator with matrix factor
+$s^{-A}s^j\partial_Y F(sx,Y(sx))$ against $\dd s/s$, of norm
+less than $1/2$. These operators converge in norm by uniform
+convergence of the coefficients. The remaining terms converge
+uniformly by the induction hypothesis. The successive derivatives
+therefore converge to the unique fixed point of the limiting
+affine contraction. Indeed the next error is at most half the
+previous error plus a quantity tending to zero. This proves
+$C^j$ convergence by induction.
+\end{proof}
+
+For any extremal, on $r>0$ write
+\[
+ \mathcal X^{\rm ang}(a,H,u)=a-Hu-(a\cdot u)u,\qquad
+ X=\mathcal X^{\rm ang}(a,H,u),\qquad r\dot u=X .
+\]
+There is a cancellation on each interval with $r>0$,
+with local constants from the coefficient bounds.
+\begin{equation}\label{eq:angcancel}
+                  \left|\frac{\dd}{\dd t}(r|X|)\right|\le Cr .
+\end{equation}
+Indeed $X\perp u$ and
+$X\cdot(\partial_u\mathcal X^{\rm ang})X=-(a\cdot u)|X|^2$
+by skew symmetry. The term from $\dot u$ in $r(|X|)'$
+therefore cancels $\dot r|X|$. The $a,H$ derivatives are bounded,
+and the inequality holds a.e.\ also on $X=0$. We extend $r|X|$
+by zero on $h=0$. In particular from a zero at $0$ the upper
+bound $r(t)|X(t)|\le C\int_0^t r$ holds for all $t>0$ with
+$r(t)>0$ by starting integration at the last zero.
+
+If $a$ lies outside $H\B^k$, the radius grows at least
+linearly on either side of a zero. In this case
+\eqref{eq:angcancel} gives a bound on $|\dot u|$ up to the zero.
+
+\begin{prop}\label{prop:simple}
+On any extremal, at a zero with $a\notin H\B^k$, the control has a representative extending
+smoothly up to the zero on each available side, with different
+limits if both sides occur. The limiting directions are
+\begin{equation}\label{eq:simplejump}
+         u_\pm=(H\pm d I_k)^{-1}a,\qquad
+         a^\TT(d^2 I_k-H^2)^{-1}a=1,\qquad d>0 .
+\end{equation}
+The data on the right are evaluated at the zero. Each side is
+uniquely determined as an extremal germ by the initial lift.
+\end{prop}
+
+This is the separated switching case of
+\cite[Theorem 3.4]{AB} in its frame range. We include a direct
+proof, also for dependent fields.
+
+\begin{proof}
+Translate the zero to $0$. By strict separation from the compact
+convex set $H\B^k$ some unit $z$ has $z\cdot(a-Hv)\ge c>0$ for
+all $|v|\le1$, throughout a neighborhood. Thus
+$ct\le r(t)\le Ct$ on the right. By \eqref{eq:angcancel},
+$|\dot u|\le C$ there, so the right limit $u_+$ exists. Integrate
+the equation for $h$ at zero to get
+$a-Hu_+=d u_+$ with $d=\lim r(t)/t\ge c$.
+The norm condition gives \eqref{eq:simplejump}. Its scalar
+left side decreases strictly from a value greater than one
+(possibly infinite) to zero, by the orthogonal skew decomposition
+and incompatibility. On the left, reverse as in
+Section~\ref{sec:return}. This changes $H,a$ to $-H,-a$ and
+gives the same $d$. The two directions must differ since $d>0$.
+
+For smoothness use $(\lambda,u,R)$ with $R=r/t$ on the right.
+They have limits at zero and solve
+\[
+ t\dot\lambda=t\cX_u(\lambda),\qquad
+ t\dot u=\mathcal X^{\rm ang}(a,H,u)/R,\qquad
+ t\dot R=a\cdot u-R.
+\]
+To apply Lemma~\ref{lem:stable}, replace $\lambda$ as an unknown by
+$V=(\lambda-\lambda_*)/t$ in local coordinates, with
+$t\dot V=\cX_u(\lambda_*+tV)-V$ and limit $\cX_{u_+}(\lambda_*)$.
+For the $u$ equation use local sphere coordinates. Its linearization
+in $u$ on the tangent space at $t=0$ is minus the identity plus
+the skew compression of $-H/d$. The derivatives in $V,R$ are
+zero. The other two equations have diagonal blocks $-I$ and
+$-1$, respectively, with dependence on $u$. The lemma applies.
+Conversely, for its solution the derivative of $tRu$ is $a-Hu$
+and both $tRu$ and the actual switching vector start at zero.
+They coincide, so the germ satisfies maximization. Reversal gives
+the other side.
+\end{proof}

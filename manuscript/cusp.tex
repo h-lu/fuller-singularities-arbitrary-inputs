@@ -1,0 +1,511 @@
+\section{Rank-two contacts and the order of minimizing zeros}
+\label{sec:cusp}
+
+At a compatible zero, Theorem~\ref{thm:optimalrank}(b) leaves
+the alternative $a=H=0$ and the rank-two case with $|w|=1$.
+The second case can give an isolated continuous singularity
+on a general extremal. We construct the corresponding local
+solution, then use \eqref{eq:area} to exclude it on minimizers.
+A further test on the angular deviation will give a necessary
+condition on all $k-1$ components orthogonal to $w$, even at
+an endpoint.
+
+At a lifted point $\lambda_*$ with $h=0$ suppose
+\begin{equation}\label{eq:cuspdata}
+ \rank H_*=2,\qquad w=H_*^\dagger a_*,\qquad
+ |w|=1,\qquad a_*=H_* w .
+\end{equation}
+Use the fixed orthogonal splitting with first unit vector $w$,
+second unit vector $e=H_*w/\sigma$ for $\sigma=|H_*w|>0$, and
+remaining subspace $\ker H_*$. Denote the three components by
+subscripts $x,y,z$ respectively. Thus $H_*e=-\sigma w$.
+Put
+\[
+ B=\big(L_w a-(L_w H)w\big)(\lambda_*).
+\]
+For now we work to the right of time zero at $\lambda_*$. Reversal
+of the fields and the covector as in Section~\ref{sec:return} keeps
+$h,w,B$ and the kernel subspace, while negating $H_*,a_*,e$.
+Thus it changes the sign of $B_y$.
+
+\begin{theorem}\label{thm:cusp}
+Assume \eqref{eq:cuspdata}. If $B_z\ne0$ or $B_y>0$, there is
+exactly one right extremal germ through $\lambda_*$, up to a.e.\
+control equality. It is smooth in $\theta=\sqrt t$ up to zero,
+with $r>0$ for $t>0$ small. Set $Z_*=B_z/2$. Let $A_*$ be the
+unique positive root of
+\[
+                15 A_*^2-4B_y A_*-|Z_*|^2=0.
+\]
+Then $X_*=\sqrt{2\sigma A_*}$, $Y_*=3A_*$ give
+\begin{equation}\label{eq:cuspasymp}
+ \begin{aligned}
+ r(t)&=X_* t^{3/2}+O(t^2),\\
+ u(t)&=w+\sqrt t\,\frac{Y_*e+Z_*}{X_*}+O(t).
+ \end{aligned}
+\end{equation}
+In particular this control extends with exact H\"older exponent
+$1/2$ at the zero. If $B_z\ne0$, both sides exist with the
+corresponding formulas and match continuously. This theorem does
+not require genericity or optimality.
+\end{theorem}
+
+\subsection{Size estimates at the compatible point}
+
+For any right extremal under \eqref{eq:cuspdata} put
+$M(t)=\max_{0\le s\le t}r(s)$. At unit controls a calculation gives
+\begin{equation}\label{eq:frozenang}
+        |\mathcal X^{\rm ang}(a_*,H_*,u)|=\sigma(1-u_x).
+\end{equation}
+In fact $a_*-H_*u=\sigma(u_y w+(1-u_x)e)$ and removing the
+component along $u$ subtracts $\sigma^2 u_y^2$ from the squared
+norm. Hence \eqref{eq:angcancel} and Lipschitz continuity of
+$a,H$ imply, for $s\le t$,
+\[
+ r(s)|u(s)-w|^2\le C t M(t)\quad\text{a.e.}
+\]
+This is automatic at zeros. Since $|a\cdot u|\le C(|u-w|+t)$,
+we get $|(r^2)'|\le C\sqrt t\, M(t)$ a.e.\ on $[0,t]$.
+Integration up to a maximum gives $M(t)\le C t^{3/2}$.
+In particular
+\begin{equation}\label{eq:angest}
+ r(t)\le Ct^{3/2},\qquad
+ r-h_x\le Ct^{5/2},\qquad |h_y|+|h_z|\le Ct^2.
+\end{equation}
+For the last inequality use $h_y^2+|h_z|^2\le2r(r-h_x)$.
+The continuous quantities have the bounds everywhere.
+
+Integration of $\dot h_y=\sigma(1-u_x)+O(t)$ now gives
+\begin{equation}\label{eq:deficit}
+ \int_0^t |u-w|^2\le 2\int_0^t (1-u_x)\le Ct^2,\qquad
+ \lambda(t)=\lambda_*+t\cX_w(\lambda_*)+O(t^{3/2}).
+\end{equation}
+Thus Taylor expansion yields
+\begin{equation}\label{eq:hyz}
+ \dot h=a_*-H_*u+t B+O(t^{3/2}+t|u-w|),\qquad
+ \begin{cases}
+ h_y(t)=\sigma\displaystyle\int_0^t(1-u_x)+t^2 B_y/2+O(t^{5/2}),\\
+ h_z(t)=t^2 B_z/2+O(t^{5/2}).
+ \end{cases}
+\end{equation}
+Here and below a vector in the last subspace is identified with
+its inclusion in $\R^k$. If $B_z\ne0$ or $B_y>0$, we have
+$h_y^2+|h_z|^2\ge c t^4$. Combining with \eqref{eq:angest} gives
+\begin{equation}\label{eq:cuspsize}
+           r\ge c t^{3/2},\qquad |u-w|\le C\sqrt t
+\end{equation}
+on the punctured interval, taking the smooth maximizing
+representative there.
+
+\subsection{The rescaled equation}
+
+The bounds on the three components suggest different powers of
+$\theta=\sqrt t$. After division by these powers, the two planar
+components satisfy a limiting system whose bounded entire
+solutions we can identify by an energy identity.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cusp}]
+In local coordinates write
+\[
+ t=\theta^2,\qquad
+ h_x=\theta^3 X,\qquad h_y=\theta^4 Y,\qquad h_z=\theta^4 Z,\qquad
+ \lambda=\lambda_*+\theta^2 V .
+\]
+Then $R=(X^2+\theta^2(Y^2+|Z|^2))^{1/2}$ satisfies $r=\theta^3 R$,
+and $u=(X,\theta Y,\theta Z)/R$. All these scaled variables stay
+bounded, with $X$ bounded away from zero on the positive side by
+\eqref{eq:cuspsize}. Further $Z\to Z_*$ and
+$V\to V_*=\cX_w(\lambda_*)$ by \eqref{eq:deficit}--\eqref{eq:hyz}.
+The expression
+\[
+ \widehat B=
+ \frac{a(\lambda_*+\theta^2 V)-a_*-
+                (H(\lambda_*+\theta^2 V)-H_*)u}{\theta^2}
+\]
+extends smoothly in $(\theta,V,X,Y,Z)$ near $\theta=0$, $X>0$ by
+the integral formula for first differences. At $\theta=0$ it is
+$\dd a[V]-(\dd H[V])w$, equal to $B$ for $V=V_*$. Denote
+$\theta\,\dd/\dd\theta$ by a prime in this proof. The equations are
+\begin{equation}\label{eq:scaled}
+ \begin{aligned}
+ X'&=2\sigma Y/R-3X+2\theta\widehat B_x,\\
+ Y'&=2\sigma(Y^2+|Z|^2)/(R(R+X))+2\widehat B_y-4Y,\\
+ Z'&=2\widehat B_z-4Z,\qquad
+ V'=2\cX_u(\lambda_*+\theta^2V)-2V .
+ \end{aligned}
+\end{equation}
+The second equation uses $1-X/R=\theta^2(Y^2+|Z|^2)/(R(R+X))$.
+
+Set $A=X^2/(2\sigma)$ and use time $\log\theta$. Translating
+time by any sequence tending to $-\infty$, we can extract a
+subsequence converging uniformly on bounded time intervals by
+the compact bounds and \eqref{eq:scaled}. In the limit we get
+an entire solution in a compact subset of $A>0$ of
+\begin{equation}\label{eq:limitplanar}
+    A'=2Y-6A,\qquad
+    Y'=\frac{Y^2+|Z_*|^2}{2A}+2B_y-4Y.
+\end{equation}
+The unique equilibrium is $(A_*,Y_*)$ as stated. Eliminate $Y$
+to get
+\[
+ A''=\frac{(A')^2}{4A}-7A'-15A+|Z_*|^2/A+4B_y .
+\]
+For $D=A^{3/4}$ this gives $D''+7D'=-U'(D)$, where the derivative
+of the potential is
+\[
+ U'(D)=\tfrac34 A^{-1/4}(15A-|Z_*|^2/A-4B_y).
+\]
+It has a unique zero and changes from negative to positive there.
+The mechanical energy $(D')^2/2+U(D)$ has derivative $-7(D')^2$.
+Every entire solution of \eqref{eq:limitplanar} contained in a
+compact subset of the half-plane $A>0$ is constant.
+Indeed its energy has a finite limit at $-\infty$. A further
+backward sequence of translates has a limit with that constant
+energy, hence with $D'=0$, at the unique potential minimum.
+As energy is nonincreasing it must always equal that minimum.
+
+It follows that $A,Y$ of the original solution tend to $A_*,Y_*$.
+The linearization of \eqref{eq:limitplanar} at this equilibrium
+has trace $-7$ and determinant $15+|Z_*|^2/A_*^2$.
+At $\theta=0$ the full system \eqref{eq:scaled} in variables
+$V,Z,A,Y$ is block triangular at the equilibrium, with additional
+diagonal blocks $-2I$ and $-4I$. Lemma~\ref{lem:stable} therefore
+gives existence, uniqueness and smoothness in $\theta$. As in
+Proposition~\ref{prop:simple}, the reconstructed switching vector
+agrees with the actual one by equality of their derivatives and
+initial data. It is nonzero immediately to the right, so the
+resulting germ is maximizing. Expansion gives
+\eqref{eq:cuspasymp} with $Y_*>0$, and reversal proves the
+left-hand assertion.
+\end{proof}
+
+
+\subsection{Testing an angular deviation at a shrinking scale}
+
+The next version of the tangent test detects a deviation which is
+small even in mean square. We will use it at a fixed zero and also
+on moving intervals.
+
+\begin{lemma}\label{lem:angularscale}
+Consider a sequence of minimizing intervals of length $L\to0$
+in a compact coordinate region as in Lemma~\ref{lem:smallblock},
+with a positive parameter $d\to0$ and $L=o(d)$. On each interval
+choose a fixed orthogonal splitting as at the beginning of this
+section, possibly varying with the interval. Suppose that a skew
+matrix $H_0=H(0)+O(L)$ has a block on the first
+plane, $H_0w=\sigma e$, $H_0 e=-\sigma w$, with $\sigma$ bounded
+above and away from zero, and a complementary block of norm $o(d)$.
+Write $D=1-u_x$. Suppose uniformly, a.e.\ for derivatives,
+\begin{equation}\label{eq:scalehyp}
+ \begin{gathered}
+  r=o(Ld),\qquad h_y=o(Ld^2),\\
+  \dot h_x=\sigma u_y+O(d^2),\qquad
+  \dot h_y=\sigma D+O(d^2),\qquad
+  \dot r=\sigma u_y+O(d^2).
+ \end{gathered}
+\end{equation}
+In rescaled time $s=t/L\in[0,1]$ the measures $D\,\dd s/d^2$
+cannot converge weakly to an atomless measure $\omega$ positive
+on every nontrivial interval.
+\end{lemma}
+\begin{proof}
+Suppose there is such convergence. In original time
+$\int_0^L |u-w|^2=2\int_0^L D=O(Ld^2)$.
+The derivative of $h_y-h_xh_y/r$ using the Lipschitz map $\Psi$
+of Lemma~\ref{lem:pairs} is a.e.
+\[
+ D\dot h_y-u_y\dot h_x+u_x u_y\dot r
+    =\sigma D(D-u_y^2)+O(d^2|u-w|).
+\]
+The differentiated function has size at most $2|h_y|$.
+So on every subinterval,
+$\int D^2\,\dd t=\int D u_y^2\,\dd t+o(Ld^2)$.
+Since $2D=D^2+1-u_x^2$ and $D u_y^2\le2(1-u_x^2)$, some
+subsequence of the positive measures
+$\dd\mu_L=(1-u_x^2)\,\dd s/d^2$ converges weakly to a measure with
+\begin{equation}\label{eq:mass}
+                \tfrac23\,\dd\omega\le\dd\mu\le2\,\dd\omega .
+\end{equation}
+Indeed the bounds hold on intervals up to vanishing errors with
+$D\,\dd s/d^2$ on the right and left. The cumulative integrals
+of these latter measures converge uniformly by monotonicity and
+continuity of the limiting cumulative integral. Extract a
+subsequence of the former at rational endpoints and use the
+upper bound and monotonicity to get uniform convergence throughout.
+
+Consider the two tangent variations in rescaled time
+\[
+             b_L=(I_k-uu^\TT)e,\qquad
+             c_L=(I_k-uu^\TT)w/d .
+\]
+Their $L^2(\dd s)$ norms are bounded. For their components, as
+vector measures on $[0,1]$, we have
+\begin{equation}\label{eq:twoslots}
+ \big((b_L)_y,(b_L)_x/d\big)\dd s\to(\dd s,0),\qquad
+ \big((c_L)_y,(c_L)_x/d\big)\dd s\to(0,\dd\mu).
+\end{equation}
+Indeed $\int u_y^2\,\dd s=O(d^2)$ and the off-diagonal components
+$-u_xu_y/d$ have uniformly vanishing primitives.
+For $u_y/d$ this follows from \eqref{eq:scalehyp} by integrating
+the equation for $r$. Multiplying by $u_x$ costs at most
+$\int D\,\dd s/d=O(d)$. All the measures in \eqref{eq:twoslots}
+have bounded total variation and the convergences are uniform on
+cumulative integrals.
+
+Use $n+1$ four-slot blocks on $[0,1]$ with equal positive slot
+lengths, in the order $b_L,c_L,-b_L,-c_L$.
+Divide each $b_L$ slot by its length and each $c_L$ slot by its
+limiting $\mu$-mass, positive by \eqref{eq:mass}. Multiply by
+the block weights and by $1/L$ in original time, choosing unit
+weights in the kernel of the first variation. Denote the result by
+$\chi$. Then $\|\chi\|_1$ is bounded and $\int|\chi|^2\le C/L$.
+In the skew integral of \eqref{eq:area} divided by $d$,
+the small block contributes $o(1)$, while \eqref{eq:twoslots}
+gives $2\sigma+o(1)$ uniformly over the weights on the first
+plane. Indeed $e^\TT H_0w=\sigma$, and the limiting slots in the
+scaled components each have integral a signed unit vector.
+Their ordered integrals converge by uniform convergence of
+primitives and weak convergence of measures against continuous
+functions. This applies on each slot by the cumulative convergence.
+Within a limiting slot the alternating integral is zero and
+distinct blocks give zero cross terms.
+But \eqref{eq:area} bounds the divided integral by
+$C(L+\sup r/L)/d=o(1)$, a contradiction.
+\end{proof}
+
+
+\subsection{A second-order necessary condition for a minimum}
+
+We can now treat both signs of $B_y$ on a single available
+side of the zero. This is essential at the endpoints. We also
+need a one-sided test in the uniform estimates of
+Section~\ref{sec:uniform}.
+
+\begin{theorem}\label{thm:sharpmin}
+Let $k\ge2$. In each space of Theorem~\ref{thm:minimum} there
+is an open dense set such that the following assertions hold
+on every time minimizer for every maximizing lift.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Every zero with $a\in H\B^k$, including an endpoint, satisfies
+either $H=0$, $a=0$, or
+\begin{equation}\label{eq:sharptest}
+ \rank H=2,\quad w=\Hp a,\quad |w|=1,\quad a=Hw,\quad
+             L_w a-(L_w H)w\in\R w .
+\end{equation}
+\item The entire zero set satisfies
+\begin{equation}\label{eq:sharporder}
+ D_h^{(J+1)}=\varnothing,\qquad
+              J=\max(0,2n-D_k-1).
+\end{equation}
+If $D_k+1\ge2n$, all its points are incompatible
+($a\notin H\B^k$). Hence there are just finitely many interior
+jumps with smooth one-sided extensions, and no other failures
+of smooth representability. Every minimizing control in this
+range has bounded variation on its compact time interval.
+\end{enumerate}
+\end{theorem}
+
+\noindent\textbf{Proof of Theorem~\ref{thm:sharpmin}(a).}
+We use \eqref{eq:area} and the conclusions of
+Theorem~\ref{thm:optimalrank}. We may impose the generic conditions
+also for the negated tuple by intersection, since negation is a
+homeomorphism and time reversal preserves minimality for that
+tuple. It suffices to prove (a) on the right of a zero satisfying
+\eqref{eq:cuspdata}. We first exclude the cases of
+Theorem~\ref{thm:cusp}, then the remaining strict sign of $B_y$.
+
+\paragraph{Case 1. $B_z\ne0$ or $B_y>0$.}
+Write $d_1=Y_*/X_*>0$. From \eqref{eq:cuspasymp} we get
+\[
+       u_y/u_x=d_1\sqrt t+O(t),\qquad
+       \sigma d_1=3X_*/2 .
+\]
+Choose a Lipschitz function $\varphi$ on $[0,1]$ vanishing near
+zero and at $1$, with
+\begin{equation}\label{eq:weighted}
+ c_\varphi=\tfrac34\int_0^1 s^{-1/2}\varphi^2\,\dd s
+             -\int_0^1 s^{3/2}(\varphi')^2\,\dd s>0.
+\end{equation}
+Indeed $1-s$ gives $2/5$. Multiplying by a cutoff which is zero
+up to $\delta$, linear to one by $2\delta$, then one, changes
+the expression by $O(\sqrt\delta)$.
+
+For a small length $l$, put $\phi(t)=\varphi(t/l)$ on $[0,l]$
+and zero elsewhere. Take tangent variation components
+\[
+            d_y=\phi',\qquad d_x=-(u_y/u_x)\phi',\qquad d_z=0
+\]
+on its support, zero elsewhere. Its $L^1$ norm is uniformly bounded.
+We first compute the two integrals in \eqref{eq:area} without
+imposing $\mathcal L d=0$. The skew integral with $H_0=H_*$
+equals $2\sigma\int\phi d_x$ since $\int d_y=0$.
+It is
+\[
+ -2\sigma d_1\int_0^l\sqrt t\,\phi\phi'\,\dd t+O(l)
+ =\tfrac34 X_*\sqrt l\int_0^1 s^{-1/2}\varphi^2\,\dd s+O(l).
+\]
+The radial integral is
+$X_*\sqrt l\int_0^1 s^{3/2}(\varphi')^2\,\dd s+O(l)$.
+Thus the excess is $X_*\sqrt l\,c_\varphi+O(l)$.
+
+Choose $n+1$ such variations with $l_j=L(\delta/2)^j$,
+$0\le j\le n$. Their supports are disjoint. Every cross term
+between different supports in the skew integral vanishes because
+each integrated vector is along $w$. A unit vector of weights
+makes their combination lie in $\ker\mathcal L$. The excess is
+now bounded below by $c\sqrt L$ for small $L$, contradicting
+\eqref{eq:area} on $[0,L]$. This excludes $B_z\ne0$ and $B_y>0$.
+
+\paragraph{Case 2. $B_z=0$ and $B_y<0$.}
+Write $B_y=-\sigma\beta$ with $\beta>0$. In the
+fixed two-plane choose $v_1$ with $H_*v_1=B$. Then
+$w\cdot v_1=-\beta$. Define $v(t)=w+t v_1$ and $P=r-v\cdot h$.
+From \eqref{eq:deficit}, $a-Hv=O(t^{3/2})$. Also
+\[
+ P\ge(1-|v|)r=(\beta t+O(t^2))r,\qquad
+ P'=(u-v)\cdot(a-Hv)-v_1\cdot h .
+\]
+By \eqref{eq:angest} the last term is $\beta r+O(t^2)$, so
+\[
+ P'\le (1/t+C)P+C(t^2+t^{3/2}|u-w|).
+\]
+Since $P/t\to0$ by \eqref{eq:angest}, integrate the inequality
+for $e^{-Ct}P/t$ from zero. Cauchy--Schwarz and
+\eqref{eq:deficit} give $\int_0^t s^{1/2}|u-w|\,\dd s\le Ct^2$.
+Consequently
+\begin{equation}\label{eq:quadrat}
+        P=O(t^3),\qquad r=O(t^2),\qquad
+        r-h_x=O(t^3),\qquad |h_y|+|h_z|=O(t^{5/2}).
+\end{equation}
+
+On $[0,L]$ apply Lemma~\ref{lem:angularscale} with $d=\sqrt L$,
+$H_0=H_*$ and the fixed splitting. Equations \eqref{eq:hyz}
+and \eqref{eq:quadrat} give \eqref{eq:scalehyp}. In rescaled time
+$s=t/L$ the measures $(1-u_x)\,\dd s/L$ converge to
+$\beta s\,\dd s$, by the formula for $h_y$ and its improved bound.
+This contradicts Lemma~\ref{lem:angularscale}. The only remaining
+possibility is $B_z=B_y=0$, as required.\hfill$\square$
+
+\subsection{Counting the equations at compatible zeros}
+\label{sec:contactcount}
+
+Two counts are useful. The first concerns limits of shrinking
+minimizing intervals and will give a separation estimate. The
+second applies at each compatible zero itself.
+
+Let $\mathcal R$ consist of the lifted first jets with $h=0$ and
+either $H=0$, $a=0$, or \eqref{eq:optimalnecessary}. Let
+$\mathcal T_+$ consist of the lifted second jets over $\mathcal R$
+satisfying \eqref{eq:sharptest} in the rank-two case. Both sets
+are locally semialgebraic, conic in $p$ and relatively closed.
+Indeed all relevant formulas are continuous at constant rank,
+and at a drop to rank zero boundedness of $w$ implies $a=0$.
+Moreover $\mathcal T_+$ lies in $\cB$ for frames and in $\cB_*$
+for arbitrary tuples. For $d=0$ we have $|w|=1$. For $d=1$,
+differentiating $e^\TT H=0$ at $a=Hw$ gives
+\[
+      b=L_w(e^\TT a)=e^\TT\big(L_w a-(L_w H)w\big)=0,
+\]
+since $e\perp w$. Here $e$ denotes the unit kernel vector of
+Section~\ref{sec:return}. For $d\ge2$ compatibility suffices.
+
+We claim that in the respective spaces of lifted jets
+\begin{equation}\label{eq:optcounts}
+ \codim\mathcal R\ge\min(2n,B_k),\qquad
+ \codim\mathcal T_+\ge\min(2n,D_k+1).
+\end{equation}
+Use the notation $r,s,D,C,\Gamma,c_0$ of
+Section~\ref{sec:dependent}, so $s$ is the dimension of the
+space of relations among all $k+1$ values.
+
+\paragraph{At most one relation.}
+For $s\le1$ all alternating forms $\Gamma$ are available after
+the $k$ value equations $h=0$. The zero form costs $D_k$ further
+equations. For $\rank H=2$ set $d=k-2$. The rank and range
+constraints cost $d(d+1)/2$ first-jet equations by \eqref{eq:block}.
+The norm costs one more by scaling $a$ at fixed $H$. Thus the
+count for $\mathcal R$ is at least $k+d(d+1)/2+1=B_k$.
+
+For $\mathcal T_+$, suppose first that $F_w(q)\ne0$. With the
+lower arrays fixed, varying the second derivatives by $T$
+changes $L_w a-(L_w H)w$ by \eqref{eq:variation} evaluated on
+the perturbation $T(F_w,\cdot)$ of the first derivatives.
+The contraction is onto by \eqref{eq:symbol} and so is
+\eqref{eq:variation}. Projection onto $w^\perp$ therefore gives
+$k-1$ independent second-order equations, for a total of
+$B_k+k-1=D_k+1$. If $F_w(q)=0$, then $s=1$, $C$ is injective
+and $f_0(q)=-Cw$. Since $\Gamma$ is a free coordinate in the first
+derivatives on the open set $s\le1$, this equality fixes $f_0(q)$
+for given $C,p,\Gamma$. It costs $n\ge k$ equations in the values
+independently of $h=0$.
+
+\paragraph{At least two relations.}
+For $s\ge2$ and $r=0$ the values alone cost $n(k+1)\ge2n$. For $r\ge1$, the additional cost in values after $h=0$
+is at least $s(c_0-1)+1$. Indeed for $f_0\notin\im C$ the rank of
+$C$ is $r-1$ in $\ker p$, costing $s c_0$. For $f_0\in\im C$ the
+cost is $(s-1)(c_0-1)+c_0$ including the drift condition.
+
+The available forms have dimension $D_k-\binom{s}{2}$ by
+\eqref{eq:reld}. Compatibility gives $\rank\Gamma=\rank H$.
+A rank-two form vanishing on $D\times D$ can be written
+$\theta\wedge\zeta$ with $\theta\ne0$ annihilating $D$.
+Indeed it is decomposable and the two factors have dependent
+restrictions to $D$. Choosing the line of $\theta$ takes $r-1$
+parameters, then with a fixed representative, $\zeta$ modulo
+$\theta$ takes $k$ more. Thus the codimension in the available
+forms is at least
+\[
+ M_0=D_k-\binom{s}{2}-(r-1+k)
+     =\tfrac12(r-1)(r+2s-4).
+\]
+The zero form already costs at least $M_0+1$. For rank two
+with $\rank H=2$, the condition $|w|=1$ again costs at least
+one more dimension. To verify this, fix an available $H$ and
+write $a=Hw$, $w\in\im H$. When $f_0\notin\im C$ there is no
+restriction on $w$ from $D\times D$. Otherwise fix $v$ with
+$F_v=0$. Then $D=\R(1,v)\oplus(\{0\}\times\ker C)$, and the
+remaining restriction is
+\[
+                 w-v\perp H\ker C .
+\]
+Since $\ker C$ is isotropic for $H$, its projection to the
+nondegenerate two-plane has dimension at most one. Thus $w$
+ranges in an affine line or plane before the norm equation.
+The unit circle cuts the fiber dimension by at least one.
+This dimension subtraction is valid on the whole set by
+partitioning according to the fiber dimension. On minor charts
+one solves the indicated linear equations, obtaining the affine
+fibers with free coordinates. For lines the norm equation then
+has at most two roots, and for planes one has a circle.
+
+Combining the estimates gives
+\[
+ k+s(c_0-1)+1+M_0+1-2n
+    =\tfrac12(r-1)(r+2s-6)+(s-2)c_0\ \ge0 .
+\]
+Indeed the first term on the right vanishes for $r=1$ and
+is nonnegative for $r\ge2$. This proves \eqref{eq:optcounts}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharpmin}(b)]
+Let $C_h=\{t:h(t)=0,\ a(t)\in H(t)\B^k\}$. This is a closed set.
+By part (a), $x_2(t)\in\mathcal T_+$ for every $t\in C_h$.
+Start with $\mathcal T_+$ at index zero and iterate
+\eqref{eq:next}. By Lemma~\ref{lem:visit}, the $j$th incidence
+contains the lifted jets of $C_h^{(j)}$. Its codimension is at
+least $\min(2n,D_k+1+j)$ by \eqref{eq:optcounts},
+Proposition~\ref{prop:drop} and, for arbitrary tuples, assertion
+(b) of Section~\ref{sec:dependent}. For $k\ge2n-1$ the initial
+count already suffices.
+
+After $J$ steps, projection and avoidance as in
+Section~\ref{sec:inc} give $C_h^{(J)}=\varnothing$ on a further
+open dense subset. For $B_k\ge2n$ we also impose avoidance of
+$\mathcal R$ by \eqref{eq:optcounts}, for use in the next section.
+We may take each intersection also for the negated tuple.
+Averaging $\dot h$ gives $D_h^{(1)}\subset C_h$, hence
+\eqref{eq:sharporder}. If $J=0$ then $C_h=\varnothing$ and
+$D_h$ is finite by compactness. Proposition~\ref{prop:simple}
+gives the one-sided extensions and the distinct limits at interior
+zeros. Between these zeros the control is smooth, proving the
+remaining assertions.
+\end{proof}

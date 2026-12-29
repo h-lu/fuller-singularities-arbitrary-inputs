@@ -1,0 +1,336 @@
+\section{An endpoint condition at a nonisolated singular time}\label{sec:return}
+
+We first study a single extremal, with no genericity assumption.
+The argument also works for dependent fields if we fix the
+particular control of an extremal triple and record its failures
+of local smooth representability. We denote this closed set by
+$\Sigma_u$. For frames, $\Sigma_u=\Sigma_q=\Sigma$.
+In the local argument we use $\Sigma=\Sigma_u$ in either case.
+
+\subsection{The switching equations and compatibility}
+
+For $i=0,\ldots,k$ set $h_i=p(f_i(q))$. In terms of the
+switching vector, drift brackets and Goh matrix, respectively,
+\[
+ h=(h_i)_{i=1}^k,\qquad
+ a=(p([f_0,f_i]))_{i=1}^k,\qquad H=(p([f_i,f_j]))_{i,j=1}^k,
+\]
+the extremal equations give
+\begin{equation}\label{eq:sw}
+ H^\TT=-H,\qquad \dot h=a-Hu,\qquad
+ r=\abs h,\qquad u=h/r\ \text{a.e. on }\{r>0\}.
+\end{equation}
+Indeed, $\frac{\dd}{\dd t}p(f_i)=p([F_u,f_i])$ with the control frozen
+in the bracket. Off $h=0$ the maximizing feedback is smooth and the
+lift satisfies a smooth ordinary differential equation. Thus
+$\Sigma\subset\{t:h(t)=0\}$. An entire interval of zeros can have
+smooth control. Throughout the proof,
+\begin{equation}\label{eq:rdot}
+ \dot r=u\cdot\dot h\quad\text{a.e.}
+\end{equation}
+This also holds on $h=0$ since absolutely continuous functions have
+derivative zero almost everywhere on any fixed level set. Locally
+$\lambda$ is Lipschitz by \eqref{eq:pmp}, and smooth functions of it
+are Lipschitz on a sufficiently small closed interval.
+
+If $t_*\in\Sigma^{(1)}$, a sequence of other singular times tends to
+$t_*$. A subsequence of the interval averages of $u$ converges to
+some $u_*\in\B^k$. Integration of \eqref{eq:sw} between the zeros
+and continuity give
+\begin{equation}\label{eq:compatible}
+ h(t_*)=0,\qquad a(t_*)=H(t_*)u_*.
+\end{equation}
+For even $k$ this is the averaging argument of
+\cite[Lemma~10]{BCS} applied to the components of $h$.
+For any $k$ it uses only the vanishing of $h$ at the two ends
+of each interval. The other singular times approaching $t_*$
+need not be isolated.
+Let $\Hp$ be the inverse of $H$ on $(\ker H)^\perp$ extended by zero on
+$\ker H$. Put $w=\Hp a$. At \eqref{eq:compatible} the compatible controls
+are $(w+\ker H)\cap\B^k$, and $\abs w\le1$. We call a zero of
+$h$ \emph{compatible} if $a\in H\B^k$ at that time, and
+\emph{incompatible} otherwise.
+
+If $H$ is invertible near $t_*$, let $P=r-w\cdot h$. By
+\eqref{eq:sw}--\eqref{eq:rdot} and skew symmetry,
+$\dot P=-\dot w\cdot h$ almost everywhere. When $\abs{w(t_*)}<1$
+one has $P\ge\delta r$ locally for some $\delta>0$. Gronwall's
+inequality in both directions from a zero forces $h=0$ locally. Then
+$u=w$ a.e., so \eqref{eq:pmp} is a smooth closed-loop equation.
+Thus at $t_*\in\Sigma^{(1)}$ with $H$ invertible one has
+$\abs w=1$, recovering \cite[Proposition~20]{BCS}.
+The same support function will enter the analysis of a
+one-dimensional kernel, where its derivative has an extra term.
+
+\subsection{The compatible segment}
+
+Suppose now $\dim\ker H(t_*)=1$. Then $k$ is odd and the rank
+is maximal among skew $k\times k$ matrices. It stays $k-1$ on a
+neighborhood in the cotangent bundle. Take a smooth local unit vector
+$e$ spanning the kernel, put $\alpha=e\cdot a$, and define
+\begin{equation}\label{eq:bc}
+ b=L_w\alpha,\qquad c=L_{w+e}\alpha-L_w\alpha,\qquad
+ L_{w+z e}\alpha=b+cz .
+\end{equation}
+In \eqref{eq:bc}, first compute $L_v\alpha$ at fixed $v$, then
+substitute the indicated control. This function is affine in $v$.
+All the coefficients in \eqref{eq:bc} are smooth, as is $w$.
+Indeed,
+$\Hp=(H+ee^\TT)^{-1}-ee^\TT$. The derivative $L_v\alpha$
+includes the derivative of $e$. In the following theorem the endpoint
+equations are independent of the choice of sign of $e$.
+
+\begin{theorem}[Endpoint condition]\label{thm:return}
+Let $t_*\in\Sigma^{(1)}$ and $\dim\ker H(t_*)=1$. In addition to
+\eqref{eq:compatible} one has, at $t_*$,
+\begin{equation}\label{eq:endpoint}
+ \alpha=0,\qquad \rho=\sqrt{1-\abs w^2},\qquad
+ (b+\rho c)(b-\rho c)=0.
+\end{equation}
+In particular $L_v\alpha=0$ for at least one endpoint $v$ of
+$(w+\R e)\cap\B^k$, including the case of a singleton. No genericity
+assumption is used.
+\end{theorem}
+
+For $k=1$ we may take $e=1$. Then $w=0$ and
+\eqref{eq:endpoint} reduces to $p([f_0\pm f_1,[f_0,f_1]])=0$
+for at least one sign, as in \cite[Theorem~18]{BS}.
+With several inputs the direction $h/r$ can rotate transversely.
+Its instantaneous component along $e$ can exceed $\rho$ in
+absolute value even though the compatible segment ends at
+$\pm\rho$ in that coordinate. Figure~\ref{fig:chord} illustrates
+the support inequality that we will integrate instead.
+
+\input{chord}
+
+\noindent\emph{Proof of Theorem~\ref{thm:return}.}
+We first eliminate the derivative of the transverse switching
+components from the equation for $\alpha$. The case of a singleton
+then follows from control averages. For a nontrivial segment we
+must distinguish the two strict inequalities between $|b|$ and
+$\rho|c|$.
+
+\paragraph{The correction to $\alpha$.}
+We translate $t_*$ to zero. Suppress the argument $\lambda(t)$ on smooth
+coefficient functions. On a fixed small compact time neighborhood use
+$\nu=e\cdot u$ and $s=e\cdot h$. Write $L_v\alpha=L_0\alpha+g v$
+with $g$ a row vector. Projecting \eqref{eq:sw} gives
+\begin{equation}\label{eq:elim}
+ a=Hw+\alpha e,\qquad u=w+\nu e-\Hp\dot h .
+\end{equation}
+We introduce the corrected variable $y$ and the gap $P$ by
+\begin{equation}\label{eq:correction}
+ y=\alpha+g\Hp h,\qquad P=r-w\cdot h .
+\end{equation}
+The three scalar functions $s,y,P$ satisfy, almost everywhere,
+\begin{equation}\label{eq:system}
+ \dot s=y+O(r),\qquad
+ \dot y=b+c\nu+O(r),\qquad
+ \dot P=y\nu+O(r).
+\end{equation}
+Indeed, $\dot s=\alpha+\dot e\cdot h$,
+$\dot\alpha=b+c\nu-g\Hp\dot h$, and
+\[
+ \dot P=(u-w)\cdot\big(\alpha e-H(u-w)\big)-\dot w\cdot h
+        =\alpha\nu-\dot w\cdot h .
+\]
+Differentiating the correction cancels the term containing $\dot h$.
+All coefficients used here are locally Lipschitz in time. Each $O(r)$
+is bounded in absolute value by $Cr$ with a constant independent of
+the return interval. In particular, no differentiation of $u$ occurs.
+
+By \eqref{eq:compatible}, $h(0)=0$, $\alpha(0)=0$, and $y(0)=0$.
+There are other singular times tending to zero from at least one side.
+We take that side to be positive. For the other orientation, replacing
+$t$ by $-t$ in all functions and changing the signs of $y,\alpha,H,\Hp$
+leaves \eqref{eq:elim} and \eqref{eq:system} valid with $b,c,w,e,\nu$
+simply composed with the reversal. Equivalently one reverses all
+fields and negates the covector on the reversed path. This convention
+also covers either endpoint of $[0,T]$.
+
+\paragraph{A single compatible control.}
+Suppose $\abs{w(0)}=1$. Take return times $L\downarrow0$ with
+$h(L)=0$. Every cluster point of $L^{-1}\int_0^L u$ is compatible,
+so these averages converge to $w(0)$. Since $\abs u\le1$,
+\[
+ \frac1L\int_0^L\abs{u-w(0)}^2\,\dd t
+ \le 2-2w(0)\cdot\frac1L\int_0^Lu\,\dd t\longrightarrow0.
+\]
+Consequently $\int_0^L\abs{\nu}=o(L)$. Also
+$\sup_{[0,L]}r=o(L)$ by \eqref{eq:sw} and $a(0)=H(0)w(0)$.
+Equation \eqref{eq:system} gives $y(t)=b(0)t+o(L)$ uniformly on
+$[0,L]$. Thus $0=s(L)=b(0)L^2/2+o(L^2)$, as required.
+
+\paragraph{A nontrivial segment.}
+Now $\abs{w(0)}<1$, so $\rho(t)=\sqrt{1-\abs{w(t)}^2}$ is bounded
+below by a positive constant on a short interval. Here $P\ge\delta r$
+and $P(0)=0$. As $\abs{y(t)}\le Ct$, \eqref{eq:system} and Gronwall
+give
+\begin{equation}\label{eq:rbound}
+ r(t)\le Ct^2.
+\end{equation}
+We rule out both strict inequalities between $\abs{b(0)}$ and
+$\rho(0)\abs{c(0)}$.
+
+\paragraph{Case 1. The derivative has no root on the segment.}
+Assume $\abs{b(0)}>\rho(0)\abs{c(0)}$. Integrate \eqref{eq:elim}
+from $0$ to $t$ and integrate the last term by parts. Its integral
+is $O(t^2)$ by \eqref{eq:rbound}. With bars for averages over this
+interval,
+\[
+ \bar u=w(0)+\bar\nu\, e(0)+O(t),\qquad
+ \abs{\bar\nu}\le \rho(0)+O(t).
+\]
+The inequality uses $\abs{\bar u}\le1$, orthogonality and $\rho(0)>0$.
+Hence $y(t)=t(b(0)+c(0)\bar\nu)+O(t^2)$ has the sign of $b(0)$
+and magnitude at least $\eta t$ for some $\eta>0$ and small positive
+$t$. From $\dot s=y+O(t^2)$ it follows that $s$ has no such return
+to zero.
+
+\paragraph{Case 2. The derivative has an interior root and $c(0)\ne0$.}
+Assume $\abs{b(0)}<\rho(0)\abs{c(0)}$. On a smaller interval $c$
+is bounded away from zero and $\ell=-b/c$ satisfies
+$\abs{\ell}<\rho$. Set
+\begin{equation}\label{eq:energy}
+ Q=P-\ell s=r-(w+\ell e)\cdot h,\qquad E=Q-\frac{y^2}{2c}.
+\end{equation}
+For constants $\delta,C>0$ we have
+\begin{equation}\label{eq:estE}
+ \delta r\le Q\le 2r,\qquad E(0)=0,\qquad
+ \abs{\dot E}\le C(r+y^2).
+\end{equation}
+In fact the terms $y\nu-\ell y-(y/c)(b+c\nu)$ cancel.
+The derivatives of the coefficients are bounded, $\abs s\le r$,
+and $y$ is bounded. If $c<0$, $E$ controls $r+y^2$ from below by
+a positive multiple. Thus $h=0$ locally by Gronwall.
+
+It remains to handle $c>0$. Fix a small return $h(L)=0$ and put
+$M_L=\max_{[0,L]}\abs y$. Since $r\le C(\abs E+y^2)$,
+\eqref{eq:estE} gives
+\begin{equation}\label{eq:saddle}
+ \max_{[0,L]}\abs E\le CLM_L^2,\qquad
+ \max_{[0,L]}r\le CM_L^2,\qquad y(L)^2\le CLM_L^2.
+\end{equation}
+The last inequality uses $Q(L)=0$. Suppose $M_L>0$. For small $L$ a
+maximum is attained at some $\tau\in(0,L)$ and
+\begin{equation}\label{eq:peak}
+ 2r(\tau)\ge Q(\tau)=E(\tau)+M_L^2/(2c(\tau))\ge\eta M_L^2
+\end{equation}
+with $\eta>0$ independent of $L$. Take $t_0$ to be the last zero of
+$y$ before $\tau$, possibly $0$, and put $\sigma=\operatorname{sign}y(\tau)$.
+On $[t_0,\tau]$ consider the nonnegative gap
+\[
+ D=P-\sigma\rho s=r-(w+\sigma\rho e)\cdot h.
+\]
+At $t_0$ one has $\delta r(t_0)\le Q(t_0)=E(t_0)$, so
+$D(t_0)\le CLM_L^2$. The unit vector $w+\sigma\rho e$ satisfies
+$(w+\sigma\rho e)\cdot u\le1$. Consequently
+\begin{equation}\label{eq:normal}
+ \sigma\nu-\rho
+ \ \le\ \frac{\abs w^2-w\cdot u}{\rho}
+ \ =\ \frac{w^\TT\Hp\dot h}{\rho}.
+\end{equation}
+As $\sigma y=\abs y$ there, equations \eqref{eq:system} and
+\eqref{eq:normal} give
+\[
+ \dot D\le R\dot h+Cr,\qquad R=\frac{\abs y\,w^\TT\Hp}{\rho}.
+\]
+The row $R$ is Lipschitz with $\abs R\le CL$ and
+$\abs{\dot R}\le C$ a.e. Integration by parts yields
+\[
+ D(\tau)\le D(t_0)+[Rh]_{t_0}^\tau+
+ \int_{t_0}^\tau (C+\abs{\dot R})r\,\dd t\le CLM_L^2.
+\]
+By \eqref{eq:peak} the lift is smooth near $\tau$, with the smooth
+representative $u=h/r$. At $\tau$ both vectors in the next difference
+are unit vectors, so
+\[
+ \abs{u-(w+\sigma\rho e)}^2=\frac{2D}{r}\le CL .
+\]
+In particular $\sigma\nu\ge\rho-C\sqrt L$. At this point
+\eqref{eq:system} holds with the same error bound by smoothness.
+Thus
+\[
+ \sigma\dot y(\tau)\ge c(\tau)\rho(\tau)-\abs{b(\tau)}
+                       -C\sqrt L-Cr(\tau)>0
+\]
+for small $L$. This contradicts the interior maximum of $\abs y$.
+We conclude $M_L=0$ and $h=0$ throughout any sufficiently short
+return interval in this case.
+
+\paragraph{Conclusion of Theorem~\ref{thm:return}.}
+On the interior of any such zero interval, \eqref{eq:elim} gives
+$\alpha=0$ and $u=w+\nu e$ almost everywhere. Then
+$0=\dot\alpha=b+c\nu$ almost everywhere and $c\ne0$. The smooth
+feedback $u=w+\ell e$ makes the lift and a representative of $u$
+smooth there. This also handles the case $c<0$ above. Choose $L$
+from a strictly decreasing sequence of other singular times converging
+to zero. A subsequent singular time is strictly inside $(0,L)$,
+a contradiction. This proves \eqref{eq:endpoint}.\hfill$\square$
+
+\begin{remark}\label{rem:returnstrength}
+At
+$h=\alpha=0$, $\abs w<1$, there are no nearby returns if $|b|>\rho|c|$.
+If $|b|<\rho|c|$ and $c<0$, the lift follows a smooth singular
+arc locally. If $|b|<\rho|c|$ and $c>0$, every sufficiently short
+return interval based there is a smooth singular arc in its interior.
+These assertions require no rank assumptions at distant times.
+\end{remark}
+
+\subsection{A larger exceptional set}\label{sec:regularpieces}
+
+To distinguish a smooth singular interval from a change of
+feedback, we enlarge the set of times under study. For an extremal
+lift $\lambda$ and its given control let $\cE_\lambda$ be the complement
+in $[0,T]$ of the union of all relatively open intervals of the
+following three types, with the conditions imposed throughout.
+\begin{enumerate}[label=(\roman*)]
+\item $h\ne0$.
+\item $h=0$, $H$ is invertible and $\abs w<1$.
+\item $h=0$, $\dim\ker H=1$, $\abs w<1$ and $\abs b<\rho\abs c$.
+\end{enumerate}
+In these three cases respectively the feedback is
+\begin{equation}\label{eq:three}
+ h/r,\qquad w,\qquad w-(b/c)e .
+\end{equation}
+Indeed in (iii) $c\ne0$, and the calculation at the end of the
+proof of Theorem~\ref{thm:return} applies. The third formula is
+unchanged by reversing $e$. Each feedback is smooth on its local
+domain in the cotangent bundle. The last two have norm strictly
+less than one. Thus
+\begin{equation}\label{eq:incl}
+ \Sigma_q\subset\Sigma_u\subset\cE_\lambda\subset h^{-1}(0),\qquad
+ \partial_{[0,T]}(h^{-1}(0))\subset\cE_\lambda .
+\end{equation}
+In particular an isolated smooth contact with $h=0$ belongs to
+$\cE_\lambda$. The first inclusion follows because the selected
+control is one of the controls associated with $q$.
+
+For $k\ge2$ and any state and adjoint path $\lambda$ solving the
+differential equations in \eqref{eq:pmp} with $p\ne0$ and a ball
+control, \emph{even without maximization}, define
+\[
+ \cG_\lambda=\{t:h(t)=0,\ H(t)=0\}.
+\]
+
+Both closed sets admit the same initial constraints for the
+iteration in Section~\ref{sec:inc}.
+
+\begin{lemma}\label{lem:larger}
+At each time in $\cE_\lambda^{(1)}$, compatibility
+\eqref{eq:compatible} holds. For nullity zero one also has
+$\abs w=1$, and for nullity one \eqref{eq:endpoint} holds.
+At each time in $\cG_\lambda^{(1)}$ one has $h=0$, $H=0$ and $a=0$.
+\end{lemma}
+\begin{proof}
+At a nonisolated time of either set we may average $\dot h=a-Hu$
+between zeros to get \eqref{eq:compatible}. This proves the claim for
+$\cG_\lambda$. For $\cE_\lambda$, the invertible interior case
+would give an interval of type (ii). With one kernel direction, the
+singleton argument only needs zeros as return times. When $\abs w<1$
+the exterior case forbids returns. Under the strict interior
+inequality, every sufficiently short return interval has $h=0$
+throughout. Its interior is then of type (iii) by continuity,
+contradicting the presence there of another time of $\cE_\lambda$
+from the same converging sequence.
+\end{proof}

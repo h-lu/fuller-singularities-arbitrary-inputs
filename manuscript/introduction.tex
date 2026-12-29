@@ -1,0 +1,256 @@
+\section{Introduction}\label{sec:statement}
+
+An optimal control can switch infinitely often in a finite time.
+In Fuller's example \cite{F60,F}, a bounded input drives a double
+integrator and the cost is the integral of the squared tracking
+error. The switches accumulate at a single time.
+If the accumulation times themselves accumulate,
+one can ask how many times this process may repeat. For the
+minimum-time problem with a Euclidean ball of controls, Boarotto
+and Sigalotti \cite[Theorem~3]{BS} proved a generic finite bound
+in the scalar case. Boarotto, Chitour and Sigalotti
+\cite[Theorem~6]{BCS} proved such a bound for an even number of
+controls when the drift and control fields are everywhere
+independent. Both results concern every trajectory satisfying the
+Pontryagin extremal equations. In \cite[\S1.3]{BCS} the authors ask
+whether their theorem extends to an odd number of controls greater
+than one. We prove that it does.
+
+\subsection{The system and the singular set}
+
+Let $M$ be a smooth connected $n$-manifold, $n\ge1$. For a tuple
+$f=(f_0,\ldots,f_k)$ of smooth vector fields, set
+\begin{equation}\label{eq:model}
+ \dot q=F_u(q),\qquad F_v=f_0+\sum_{i=1}^k v_i f_i,\qquad
+ u\in L^\infty([0,T],\B^k),\qquad
+ \B^k=\{v\in\R^k:\abs{v}\le1\}.
+\end{equation}
+Here $0<T<\infty$ is arbitrary. A trajectory is a Lipschitz
+solution of \eqref{eq:model} almost everywhere. We call it a
+\emph{time minimizer} if no admissible trajectory joins its
+endpoints in less time.
+
+We use the time-extremals of
+\cite[Theorem~7 and Definition~8]{BCS}. A time-extremal
+trajectory, or simply an \emph{extremal}, admits a control $u$
+as in \eqref{eq:model} and an absolutely continuous lift
+$\lambda=(q,p)$ with $p(t)\in T^*_{q(t)}M\setminus\{0\}$ for
+every $t\in[0,T]$, such that almost everywhere
+\begin{equation}\label{eq:pmp}
+ \dot\lambda=\cX_u(\lambda),\qquad
+ \cX_v(q,p)=\big(F_v(q),-(\dd F_v(q))^\TT p\big),\qquad
+ p(F_u(q))=\max_{v\in\B^k}p(F_v(q)).
+\end{equation}
+We have written the cotangent lift in local coordinates with $v$
+held fixed. There is no restriction on the value of the maximized
+Hamiltonian. Every time minimizer has such a lift by the Pontryagin
+maximum principle. We call $(q,\lambda,u)$ an extremal triple.
+
+For a trajectory $q$, let $O_q$ be the largest relatively open
+subset of $[0,T]$ on which an associated control has a smooth
+representative. Following \cite[Definitions~2--3]{BCS}, put
+$\Sigma_q=[0,T]\setminus O_q$. For a closed set $D\subset[0,T]$,
+let $D^{(0)}=D$ and let $D^{(j+1)}$ be the set of nonisolated
+points of $D^{(j)}$. All neighborhoods are taken in $[0,T]$,
+including at $0$ and $T$. The Fuller times of order $j$ form the set
+\[
+             \Sigma_j=\Sigma_q^{(j)}\setminus\Sigma_q^{(j+1)} .
+\]
+Thus the bound $K$ on the Fuller order means
+$\Sigma_q^{(K+1)}=\varnothing$. In particular no points remain
+after removing all the finite layers. Each $\Sigma_j$ is discrete in its
+subspace topology and hence countable. Already for $K=1$ the
+definition allows infinitely many switches.
+The smoothness criterion also detects singularities of continuous
+controls. For example, in a different double-integrator problem
+with unbounded scalar control and a strictly convex control cost,
+Brunovsk\'y and Mallet-Paret \cite[\S\S2--4]{BMP} obtain continuous
+optimal controls whose points of nondifferentiability accumulate
+in finite time.
+
+\subsection{A uniform order bound for all extremals}
+
+Give $\mathrm{Vec}(M)$ the strong Whitney $C^\infty$ topology
+and $\mathrm{Vec}(M)^{k+1}$ the product topology. For
+$1\le k\le n-1$ we first work in the relative space
+\[
+ \cF_k(M)=\{f\in\mathrm{Vec}(M)^{k+1}:
+      f_0(q)\wedge\cdots\wedge f_k(q)\ne0\ \text{for every }q\in M\}.
+\]
+This is the frame space of \cite[Definition~5]{BCS}. Independence
+includes the drift. We do not assume compactness of $M$.
+If the frame space is empty the relative assertion is vacuous.
+In a frame the control of a given trajectory is unique
+almost everywhere, so its local smooth representatives agree on
+overlaps. We use $\Sigma$ for $\Sigma_q$.
+
+\begin{theorem}\label{thm:main}
+Let $1\le k\le n-1$. There exists a relatively open dense subset
+$\mathcal U\subset\cF_k(M)$ such that for every $f\in\mathcal U$,
+every $T>0$ and every time-extremal trajectory of \eqref{eq:model}
+on $[0,T]$,
+\begin{equation}\label{eq:main}
+ \Sigma^{(K+1)}=\varnothing,\qquad
+ \Sigma=\bigcup_{j=0}^K\Sigma_j,\qquad
+ K=
+ \begin{cases}
+ 2n-k-2 &\text{if $k$ is odd},\\
+ 2n-k-1 &\text{if $k$ is even}.
+ \end{cases}
+\end{equation}
+In particular the dimension-only bound $2n-3$ holds for every
+admissible number of controls.
+\end{theorem}
+
+For $k=2m$, $2m+1\le n$, the existence of an order bound depending
+only on $n$ is precisely \cite[Theorem~6]{BCS}.
+Our proof also answers the separate question in
+the first paragraph of \cite[\S1.3]{BCS} about dependence of the
+fields. In Theorem~\ref{thm:dependent} we obtain the bound
+$\max(0,2n-k-1-\mathbf 1_{\{k\ {\rm odd}\}})$ on an open dense
+subset of the full product for any $n,k\ge1$. It holds even for the
+singular times of each individual control in an extremal triple.
+The drift varies in this product. An assertion of genericity there
+does not imply one with a prescribed drift.
+
+For $k=1$, Boarotto and Sigalotti \cite[Theorem~3]{BS} obtained
+the generic bound $(n-1)^2$ on the full space of pairs of fields.
+On that space Theorem~\ref{thm:dependent} gives $2n-3$ for
+$n\ge2$. The bounds agree for $n=2$, and $2n-3$ is smaller
+for $n>2$. In dimension three our bound for
+all extremals is three. For time minimizers in that dimension,
+Boarotto and Sigalotti \cite[Theorem~30]{BS} give the sharper
+generic bound two.
+
+\subsection{Why one kernel direction matters}
+
+For an extremal lift write
+\[
+ h=(p(f_i))_{i=1}^k,\qquad
+ a=(p([f_0,f_i]))_{i=1}^k,\qquad H=(p([f_i,f_j]))_{i,j=1}^k.
+\]
+The switching vector $h$ satisfies $\dot h=a-Hu$, and $u=h/|h|$
+almost everywhere off $h=0$. Thus a nonsmooth time must be a
+zero of $h$. At an accumulation of such times the average control
+between two zeros gives, in the limit, a solution of $Hv=a$ in
+the closed ball. We call such a control $v$ \emph{compatible}.
+
+When $H$ is invertible, the compatible control must have norm one
+at an accumulation of nonsmooth times \cite[Proposition~20]{BCS}.
+For even $k$, \cite[Propositions~19 and 28]{BCS} give the skew
+block equations at deficient rank and, at nonisolated singular
+times, the range condition $a\in\im H$. For either parity and
+$d=\dim\ker H\ge2$, the skew Schur complement gives $d(d-1)/2$
+equations beyond the $d$ range equations (see \eqref{eq:block}). In odd size,
+maximal rank gives $d=1$. The skew complement then vanishes
+identically. Moreover $H S^{k-1}=H\B^k$ since one can complete
+a vector to unit length in the kernel. In particular the separation
+hypothesis of \cite[(3.2), Theorem~3.4]{AB} fails at every
+compatible point of this rank.
+
+Let $e$ be a local unit kernel vector. The equation $e\cdot a=0$
+holds at the accumulation time. On an interval where $h=0$ we
+could differentiate this equation to determine the free component
+of $v$ along $e$. This may use up the only equation. In addition,
+the extremal can leave the zero set between consecutive visits.
+We show that at the accumulation time the derivative of $e\cdot a$
+along the lifted dynamics vanishes for an \emph{endpoint} of the
+segment of compatible controls. The derivative includes the variation
+of $e$. The proof uses a supporting hyperplane of the ball to
+control the transverse rotation of $h/|h|$.
+
+We then work in spaces of jets of the vector fields with an
+additional covector. At each further accumulation, a lifted
+velocity must be a limit of secants of the preceding set of
+constraints. If this requirement cost no dimension, we could
+construct smooth constrained arcs through arbitrary higher
+extensions of the jets on an open patch. Differentiating along
+these auxiliary arcs would give more independent equations at
+each order than there are free control derivatives. The
+contradiction proves the required increase in codimension even
+when ranks change along the original extremal.
+
+\subsection{Time minimizers}
+
+For general extremals the set $D_h=h^{-1}(0)$ can contain a smooth
+arc, even on an open family of systems. Time minimizers with at
+least two controls satisfy a stronger result. Set
+\[
+ D_k=\binom{k+1}{2},\qquad B_k=D_k-k+2,\qquad
+ J=\max(0,2n-D_k-1).
+\]
+The following theorem includes both the original frame class and
+the full product. The generic sets may be chosen to satisfy the
+preceding conclusions as well. A jump means that the one-sided
+essential limits exist and are different. For a fixed tuple in
+the indicated open dense set and a fixed compact state region,
+the same constant $C$ in part~\textup{(b)} works for every
+duration, minimizer and maximizing lift.
+
+\begin{theorem}\label{thm:minimum}
+Suppose $k\ge2$. In $\cF_k(M)$ when $k<n$, and in
+$\mathrm{Vec}(M)^{k+1}$ for all $n,k$, there is an open dense
+subset in the respective topology with the following properties
+for every time minimizer of \eqref{eq:model}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The associated control is unique almost everywhere and has
+norm one almost everywhere. On every subarc of positive length the
+maximizing lift is unique up to multiplication of the covector by
+a positive constant. For every such lift,
+\[
+                 D_h^{(J+1)}=\varnothing .
+\]
+\item If $D_k+1\ge2n$, $D_h$ is finite. The points of $D_h\cap(0,T)$
+are precisely the jump times of the control, with smooth extensions from
+both sides. At either endpoint the control extends smoothly from
+the available side. On any compact state region there is a constant
+$C$ such that every minimizer staying there has a representative with
+\[
+                 \#D_h+\Var_{[0,T]}u\le C(1+T).
+\]
+\end{enumerate}
+\end{theorem}
+
+For example, with five controls in dimension eight,
+Theorem~\ref{thm:main} gives order at most nine for every extremal,
+while Theorem~\ref{thm:minimum} gives a uniform bound on the number
+of jumps of minimizers of bounded duration in a compact region.
+With three controls in dimension four the corresponding orders are
+three for $\Sigma_q$ and one for $D_h$ on minimizers.
+
+We first exclude smooth interior minimizing controls by a direct
+shortening argument. Next we identify the image of the first
+variation tangent to the control sphere. This justifies a
+second-variation test for the given lift on each subarc. At a
+compatible zero we obtain either $H=0$, $a=0$ or a rank-two matrix
+with a unique compatible unit control and $k-1$ further differential
+conditions. The second alternative requires examining the angular
+motion near a zero. Uniform estimates require comparing two
+different time scales, since the endpoints and the minimizing arc
+may vary together.
+
+\paragraph{Organization.}
+Sections~\ref{sec:return}--\ref{sec:inc} prove Theorem~\ref{thm:main}.
+Section~\ref{sec:dependent} treats loss of rank.
+Sections~\ref{sec:structure}--\ref{sec:cusp} prove the order bound
+in Theorem~\ref{thm:minimum} and describe individual contacts.
+Sections~\ref{sec:uniform} and~\ref{sec:variation} give the uniform
+count and variation bound. Sections~\ref{sec:sharpness}
+and~\ref{sec:examples} give sharpness results and examples
+delimiting the hypotheses. Section~\ref{sec:limits} discusses the
+remaining questions.
+Appendix~\ref{sec:geometry} locates points of high order in the
+bundle of covector rays. Appendices~\ref{sec:quantitative}
+and~\ref{sec:minquant} give power estimates for clustering and
+fractional regularity in all dimensions.
+
+\paragraph{Conventions and notation.}
+Manifolds are Hausdorff, second countable and without boundary.
+Smooth means $C^\infty$,
+with one-sided smoothness at endpoints. We use
+$[f,g]=\dd g\,f-\dd f\,g$. A dot denotes time differentiation,
+and $L_v$ denotes differentiation along $\cX_v$ with $v$ fixed.
+We use $|\cdot|$ for Euclidean length and for Lebesgue measure of
+time sets. A fixed smooth Riemannian metric gives the norm $|p|$.
+In uniform estimates, constants may depend on the fields, the
+metric and the compact state region.

@@ -1,0 +1,380 @@
+\section{Counting all switches uniformly}\label{sec:uniform}
+
+The absence of compatible zeros on a single minimizing trajectory
+does not give a uniform bound on the number of its zeros as the
+trajectory varies. In particular the lengths of the minimizing
+arcs under consideration may tend to zero. We first treat the
+case where even the limiting first jets in Lemma~\ref{lem:pairs}
+are excluded. We use the open dense sets constructed in the proof
+of Theorem~\ref{thm:sharpmin} throughout this section.
+
+\begin{theorem}\label{thm:spacing}
+Suppose $k\ge2$ and $B_k\ge2n$. For every compact $Q\subset M$
+there exist $\tau>0$ and $C<\infty$ with the following properties.
+On any time minimizer, distinct zeros of $h$ with states in $Q$
+are at least $\tau$ apart. If the entire minimizer stays in $Q$,
+then for every maximizing lift and $0<\epsilon\le1$,
+\begin{equation}\label{eq:linear}
+       \left|\{t:|h(t)|\le\epsilon |p(t)|\}\right|
+           \le C(1+T)\epsilon .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For this range of dimensions the lifted first jets avoid
+$\mathcal R$ of Section~\ref{sec:contactcount}. If there were
+distinct zeros arbitrarily close together with initial states
+in $Q$, we could extract a subsequence of the initial lifts
+converging after normalization. By the local speed bound the
+short arcs would stay in a common chart about the limiting state.
+By Lemma~\ref{lem:pairs} the limit would lie in $\mathcal R$.
+
+For the estimate on the measure assume the trajectory stays in
+$Q$. By compactness we work in finitely many charts and normalize
+the covector at the left end of each short interval. Its norm
+then stays between two positive constants independent of the
+interval. There exist $l_0,c>0$ such that on every interval
+of length $l\le l_0$, either $\min r\ge cl$ or there is a unit
+vector $z$ with $z\cdot(a-Hv)\ge c$ throughout for every
+$|v|\le1$. Otherwise we could take shrinking intervals with
+$\min r/l\to0$ on which no uniform positive separation is possible.
+Pass to a limiting initial lift. Incompatibility there would give
+uniform separation by continuity. In the compatible case, use
+a subinterval from a minimum of $r$ to the farther endpoint,
+of length at least $l/2$. The second hypothesis on small values
+in Lemma~\ref{lem:pairs} applies, so the limit belongs to
+$\mathcal R$, again a contradiction.
+
+In the first case a nonempty sublevel set requires $l\le C\epsilon$.
+In the second, $z\cdot h$ increases with speed at least $c$, so
+the sublevel set has measure at most $C\epsilon$. Partitioning
+into at most $1+T/l_0$ such intervals gives \eqref{eq:linear}.
+\end{proof}
+
+The range $B_k<2n\le D_k+1$ calls for a different argument.
+On a sequence of short minimizing arcs the distance between
+zeros might tend to zero. We bound the number of zeros
+on each arc. The following bound also holds in the preceding
+range.
+
+\begin{theorem}\label{thm:uniform}
+Let $k\ge2$, $D_k+1\ge2n$. For the open dense sets of
+Theorem~\ref{thm:sharpmin}, on each compact state region there
+is a constant $C$ such that all time minimizers staying there
+and all their maximizing lifts satisfy, for $0<\epsilon\le1$,
+\begin{equation}\label{eq:nzeros}
+ \#D_h\le C(1+T),\qquad
+ \left|\{t:|h(t)|\le\epsilon|p(t)|\}\right|
+       \le C(1+T)\epsilon^{2/3}.
+\end{equation}
+\end{theorem}
+
+We prove both estimates by comparing a short interval with a
+longer one that starts on it. The short interval gives sufficiently
+accurate control of the first jets at the initial point of the long one.
+The latter detects the second-jet equations of
+\eqref{eq:sharptest} in the limit. We give the sampling details
+because the small values are only of size $o(l^{3/2})$ on the
+short scale $l$, whereas the required transverse errors in $h$
+are $o(l^2)$.
+
+\subsection{A limit test using two small endpoint values}
+
+We isolate the argument on the longer interval. It requires
+a first-order approximation to compatibility at its initial time
+and small transverse components of $h$ at both ends. We use
+the splitting $(w,e,\{w,e\}^\perp)$ with component subscripts
+$x,y,z$ as in Section~\ref{sec:cusp}, writing $D=1-u_x$.
+The splitting is constant on each interval but may vary along
+the sequence.
+
+\begin{lemma}\label{lem:long}
+Let minimizing intervals $[0,L]$ shrink to length zero with
+$\lambda(0)\to\lambda_*$ in a compact chart, $p_*\ne0$.
+Suppose $w,e$ converge to $w_*,e_*$ and there is a skew
+matrix $H_0=H(0)+O(L)$ such that in these coordinates
+\[
+ H_0=\begin{pmatrix}0&-\sigma&0\\ \sigma&0&0\\0&0&S\end{pmatrix},
+ \qquad \sigma\to\sigma_*>0 .
+\]
+Assume
+\begin{equation}\label{eq:longdata}
+ \begin{gathered}
+ \|S\|=o(\sqrt L),\qquad |a(0)-H(0)w|=o(L),\\
+ r(0)=o(L^{3/2}),\qquad (r-h_x)(0)=o(L^{5/2}),\\
+ |h_y(L)|+|h_z(L)|=o\left(L^2+\int_0^L D\right).
+ \end{gathered}
+\end{equation}
+Then the limiting lifted second jet belongs to $\mathcal T_+$.
+\end{lemma}
+\begin{proof}
+The hypotheses imply \eqref{eq:cuspdata} at $\lambda_*$ with
+$w=w_*$ there. At the initial point
+$|h_y(0)|+|h_z(0)|=o(L^2)$ by $h_y^2+|h_z|^2\le2r(r-h_x)$.
+Since $H(t)=H_0+O(L)$ and $a(t)-H(t)w=O(L)$, we have
+$\dot h_y=\sigma D+O(L)$. Integrating and absorbing the small
+multiple of $\int_0^L D$ in \eqref{eq:longdata} gives
+\begin{equation}\label{eq:longcontrol}
+ \int_0^L |u-w|^2=2\int_0^L D=O(L^2),\qquad
+ |h_y(L)|+|h_z(L)|=o(L^2).
+\end{equation}
+Write $B$ for the vector in Section~\ref{sec:cusp} at the
+limiting point with the limiting direction $w_*$. We have
+\begin{equation}\label{eq:longexpand}
+ a(t)-H(t)w=t B+o(L),\qquad
+       \dot h=H_0(w-u)+t B+E(t),\qquad
+               \int_0^L |E(t)|\,\dd t=o(L^2).
+\end{equation}
+In fact the initial error is $o(L)$, the lift increment is
+$t\cX_{w_*}(\lambda_*)+o(L)$ uniformly by \eqref{eq:longcontrol},
+and $(H(t)-H_0)(w-u)$ has $L^1$ norm $O(L^{5/2})$.
+The small skew block also contributes only
+$o(\sqrt L)\,O(L^{3/2})=o(L^2)$ in $L^1$. Integrating the $y,z$
+equations, with components of $B$ taken at the limit, yields
+\[
+ 0=\sigma\int_0^L D+L^2 B_y/2+o(L^2),\qquad
+ 0=L^2 B_z/2+o(L^2).
+\]
+Thus $B_z=0$ and $B_y\le0$. Equality $B_y=0$ gives
+\eqref{eq:sharptest}.
+
+It remains to exclude $B_y<0$. In the moving leading plane
+choose $v_1$ with $H_0 v_1$ equal to the projection of $B$ on
+that plane. Then $w\cdot v_1\to-\beta$ for
+$\beta=-B_y/\sigma_*>0$. Set $v(t)=w+t v_1$.
+Since $B_z=0$ at the limit, \eqref{eq:longexpand} gives
+$a-Hv=o(L)$ uniformly. Consider the gap $P=r-v\cdot h$.
+We have $P(0)=o(L^{5/2})$ by \eqref{eq:longdata}. Also
+\[
+ \sup r=O(L^{3/2}),\qquad
+ r'=\sigma u_y+O(L)
+\]
+by integration and \eqref{eq:longcontrol}. Thus
+\[
+ \begin{aligned}
+ P(t)&\ge (\beta+o(1))t\,r(t),\\
+ P(t)&=P(0)+\int_0^t\big((u-v)\cdot(a-Hv)-v_1\cdot h\big)
+             =\beta\int_0^t r+o(L^{5/2})
+ \end{aligned}
+\]
+uniformly. In the second line use
+$\int|u-v|=O(L^{3/2})$ and
+$\int r|u-w|=O(L^3)$.
+
+The functions $R_L(s)=r(Ls)/L^{3/2}$ are uniformly bounded
+and equicontinuous since their derivatives are bounded in $L^2$
+by \eqref{eq:longcontrol}. Any uniform subsequential limit $R$
+has $R(0)=0$ and satisfies $sR(s)\le\int_0^s R$. The average
+$s^{-1}\int_0^s R$ is nonincreasing with limit zero at zero.
+Nonnegativity gives $R=0$. Hence
+\[
+      \sup r=o(L^{3/2}),\qquad
+      \sup P=o(L^{5/2}),\qquad
+      \sup |h_y|=o(L^2).
+\]
+For the last bound use $r-h_x=P+t v_1\cdot h$ and
+$h_y^2\le2r(r-h_x)$. By the integrated $y$ equation in
+\eqref{eq:longexpand}, the measures $D\,\dd s/L$ in rescaled time
+converge to $\beta s\,\dd s$. This contradicts Lemma~\ref{lem:angularscale} with $d=\sqrt L$.
+Indeed \eqref{eq:longdata} gives $\|S\|=o(d)$, and from
+$H(t)=H_0+O(L)$, $a(t)=\sigma e+O(L)$ we have
+$\dot h_x=\sigma u_y+O(L)$, $\dot h_y=\sigma D+O(L)$ and
+$\dot r=\sigma u_y+O(L)$.
+\end{proof}
+
+\subsection{Sampling at small values}
+
+The task is now to find intervals satisfying \eqref{eq:longdata}.
+We first show how to choose endpoints with small transverse
+components. In the proof of Theorem~\ref{thm:uniform} all limits
+are taken along sequences, passing to subsequences when needed.
+
+Fix a unit vector $w$ and write $D=1-u\cdot w$.
+For any anchor time $a$ define
+\[
+               J_a(t)=\mu^2+\left|\int_a^t D\right|
+\]
+with a parameter $\mu>0$. On either side of $a$,
+\begin{equation}\label{eq:sampling}
+           \int D(t)/J_a(t)^2\,\dd t\le1/\mu^2
+\end{equation}
+by differentiation. Hence in a sequence with $e_0=o(\mu^{3/2})$
+one can discard a time set of measure $o(\mu)$ so that
+\begin{equation}\label{eq:goodend}
+             e_0\sqrt{D(t)}=o(1) J_a(t)
+\end{equation}
+uniformly elsewhere. Indeed the measure for which the ratio
+exceeds $\delta>0$ is bounded by $2e_0^2/(\delta^2\mu^2)$, and
+$\delta$ may tend to zero sufficiently slowly. We may discard
+null sets to use $h=ru$ and $|u|=1$ as well. At a remaining
+time with $|h|\le e_0$, the orthogonal component of $h$ to $w$
+has length at most $e_0\sqrt{2D(t)}$.
+
+\subsection{Choosing the short interval}
+
+We argue by contradiction. Suppose either bound in \eqref{eq:nzeros} fails. Partitioning
+time into intervals of a fixed small length shows that we can
+find a sequence of closed intervals with lengths tending to zero
+on which, respectively,
+\begin{enumerate}[label=(\roman*)]
+\item the numbers of zeros tend to infinity, or
+\item the closed sets $A=\{t:|h|\le\epsilon |p|\}$ within the
+intervals have measure $m$ with $\epsilon=o(m^{3/2})$.
+\end{enumerate}
+Indeed a uniform bound on all intervals of any one sufficiently
+small length or shorter would suffice. In case (i), take a
+closest pair of zeros and a farther zero at a distance much
+larger than the pair's separation, for example the farther
+extreme zero from the first of the pair. This is possible since
+the minimum gap is at most the diameter divided by the number of
+gaps. Use the pair as the short interval, and call its first
+endpoint the anchor.
+
+In case (ii), take the interval between the first and third
+time quartiles of $A$ for its restricted Lebesgue measure, of
+length $L_0\ge m/2$. Divide it into $N$ equal closed cells where
+$N\to\infty$ slowly enough that $\epsilon=o((m/N)^{3/2})$.
+Some cell contains hits of measure $\mu\ge m/(2N)$. Use their
+time median as anchor. We can reserve a set of hits of measure
+$m/4$ in the outer quartile on the side farther from the
+midpoint of this cell. All of these reserved times are at
+distance at least $L_0/3$ from the cell for large $N$.
+
+Normalize the covector at the anchor. After extraction use a
+single compact chart about the limiting lifted point $\lambda_*$,
+with nonzero limiting covector. Throughout the shrinking
+intervals the data converge there. In (ii) we have $|h|\le
+e_0=C_0\epsilon$ at all hits, since the covectors are uniformly
+bounded. Apply Lemma~\ref{lem:pairs} to the short pair in (i)
+or to the first and last hits of the selected cell in (ii), whose gap
+is at least $\mu$. As the tuple avoids $\mathcal T_+$, the
+zero-form case is excluded. Thus the limit satisfies
+\eqref{eq:cuspdata}.
+
+For each member of the sequence use the leading invariant
+two-plane of $H$ at the anchor. It is well defined for large
+indices by the spectral gap and converges to $\im H_*$.
+Choose the unit vector $e$ in the direction of the projection
+of $a$ there, and $w$ in the plane with $H w=\sigma e$ for
+$\sigma=\|H\|_{\rm op}$ at the anchor. Use the subscripts
+$x,y,z$ of Section~\ref{sec:cusp} for this fixed splitting on
+the interval. At the anchor we have
+\begin{equation}\label{eq:anchor}
+ H_0=\begin{pmatrix}0&-\sigma&0\\ \sigma&0&0\\0&0&S\end{pmatrix},
+ \qquad a_0=(0,\sigma\tau,a_{0,z}),\qquad
+ \sigma\to\sigma_*>0,\quad\tau\to1,\quad S\to0 .
+\end{equation}
+The frames $w,e$ tend to the directions of \eqref{eq:cuspdata}.
+All quantities on the kernel side may be read as projections
+in the ambient Euclidean space.
+
+In (ii) apply \eqref{eq:goodend} with this $w$, this anchor and
+the mass $\mu$ of the selected cell. Choose a remaining hit in
+each of the first and last quartiles of its hits. Take these as
+ends of the short interval. The interval contains the anchor and
+hits of measure at least $\mu/2$, and has length $l\ge\mu/2$.
+In (i) write $l$ for the pair gap. For both cases put
+\[
+             d^2=\frac1l\int_{\rm short} D,\qquad D=1-u_x .
+\]
+By the sampling estimate the transverse endpoint errors satisfy
+\begin{equation}\label{eq:shortend}
+               |h_y|+|h_z|=o\big(l^2+l d^2\big)
+\end{equation}
+at both ends. In (i) they are zero. Applying
+Lemma~\ref{lem:pairs} on this interval gives $d\to0$.
+We have
+\begin{equation}\label{eq:smallS}
+                    \|S\|=O(\sqrt l).
+\end{equation}
+In (i) use \eqref{eq:shortstats}. In (ii) use
+\eqref{eq:smallblock} since $l+e_0/\mu=O(\sqrt l)$.
+
+\subsection{Mean-square deviation on the short interval}
+
+Averaging $\dot h=a-Hu$ at the short scale and using
+\eqref{eq:shortend}, we have
+\begin{equation}\label{eq:avgshort}
+ \tau=1-d^2+O(l)+o(d^2),\qquad
+ |a_{0,z}|\le C\|S\|d+O(l)+o(d^2).
+\end{equation}
+Indeed the coefficients vary by $O(l)$ and
+$\int_{\rm short}|u-w|^2=2ld^2$. We claim
+\begin{equation}\label{eq:defsmall}
+                     d=O(\sqrt l).
+\end{equation}
+Suppose along a subsequence $d/\sqrt l\to\infty$.
+Then $\|S\|=o(d)$, $1-\tau\sim d^2$ and $a_{0,z}=o(d^2)$.
+Put $v=\tau w$, $P=r-v\cdot h$. On the short interval
+\[
+ |a-Hv|=o(d^2),\qquad
+ \int |P'|\le\int |u-v|\,|a-Hv|=o(ld^3).
+\]
+At some point $P=o(ld^3)$. This is immediate in (i). In (ii)
+some hit within the interval has $D\le Cld^2/\mu$ by its hit
+measure, so there
+\[
+ P=r(1-\tau+\tau D)\le C e_0 ld^2/\mu=o(ld^3)
+\]
+since $e_0/\mu=o(\sqrt\mu)=o(d)$. Thus $P=o(ld^3)$ throughout.
+It follows that $r=o(ld)$ and $|h_y|=o(ld^2)$, the latter from
+$h_y^2\le2r(r-h_x)$ with $r-h_x\le P/\tau$.
+
+We can now apply Lemma~\ref{lem:angularscale} at length $l$
+and parameter $d$. The component equations give
+$\dot h_x=\sigma u_y+O(l)$,
+$\dot h_y=\sigma D-\sigma d^2+o(d^2)$ and
+$\dot r=\sigma u_y+O(d^2)$ by \eqref{eq:anchor}--\eqref{eq:avgshort}.
+The estimate on $h_y$ therefore gives convergence of the measures
+$D\,\dd s/d^2$ to $\dd s$ on rescaling the interval to $[0,1]$,
+by integration from the left endpoint to any time. This
+contradicts the lemma and proves \eqref{eq:defsmall}.
+In particular
+\begin{equation}\label{eq:anchoraccuracy}
+                      |a_0-H_0 w|=O(l).
+\end{equation}
+
+
+\subsection{Application to the longer interval}
+
+We choose the ends of a longer interval so that
+Lemma~\ref{lem:long} applies. Figure~\ref{fig:scales} shows
+the choices in case~(ii).
+
+In (i) take the anchor as initial point of the long interval,
+and the farther zero as the other endpoint. In (ii) choose as
+initial point a hit on the short interval with $D\le C l^2/\mu$,
+available by \eqref{eq:defsmall}. Its data satisfy
+\begin{equation}\label{eq:longstart}
+ r=o(l^{3/2}),\qquad r-h_x=o(l^{5/2}),\qquad
+                  |h_y|+|h_z|=o(l^2).
+\end{equation}
+Indeed $rD\le C e_0 l^2/\mu=o(l^{5/2})$. These bounds are
+automatic in (i). Translate this initial point to zero.
+Take the time direction toward the farther zero or reserved hits,
+reversing if necessary after taking a fixed side on a subsequence.
+The reversal changes $e$ to $-e$ and keeps $w,D$ and all
+the estimates just obtained. All limiting data below are in this
+orientation.
+
+In (ii), apply \eqref{eq:goodend} again with anchor now zero
+and mass parameter $m/4$ to choose a reserved hit as the far end.
+Denote the resulting long interval by $[0,L]$ in both cases. Then
+$l=o(L)$, $L\to0$, and
+\[
+          |h_y(L)|+|h_z(L)|=o(1)\left(L^2+\int_0^L D\right).
+\]
+In (ii) this uses $L\ge L_0/3\ge m/6$. In (i) it follows from
+the endpoint zero.
+
+\input{scales}
+
+The initial time differs from the first anchor by at most $l$.
+Hence $H_0=H(0)+O(l)$ and $|a(0)-H(0)w|=O(l)$ by
+\eqref{eq:anchoraccuracy}. Also $\|S\|=O(\sqrt l)$ by
+\eqref{eq:smallS}. In view of $l=o(L)$, \eqref{eq:longstart}
+and the far endpoint estimate give all of \eqref{eq:longdata}.
+Lemma~\ref{lem:long} contradicts avoidance of $\mathcal T_+$.
+This excludes both sequences. Partitioning as at the start of
+the contradiction argument proves Theorem~\ref{thm:uniform}.
+\hfill$\square$
