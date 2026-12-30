@@ -3,7 +3,9 @@
 **Haibo Lu · Shanghai Institute of Technology**
 
 [Read the paper (PDF, 60 pages)](manuscript/Fuller.pdf) · [LaTeX source](manuscript/Fuller.tex) · [Source and reproducibility archive](artifacts/Fuller-source.zip) · [Release checksums](SHA256SUMS)
-**Public archives:** [Hexagon 2612.11747v1](https://hexagonmath.org/2612.11747v1) · [Zenodo](https://doi.org/10.5281/zenodo.25772937)
+**Public archives (original version):** [Hexagon 2612.11747v1](https://hexagonmath.org/2612.11747v1) · [Zenodo](https://doi.org/10.5281/zenodo.25772937)
+
+The GitHub manuscript includes a December 30, 2026 editorial update unifying the odd- and even-input bounds. The mathematical statements, proof arguments, and numbering are unchanged.
 
 
 ## Research problem and context
@@ -21,10 +23,10 @@ let $\Sigma$ be the closed set of times at which the associated control has no s
 
 1. **Arbitrary input dimension (Theorem 1.1).** On a relatively open dense subset of independent drift/control frames, with $1\le k<n$, every time-extremal trajectory on every compact time interval satisfies $\Sigma^{(K+1)}=\varnothing$, where
    $$
-   K=\begin{cases}2n-k-2&\text{if }k\text{ is odd},\\2n-k-1&\text{if }k\text{ is even}.\end{cases}
+   K=2n-2\lceil k/2\rceil-1.
    $$
    The dimension-only bound is $2n-3$. This resolves the odd-input extension and supplies an explicit bound in the even case.
-2. **Dependent vector fields.** In the full product space, with the drift free to vary, the corresponding bound is $\max(0,2n-k-1-\mathbf{1}_{\{k\text{ odd}\}})$, applying even to the singular times of each individual control in an extremal triple.
+2. **Dependent vector fields.** In the full product space, with the drift free to vary, the corresponding bound is $\max\{0,2n-2\lceil k/2\rceil-1\}$, applying even to the singular times of each individual control in an extremal triple.
 3. **Time minimizers (Theorem 1.2).** For $k\ge2$, generically the control is unique almost everywhere and the maximizing covector ray is unique. The switching zero-set has bounded order. When $k(k+1)/2+1\ge2n$, the jump count and total variation are uniformly bounded for a fixed generic tuple, compact state region and bounded time horizon.
 4. **Quantitative and sharpness results.** The manuscript develops short-interval estimates, sublevel-set bounds, and examples of strict minimizers. The exponent sharpness results concern the measure of small switching values, not the optimal Fuller order.
 

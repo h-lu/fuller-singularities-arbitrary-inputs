@@ -77,8 +77,10 @@ The set $\cB$ satisfies the hypotheses of
 Proposition~\ref{prop:drop} and
 \begin{equation}\label{eq:codim1}
  \codim_{\cA_2}\cB\ \ge\ k+\delta_k,\qquad
- \delta_k=\begin{cases}2& k\ \text{odd},\\1& k\ \text{even}.\end{cases}
+ \delta_k=2\lceil k/2\rceil+1-k.
 \end{equation}
+Thus $2n-k-\delta_k=2n-2\lceil k/2\rceil-1$, with $\delta_k=1$ for
+even $k$ and $\delta_k=2$ for odd $k$.
 \end{lemma}
 \begin{proof}
 On every auxiliary smooth arc in $\cB$, differentiating $h=0$
@@ -229,5 +231,5 @@ limit.
 For every tuple in this open dense set we have
 $j^R_q f\notin Z$ for all $q\in M$. By \eqref{eq:induct},
 $\Sigma^{(J_*)}=\varnothing$ for every extremal at once. As
-$J_*-1=2n-k-\delta_k$, this proves
+$J_*-1=2n-2\lceil k/2\rceil-1$, this proves
 Theorem~\ref{thm:main}.\hfill$\square$

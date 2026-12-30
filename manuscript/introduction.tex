@@ -92,11 +92,7 @@ on $[0,T]$,
 \begin{equation}\label{eq:main}
  \Sigma^{(K+1)}=\varnothing,\qquad
  \Sigma=\bigcup_{j=0}^K\Sigma_j,\qquad
- K=
- \begin{cases}
- 2n-k-2 &\text{if $k$ is odd},\\
- 2n-k-1 &\text{if $k$ is even}.
- \end{cases}
+ K=2n-2\lceil k/2\rceil-1.
 \end{equation}
 In particular the dimension-only bound $2n-3$ holds for every
 admissible number of controls.
@@ -107,7 +103,7 @@ only on $n$ is precisely \cite[Theorem~6]{BCS}.
 Our proof also answers the separate question in
 the first paragraph of \cite[\S1.3]{BCS} about dependence of the
 fields. In Theorem~\ref{thm:dependent} we obtain the bound
-$\max(0,2n-k-1-\mathbf 1_{\{k\ {\rm odd}\}})$ on an open dense
+$\max\{0,2n-2\lceil k/2\rceil-1\}$ on an open dense
 subset of the full product for any $n,k\ge1$. It holds even for the
 singular times of each individual control in an extremal triple.
 The drift varies in this product. An assertion of genericity there
