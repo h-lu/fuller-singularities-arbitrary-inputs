@@ -25,7 +25,7 @@ namespace Fuller
 set_option autoImplicit false
 
 /-- Theorem 5.1, including the high-input assertion for the entire interval. -/
-theorem theorem_5_1 (n k : ℕ) (M : Type*) [TopologicalSpace M] [T2Space M]
+theorem theorem_5_1.{u_2} (n k : ℕ) (M : Type u_2) [TopologicalSpace M] [T2Space M]
     [SecondCountableTopology M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
     (hn : 1 ≤ n) (hk : 1 ≤ k) :
     letI : TopologicalSpace (Vec n M) := whitney n M
@@ -51,7 +51,7 @@ theorem theorem_5_1 (n k : ℕ) (M : Type*) [TopologicalSpace M] [T2Space M]
   exact ⟨hu,derived_empty_of_subset he.1.sigmaQ_subset hu,fun h => (hhigh (by omega)).elim⟩
 
 /-- Theorem 1.1, including the exact layers and the dimension-only consequence. -/
-theorem theorem_1_1 (n k : ℕ) (M : Type*) [TopologicalSpace M] [T2Space M]
+theorem theorem_1_1.{u_2} (n k : ℕ) (M : Type u_2) [TopologicalSpace M] [T2Space M]
     [SecondCountableTopology M] [ConnectedSpace M] [ChartedSpace (E n) M]
     [IsManifold 𝓘(ℝ, E n) ∞ M] (hn : 1 ≤ n) (hk : 1 ≤ k) (hkn : k < n) :
     letI : TopologicalSpace (Vec n M) := whitney n M
