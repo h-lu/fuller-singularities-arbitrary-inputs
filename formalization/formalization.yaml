@@ -1,0 +1,50 @@
+version: v0.4
+project:
+  name: Finite Fuller order for generic control-affine systems with a control ball of arbitrary dimension
+  description: Exact Lean formalization of Theorems 1.1 and 5.1, covering generic independent frames and arbitrary-rank tuples of smooth vector fields, with the drift allowed to vary. The full-product result includes the high-input exclusion of switching zeros.
+  authors: [Haibo Lu]
+  responsible_maintainers: [Haibo Lu]
+  license: Apache-2.0
+classification:
+  arxiv: [math.OC, math.DS]
+sources:
+  - title: Finite Fuller order for generic control-affine systems with a control ball of arbitrary dimension
+    type: paper
+    relationship: formalizes
+    authors: [Haibo Lu]
+    id: https://doi.org/10.5281/zenodo.25772937
+    location: https://github.com/h-lu/fuller-singularities-arbitrary-inputs/blob/9dd25c356ecfe6d671fccca87e07a97bbca9f001/manuscript/Fuller.pdf
+    license: CC-BY-4.0
+    note: >-
+      Theorems 1.1 (p. 2) and 5.1 (p. 15). The independently reviewed original
+      statement is frozen against revision ea66299565692718273ae1afa0a9f27fc0b01e7d;
+      the later editorial rewrite of the bound was separately checked to be equivalent.
+status:
+  scope: >-
+    Two exact principal results. The Challenge comparison-side placeholders
+    are intentional and not imported by Solution. All proof-side dependencies
+    are closed in the verified local proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - {declaration: Fuller.theorem_1_1, file: Solution.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: Fuller.theorem_5_1, file: Solution.lean, sorry_count: 0, comparator_config: comparator.json}
+alignment:
+  namespace: Fuller
+  statements:
+    - {source: Theorem 1.1, lean: Fuller.theorem_1_1, module: Solution, status: proved}
+    - {source: Theorem 5.1, lean: Fuller.theorem_5_1, module: Solution, status: proved}
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted statement transcription, mathematical formalization, and verification.
+review:
+  status: Independent semantic audit and local proof verification completed
+  notes: >-
+    Both precise source statements were independently audited. All 129 proof-side
+    modules passed Lean checking and native replay. Lean4Lean independently replayed
+    local logical declarations against pinned external dependencies. The official
+    workflow supplies separately tracked mechanical verification; registry status is separate.

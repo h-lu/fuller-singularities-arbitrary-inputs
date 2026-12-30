@@ -2,6 +2,8 @@
 
 **Haibo Lu · Shanghai Institute of Technology**
 
+[![Lean formal verification](https://github.com/h-lu/fuller-singularities-arbitrary-inputs/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/fuller-singularities-arbitrary-inputs/actions/workflows/lean.yml)
+
 [Read the paper (PDF, 60 pages)](manuscript/Fuller.pdf) · [LaTeX source](manuscript/Fuller.tex) · [Source and reproducibility archive](artifacts/Fuller-source.zip) · [Release checksums](SHA256SUMS)
 **Public archives (original version):** [Hexagon 2612.11747v1](https://hexagonmath.org/2612.11747v1) · [Zenodo](https://doi.org/10.5281/zenodo.25772937)
 
@@ -16,19 +18,44 @@ An optimal control can switch infinitely often in finite time. Fuller order meas
 
 For the smooth control-affine minimum-time problem with a unit Euclidean control ball,
 $$
-\dot q=f_0(q)+\sum_{i=1}^k u_i f_i(q),\qquad |u|\le1,
+\dot q=f_0(q)+\sum_{i=1}^k u_i f_i(q),\qquad \lVert u\rVert\le1,
 $$
 
-let $\Sigma$ be the closed set of times at which the associated control has no smooth local representative. The derived-set notation $\Sigma^{(j)}$ denotes repeated removal of isolated points.
+let $\Sigma_q$ be the closed set of times at which no associated control for the same trajectory has a smooth local representative, and let $\Sigma_u$ be the singular set for the selected control. The derived-set notation $D^{(j)}$ denotes repeated relative removal of isolated points from $D$ on the compact time interval.
 
-1. **Arbitrary input dimension (Theorem 1.1).** On a relatively open dense subset of independent drift/control frames, with $1\le k<n$, every time-extremal trajectory on every compact time interval satisfies $\Sigma^{(K+1)}=\varnothing$, where
-   $$
-   K=2n-2\lceil k/2\rceil-1.
-   $$
-   The dimension-only bound is $2n-3$. This resolves the odd-input extension and supplies an explicit bound in the even case.
-2. **Dependent vector fields.** In the full product space, with the drift free to vary, the corresponding bound is $\max\{0,2n-2\lceil k/2\rceil-1\}$, applying even to the singular times of each individual control in an extremal triple.
-3. **Time minimizers (Theorem 1.2).** For $k\ge2$, generically the control is unique almost everywhere and the maximizing covector ray is unique. The switching zero-set has bounded order. When $k(k+1)/2+1\ge2n$, the jump count and total variation are uniformly bounded for a fixed generic tuple, compact state region and bounded time horizon.
-4. **Quantitative and sharpness results.** The manuscript develops short-interval estimates, sublevel-set bounds, and examples of strict minimizers. The exponent sharpness results concern the measure of small switching values, not the optimal Fuller order.
+### Arbitrary input dimension (Theorem 1.1)
+
+On a relatively open dense subset of independent drift/control frames, with $1\le k<n$, every time-extremal trajectory on every compact time interval satisfies $\Sigma_q^{(K+1)}=\varnothing$, where
+
+$$
+K=2n-2\lceil k/2\rceil-1.
+$$
+
+The exact layers and dimension-only bound are
+
+$$
+\Sigma_q=\bigcup_{j=0}^{K}(\Sigma_q^{(j)}\setminus\Sigma_q^{(j+1)}),\qquad \Sigma_q^{(2n-2)}=\varnothing.
+$$
+
+This resolves the odd-input extension and supplies an explicit bound in the even case.
+
+### Dependent vector fields (Theorem 5.1)
+
+In the full product space of smooth vector fields, with the drift free to vary and no independence or constant-rank assumption, put
+
+$$
+K=\max\{0,2n-2\lceil k/2\rceil-1\}.
+$$
+
+One open dense set works for every positive time horizon and every extremal triple. The $(K+1)$-st derived sets of the singular times of the selected control and of the associated trajectory are both empty. If $k\ge 2n$, the entire switching zero set and both singular-time sets are empty.
+
+### Time minimizers (Theorem 1.2)
+
+For $k\ge2$, generically the control is unique almost everywhere and the maximizing covector ray is unique. The switching zero-set has bounded order. When $k(k+1)/2+1\ge2n$, the jump count and total variation are uniformly bounded for a fixed generic tuple, compact state region and bounded time horizon.
+
+### Quantitative and sharpness results
+
+The manuscript develops short-interval estimates, sublevel-set bounds, and examples of strict minimizers. The exponent sharpness results concern the measure of small switching values, not the optimal Fuller order.
 
 The central mechanism is an endpoint condition for the segment of controls compatible with the singular switching equations, combined with a jet-space codimension argument that accounts for repeated returns and possible rank changes. [A supplementary guide](SHORT-INTERVAL-TESTS.md) summarizes three short-interval tests used in the proof.
 
@@ -38,6 +65,10 @@ The genericity is relative to the strong Whitney smooth topology; it is not a fi
 
 ## Reproduction
 
-The manuscript is self-contained LaTeX. Run `bash scripts/reproduce.sh` using pdfLaTeX, latexmk, Ghostscript, Python 3 and SymPy. The finite checks reproduce selected dimension/rank, exact symbolic and rational identities, tangent variation, and local persistence examples. They are not a formal proof certificate. The paper has undergone three stages of AI-assisted internal independent review and a final editorial declaration-only check. No Lean or independent kernel certification is claimed.
+The manuscript is self-contained LaTeX. Run `bash scripts/reproduce.sh` using pdfLaTeX, latexmk, Ghostscript, Python 3 and SymPy. The finite checks reproduce selected dimension/rank, exact symbolic and rational identities, tangent variation, and local persistence examples. They are not a formal proof certificate. The paper has undergone three stages of AI-assisted internal independent review and a final editorial declaration-only check.
 
-The manuscript and original LaTeX are CC BY 4.0; see [LICENSE.md](LICENSE.md). External literature is cited rather than redistributed. Existing third-party tools retain their licenses.
+## Lean formalization
+
+The exact principal statements of **Theorems 1.1 and 5.1** are formalized in Lean. Their [formalization guide](formalization/README.md) provides the model, build instructions, [comparison statements](formalization/Challenge.lean), [closed proof declarations](formalization/Solution.lean), and theorem correspondence. The two theorem statements were independently audited before formal proof development; the original and unified-bound editorial statements are equivalent. Local checking and native replay passed for all 129 proof-side modules, with a separate Lean4Lean replay of the local logical declarations. The dynamic badge above reflects the separately tracked official CI; no Palomar registration is asserted. The separate time-minimizer theorem and quantitative extensions are outside this formalization scope.
+
+The manuscript and original LaTeX remain CC BY 4.0; see [PAPER-LICENSE.md](PAPER-LICENSE.md), the unchanged paper license. The original Lean formalization code is Apache-2.0; see [LICENSE](LICENSE) and [license scope](LICENSE-SCOPE.md). External literature is cited rather than redistributed. Existing third-party tools retain their licenses.

@@ -1,0 +1,58 @@
+id	plan	role	lean_name	file	line	from_5_1	from_1_1	coverage
+T11	P9	target	Fuller.theorem_1_1	Solution.lean	54	false	true	Connected base, 1 ≤ k < n, open dense in the frame subtype. Restriction of 5.1 and exact layers.
+T51	P9	target	Fuller.theorem_5_1	Solution.lean	28	true	true	All positive n,k and all ranks. One open dense product set for every positive horizon and every triple.
+M1	P1	scope	Fuller.theorem_1_1	Solution.lean	54	false	true	Arbitrary universe, smooth Hausdorff second countable connected manifold.
+M2	P9	step	Fuller.bound_le_dimension	Fuller/Layers.lean	57	false	true	Uses both input bounds to recover the signed parity value without clipping.
+M3	P1	scope	Fuller.theorem_5_1	Solution.lean	28	true	true	No connectedness or rank restriction and no upper bound on k.
+M4	P1	model	Fuller.Vec	Fuller/Model.lean	30	true	true	Smooth tangent sections over the Euclidean manifold model. Both root headers include the topological assumptions.
+F1	P1	model	Fuller.Fields	Fuller/Model.lean	33	true	true	All k+1 sections vary, including drift at zero.
+F2	P9	step	Fuller.Whitney.frame_open	Fuller/Frame.lean	45	false	true	Global independence of all slots is open. No assumption that the subtype is inhabited.
+W1	P9	step	Fuller.Whitney.open_section	Fuller/WhitneyTube.lean	54	true	true	The strong Whitney tests control compact cores with one finite order over a locally finite family.
+W2	P9	step	Fuller.Whitney.frame_restriction	Fuller/Frame.lean	62	false	true	Density is preserved by the open inclusion of the frame subtype.
+W3	P9	step	Fuller.Whitney.open_dense_all_cores	Fuller/LocalToGlobal.lean	81	true	true	Simultaneous avoidance by local stabilization in an arbitrary product neighborhood.
+D1	P1	model	Fuller.Admissible	Fuller/Model.lean	68	true	true	Restricted volume on [0,T], a.e. strongly measurable, a.e. norm at most one.
+D2	P1	model	Fuller.localVelocity	Fuller/Model.lean	77	true	true	Affine velocity in a chart, with the input frozen under spatial differentiation.
+D3	P1	model	Fuller.Associated	Fuller/Model.lean	86	true	true	Relative continuity, chartwise Lipschitz paths and a.e. state equation.
+D4	P1	model	Fuller.localCostate	Fuller/Model.lean	100	true	true	Dual coordinate change uses the inverse tangent trivialization.
+D5	P1	step	Fuller.Extremal.arc	Fuller/ChartSystem.lean	81	true	true	The actual cotangent system and ball maximum give the local switching system.
+D6	P1	scope	Fuller.theorem_1_1	Solution.lean	54	false	true	Every lift and input of every extremal path. The conclusion uses the path alone.
+S1	P1	model	Fuller.SmoothNear	Fuller/Model.lean	124	true	true	Local a.e. agreement with a smooth ball-valued representative, including at the ends.
+S2	P2	step	Fuller.Extremal.sigmaU_subset_switchingZeros	Fuller/OffZero.lean	90	true	true	Smooth maximizing feedback off the switching zeros.
+S3	P1	model	Fuller.sigmaQ	Fuller/Model.lean	134	true	true	Smoothness tests all associated controls of this same path.
+S4	P1	variant	Fuller.Associated.sigmaQ_subset	Fuller/Layers.lean	18	true	true	The given control supplies a local witness. Global gluing and frame uniqueness are unnecessary for the two conclusions.
+S5	P9	step	Fuller.eq_iUnion_layers	Fuller/Layers.lean	42	false	true	Iterated relative derivatives telescope over all layers through K.
+B1	P9	step	Fuller.frame_layers	Fuller/Layers.lean	63	false	true	All three conjuncts with K ≤ 2n−3 on the frame range.
+B2	P9	step	Fuller.Algebraic.final_count	Fuller/CountIncidence.lean	98	true	true	For k+2 ≤ 2n the exact K reaches deficit 2n. Larger k uses zero_bound_cases.
+B3	P2	step	Fuller.Geometry.switching_actual	Fuller/JetVelocity.lean	93	true	true	The switching zeros are computed using only controlled fields and the actual costate.
+B4	P9	step	Fuller.high_inputs	Fuller/HighInputs.lean	95	true	true	For k ≥ 2n all three sets are empty on the entire interval.
+J1	P3	model	Fuller.Geometry.Arrays	Fuller/Geometry.lean	21	true	true	Controlled and drift columns, symmetric multiset indices and mixed derivatives through order r.
+J2	P3	step	Fuller.Geometry.total_eq	Fuller/JetVelocity.lean	79	true	true	The actual higher jet gives the differential of the lower lifted jet in any valid chart.
+R1	P2	step	Fuller.chartSystem_rate	Fuller/ChartSystem.lean	46	true	true	Switching rate a−Hu with the frozen bracket convention.
+R2	P2	step	Fuller.Extremal.compatible	Fuller/PhaseReturns.lean	93	true	true	Return averages yield a ball solution. Extremal.return_center selects the orthogonal center.
+R2	P2	step	Fuller.Extremal.return_unit	Fuller/Returns.lean	85	true	true	The center has unit norm at an accumulation when H is invertible.
+R3	P2	step	Fuller.chart_alphaRate	Fuller/ChartEndpoint.lean	25	true	true	The derivative includes the variation of the kernel line via SwitchSystem.alpha_residual.
+R4	P2	step	Fuller.Extremal.return_endpoint	Fuller/InitialVisit.lean	64	true	true	The full corank-one endpoint product, including the singleton case, for each actual triple.
+R5	P2	step	Fuller.SwitchSystem.Arc.return_rates	Fuller/InitialVisit.lean	35	true	true	Both strict inequalities are excluded by return estimates in both time directions.
+J3	P3	step	Fuller.Geometry.secants.kill	Fuller/Secants.lean	64	true	true	Two moving endpoints kill the strict differential of any local vanishing equation.
+J4	P3	step	Fuller.Geometry.visit	Fuller/Visit.lean	55	true	true	A signed return limit provides prolongation with a control in the ball.
+J5	P5	variant	Fuller.Algebraic.DataK.Motion.shortage	Fuller/JetDirections.lean	85	true	true	Commutators and symmetric contraction bound missing orders by free input variation in moving states. No auxiliary smooth-arc count.
+J6	P5	variant	Fuller.Algebraic.AtMost.lift	Fuller/Frontier.lean	98	true	true	Local polynomial relations at maximal rank lift secants to derivations without a smooth pivot patch.
+J6	P5	variant	Fuller.Algebraic.DataK.Start.drop	Fuller/AlgebraicDrop.lean	103	true	true	A moving or stationary total direction costs a new slot below deficit 2n.
+J7	P4	variant	Fuller.Algebraic.AtMost.dimH_le	Fuller/Size.lean	98	true	true	Polynomial rank and the real implicit function theorem bound Hausdorff dimension without a finite stratification theorem.
+I1	P2	step	Fuller.Extremal.first_visit	Fuller/InitialVisit.lean	86	true	true	The order-two initial locus is reached on the first relative derivative, including rank loss.
+I2	P6	variant	Fuller.Algebraic.DataK.Start.initial	Fuller/AlgebraicDrop.lean	20	true	true	For k+2 ≤ 2n the initial rank deficit is at least k+1+(k mod 2) already in the full product.
+I3	P3	step	Fuller.Extremal.incidence_visit	Fuller/InitialVisit.lean	96	true	true	Each (m+1)-st derived time reaches order 2+m in every valid chart.
+I3	P5	variant	Fuller.Algebraic.incidence_count	Fuller/CountIncidence.lean	83	true	true	Induction increases deficit to min(2n,k+1+(k mod 2)+m) for k+2 ≤ 2n.
+I4	P9	step	Fuller.Geometry.projected_incidence_closed	Fuller/InitialClosed.lean	74	true	true	Closedness after positive radial normalization and compact unit covector projection.
+I4	P9	variant	Fuller.Algebraic.incidence_dimension	Fuller/ProjectCount.lean	92	true	true	The radial direction gives projected Hausdorff dimension below the array dimension.
+I5	P9	strata	Fuller.Geometry.evaluation_transverse	Fuller/GenericJet.lean	42	false	false	The joint evaluation is submersive and transverse to every regular patch. A separately checked property.
+I5	P9	variant	Fuller.Geometry.dense_avoid_shifts	Fuller/GenericJet.lean	60	true	true	The parameter inverse handles the entire projected locus, including singular points.
+I6	P9	variant	Fuller.Whitney.frame_restriction	Fuller/Frame.lean	62	false	true	Restrict the full product witness to frames, without requiring the proposed all-chart frameSet.
+A1	P9	variant	Fuller.Spanning.codimension	Fuller/Spanning.lean	64	true	true	For high input, normalize a nonzero row on a basis vector and count the controlled value equations directly.
+A2	P7	variant	Fuller.Algebraic.DataK.Start.moving	Fuller/AlgebraicDrop.lean	44	true	true	Moving states with arbitrary dependent columns. Normalized value variations and the two endpoint alternatives exclude a free next block.
+A3	P8	variant	Fuller.Algebraic.DataK.Start.static	Fuller/AlgebraicDrop.lean	77	true	true	Zero state velocity forces deficit at least 2n through order two, using the covector orbit when the input is unique.
+A4	P9	variant	Fuller.Geometry.generic_avoidance	Fuller/GenericJet.lean	77	true	true	One avoiding chart at each point suffices for the iterated range because projected visits hold in every valid chart.
+A4	P9	variant	Fuller.generic_isolated_zeros	Fuller/FirstExclusion.lean	18	true	true	Use first-order compatibility directly at k = 2n−1, including n = k = 1.
+A4	P9	step	Fuller.zero_bound_cases	Fuller/FirstExclusion.lean	37	true	true	Use isolated switching zeros at the threshold and order-zero avoidance above it.
+A5	P9	step	Fuller.Extremal.projected_visit	Fuller/InitialVisit.lean	103	true	true	A forbidden derived time contradicts compact-core avoidance at its own state point.
+A5	P9	step	Fuller.Whitney.open_dense_all_cores	Fuller/LocalToGlobal.lean	81	true	true	Local cutoff perturbations stabilize and preserve all earlier core constraints.
