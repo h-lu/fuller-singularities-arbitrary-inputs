@@ -17,6 +17,7 @@ An optimal control can switch infinitely often in finite time. Fuller order meas
 ## Main results
 
 For the smooth control-affine minimum-time problem with a unit Euclidean control ball,
+
 $$
 \dot q=f_0(q)+\sum_{i=1}^k u_i f_i(q),\qquad \lVert u\rVert\le1,
 $$
@@ -44,7 +45,7 @@ This resolves the odd-input extension and supplies an explicit bound in the even
 In the full product space of smooth vector fields, with the drift free to vary and no independence or constant-rank assumption, put
 
 $$
-K=\max\{0,2n-2\lceil k/2\rceil-1\}.
+K=\max(0,2n-2\lceil k/2\rceil-1).
 $$
 
 One open dense set works for every positive time horizon and every extremal triple. The $(K+1)$-st derived sets of the singular times of the selected control and of the associated trajectory are both empty. If $k\ge 2n$, the entire switching zero set and both singular-time sets are empty.
