@@ -3,6 +3,8 @@
 **Haibo Lu · Shanghai Institute of Technology**
 
 [Read the paper (PDF, 60 pages)](manuscript/Fuller.pdf) · [LaTeX source](manuscript/Fuller.tex) · [Source and reproducibility archive](artifacts/Fuller-source.zip) · [Release checksums](SHA256SUMS)
+**Public archives:** [Hexagon 2612.11747v1](https://hexagonmath.org/2612.11747v1) · [Zenodo](https://doi.org/10.5281/zenodo.25772937)
+
 
 ## Research problem and context
 
