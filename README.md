@@ -1,8 +1,12 @@
 # Finite Fuller order for generic control-affine systems with a control ball of arbitrary dimension
 
+[![Lean formal verification](https://github.com/h-lu/fuller-singularities-arbitrary-inputs/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/fuller-singularities-arbitrary-inputs/actions/runs/52726025466)
+
+**Formalization scope:** Theorems 1.1 and 5.1: both exact principal statements passed official verification. [official run](https://github.com/h-lu/fuller-singularities-arbitrary-inputs/actions/runs/52726025466).
+
 **Haibo Lu · Shanghai Institute of Technology**
 
-[![Lean formal verification](https://github.com/h-lu/fuller-singularities-arbitrary-inputs/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/fuller-singularities-arbitrary-inputs/actions/workflows/lean.yml)
+
 
 [Read the paper (PDF, 60 pages)](manuscript/Fuller.pdf) · [LaTeX source](manuscript/Fuller.tex) · [Source and reproducibility archive](artifacts/Fuller-source.zip) · [Release checksums](SHA256SUMS)
 **Public archives (original version):** [Hexagon 2612.11747v1](https://hexagonmath.org/2612.11747v1) · [Zenodo](https://doi.org/10.5281/zenodo.25772937)
